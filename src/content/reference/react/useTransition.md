@@ -663,7 +663,7 @@ export default function TabButton({ action, children, isActive }) {
     return <b className="pending">{children}</b>;
   }
   return (
-    <button onClick={async () => {
+    <button onClick={() => {
       startTransition(async () => {
         // await the action that's passed in.
         // This allows it to be either sync or async.
@@ -1686,7 +1686,7 @@ startTransition(() => {
 });
 ```
 
-`startTransition` এ আপনি যে ফাংশন পাস করবেন তা অবশ্যই সিঙ্ক্রোনাস হতে হবে। আপনি এভাবে একটি আপডেটকে ট্রানজিশন হিসেবে চিহ্নিত করতে পারবেন না:
+`startTransition`-এ আপনি যে ফাংশন পাস করবেন তা সিঙ্ক্রোনাস বা অ্যাসিঙ্ক্রোনাস হতে পারে। তবে, `setTimeout` কলব্যাকের মধ্যে নির্ধারিত আপডেটগুলো ট্রানজিশন হিসেবে চিহ্নিত হয় না:
 
 ```js
 startTransition(() => {
