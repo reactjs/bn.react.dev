@@ -188,11 +188,7 @@ React সকল বিল্ট-ইন ব্রাউজার HTML কম্�
 <my-element value={[1,2,3]}></my-element>
 ```
 
-<<<<<<< HEAD
 তবে, কোনো কাস্টম এলিমেন্টের ক্লাস কন্সট্রাকশন চলাকালে যদি কোনো প্রপার্টির নাম দৃশ্যমান থাকে, React সেটিকে প্রপার্টি হিসেবে চিনে নিয়ে সেখানে arbitrary মান পাঠাতে পারে:
-=======
-React will, however, recognize a custom element's property as one that it may pass arbitrary values to if the property name shows up on the class during construction:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <Sandpack>
 
