@@ -1227,11 +1227,7 @@ li {
 
 </Sandpack>
 
-<<<<<<< HEAD
 এখন স্ট্রিক্ট মোডে প্রাথমিক মাউন্টে, রেফ কলব্যাকগুলি সব সেটআপ, ক্লিনআপ এবং আবার সেটআপ হয়:
-=======
-Now on initial mount in StrictMode, the ref callbacks are all setup, cleaned up, and setup again:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ```
 ...
