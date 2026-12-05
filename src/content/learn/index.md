@@ -338,11 +338,7 @@ function MyButton() {
 }
 ```
 
-<<<<<<< HEAD
-React আপনার কম্পোনেন্ট ফাংশনকে আবার কল করবে। এবার, `count` হবে `1`। পরবর্তীতে এটা হবে `2` এবং এভাবে বাড়তে থাকবে।
-=======
-Calling `setCount` tells React to call your component function again. This is called a *re-render*. This time, `count` will be `1`. Then it will be `2`. And so on.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+`setCount` কল করলে React-কে আপনার কম্পোনেন্ট ফাংশন আবার কল করতে বলা হয়। একে *রি-রেন্ডার* বলে। এবার, `count` হবে `1`। পরবর্তীতে এটা হবে `2` এবং এভাবে বাড়তে থাকবে।
 
 আপনি যদি একই component একাধিকবার render করেন তবে প্রতিটি তার নিজস্ব state পাবে। প্রতিটি button এ আলাদাভাবে ক্লিক করুন:
 
