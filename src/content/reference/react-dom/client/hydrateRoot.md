@@ -124,7 +124,7 @@ root.unmount();
 
 ### সার্ভার-রেন্ডার্ড HTML এর hydrating {/*hydrating-server-rendered-html*/}
 
-আপনার অ্যাপের HTML যদি [`react-dom/server`](/reference/react-dom/client/createRoot) দিয়ে বানানো হয়ে থাকে, আপনাকে একে ক্লায়েন্টে *hydrate* করতে হবে।
+আপনার অ্যাপের HTML যদি [`react-dom/server`](/reference/react-dom/server) দিয়ে বানানো হয়ে থাকে, আপনাকে একে ক্লায়েন্টে *hydrate* করতে হবে।
 
 ```js [[1, 3, "document.getElementById('root')"], [2, 3, "<App />"]]
 import { hydrateRoot } from 'react-dom/client';
