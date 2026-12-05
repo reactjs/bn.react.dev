@@ -1686,11 +1686,7 @@ startTransition(() => {
 });
 ```
 
-<<<<<<< HEAD
-`startTransition` এ আপনি যে ফাংশন পাস করবেন তা অবশ্যই সিঙ্ক্রোনাস হতে হবে। আপনি এভাবে একটি আপডেটকে ট্রানজিশন হিসেবে চিহ্নিত করতে পারবেন না:
-=======
-The function you pass to `startTransition` can be synchronous or asynchronous. However, updates scheduled in a `setTimeout` callback aren't marked as Transitions:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+`startTransition`-এ আপনি যে ফাংশন পাস করবেন তা সিঙ্ক্রোনাস বা অ্যাসিঙ্ক্রোনাস হতে পারে। তবে, `setTimeout` কলব্যাকের মধ্যে নির্ধারিত আপডেটগুলো ট্রানজিশন হিসেবে চিহ্নিত হয় না:
 
 ```js
 startTransition(() => {
