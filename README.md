@@ -19,12 +19,8 @@ Hi dev, We are Bengali React doc translation community welcome you to join the d
 
 ### Installation
 
-<<<<<<< HEAD
 1. `cd bn.react.dev` to go into the project root
-=======
-1. `cd react.dev` to go into the project root
-2. `git remote add my-fork-name https://github.com/YOUR_USERNAME/react.dev.git` to add your fork as a remote. Replace `YOUR_USERNAME` with your GitHub username. You only need to do this once.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+2. `git remote add my-fork-name https://github.com/YOUR_USERNAME/bn.react.dev.git` to add your fork as a remote. Replace `YOUR_USERNAME` with your GitHub username. You only need to do this once.
 3. `yarn` to install the website's npm dependencies
 
 ### Running locally
@@ -67,11 +63,7 @@ The documentation is divided into several sections with a different tone and pur
 
 ## Translation
 
-<<<<<<< HEAD
 If you are interested in translating `bn.react.dev`, please see the current translation efforts [here](https://github.com/reactjs/bn.react.dev/issues/1).
-=======
-If you are interested in translating `react.dev`, please see the current translation efforts [here](https://react.dev/community/translations).
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ## License
 Content submitted to [bn.react.dev](https://bn.react.dev/) is CC-BY-4.0 licensed, as found in the [LICENSE-DOCS.md](https://github.com/reactjs/bn.react.dev/blob/main/LICENSE-DOCS.md) file.
