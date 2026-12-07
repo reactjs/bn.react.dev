@@ -124,7 +124,7 @@ function App() {
 
 <Note>
 
-When `StrictMode` is enabled for a part of the app, React will only enable behaviors that are possible in production. For example, if `<StrictMode>` is not enabled at the root of the app, it will not [re-run Effects an extra time](#fixing-bugs-found-by-re-running-effects-in-development) on initial mount, since this would cause child effects to double fire without the parent effects, which cannot happen in production.
+অ্যাপের কোনো অংশে `StrictMode` সক্রিয় করলে React শুধু এমন আচরণই সক্রিয় করে, যা প্রডাকশনেও ঘটতে পারে। যেমন, অ্যাপের রুটে `<StrictMode>` সক্রিয় না থাকলে, প্রথমবার মাউন্ট করার সময় React [ইফেক্টগুলো অতিরিক্ত একবার চালায়](#fixing-bugs-found-by-re-running-effects-in-development) না। তা করলে প্যারেন্ট কম্পোনেন্টের ইফেক্টগুলো আবার না চললেও চাইল্ড কম্পোনেন্টের ইফেক্টগুলো দুবার চলত, যা প্রডাকশনে ঘটতে পারে না।
 
 </Note>
 
