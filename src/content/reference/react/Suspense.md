@@ -398,7 +398,7 @@ async function getAlbums() {
 
 </Sandpack>
 
-During streaming server rendering, a boundary also activates while its HTML is still streaming in. With any streaming server rendering API, React sends [the shell](/reference/react-dom/server/renderToPipeableStream#specifying-what-goes-into-the-shell) with the `fallback` first, then streams in each boundary's HTML and swaps out its `fallback` as that content arrives. Press "Render the page" to watch the page stream in:
+সার্ভার রেন্ডারিংয়ের সময় স্ট্রিমের মাধ্যমে কোনো বাউন্ডারির HTML আসতে থাকলেও বাউন্ডারিটি সক্রিয় হয়। স্ট্রিমিং সার্ভার রেন্ডারিং API ব্যবহার করলে React প্রথমে `fallback`-সহ [শেল](/reference/react-dom/server/renderToPipeableStream#specifying-what-goes-into-the-shell) পাঠায়। এরপর প্রতিটি বাউন্ডারির HTML স্ট্রিম করে এবং সেই কনটেন্ট এসে পৌঁছালে `fallback`-এর জায়গায় সেটি দেখায়। পেইজটি কীভাবে স্ট্রিম হয় তা দেখতে "Render the page" চাপুন:
 
 <Sandpack>
 
