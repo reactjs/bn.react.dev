@@ -4,46 +4,46 @@ title: নতুন প্রোজেক্ট শুরু করুন
 
 <Intro>
 
-If you want to build a new app or a new website fully with React, we recommend picking one of the React-powered frameworks popular in the community.
+নতুন কোনো অ্যাপ বা ওয়েবসাইট পুরোপুরি React দিয়ে বানাতে চাইলে, কমিউনিটিতে জনপ্রিয় React-ভিত্তিক ফ্রেমওয়ার্কগুলোর একটি বেছে নেওয়ার পরামর্শ দিই।
 
 </Intro>
 
 
-You can use React without a framework, however we’ve found that most apps and sites eventually build solutions to common problems such as code-splitting, routing, data fetching, and generating HTML. These problems are common to all UI libraries, not just React.
+ফ্রেমওয়ার্ক ছাড়াও React ব্যবহার করতে পারেন। তবে আমরা দেখেছি, বেশিরভাগ অ্যাপ ও ওয়েবসাইটকেই একসময় কোড ভাগ করা, রাউটিং, ডেটা আনা ও HTML তৈরির মতো সাধারণ সমস্যার সমাধান করতে হয়। সব UI লাইব্রেরিতেই এসব সমস্যা দেখা যায়, শুধু React-এ নয়।
 
-By starting with a framework, you can get started with React quickly, and avoid essentially building your own framework later.
+ফ্রেমওয়ার্ক দিয়ে শুরু করলে দ্রুত React নিয়ে কাজ শুরু করতে পারবেন, আর পরে কার্যত নিজের ফ্রেমওয়ার্ক বানাতে হবে না।
 
 <DeepDive>
 
-#### Can I use React without a framework? {/*can-i-use-react-without-a-framework*/}
+#### ফ্রেমওয়ার্ক ছাড়া কি React ব্যবহার করতে পারি? {/*can-i-use-react-without-a-framework*/}
 
-You can definitely use React without a framework--that's how you'd [use React for a part of your page.](/learn/add-react-to-an-existing-project#using-react-for-a-part-of-your-existing-page) **However, if you're building a new app or a site fully with React, we recommend using a framework.**
+ফ্রেমওয়ার্ক ছাড়া অবশ্যই React ব্যবহার করতে পারেন। এভাবেই [বিদ্যমান পেইজের একটি অংশে React ব্যবহার করবেন।](/learn/add-react-to-an-existing-project#using-react-for-a-part-of-your-existing-page) **তবে নতুন কোনো অ্যাপ বা ওয়েবসাইট পুরোপুরি React দিয়ে বানাতে চাইলে, ফ্রেমওয়ার্ক ব্যবহারের পরামর্শ দিই।**
 
-Here's why.
+এর কারণগুলো দেখা যাক।
 
-Even if you don't need routing or data fetching at first, you'll likely want to add some libraries for them. As your JavaScript bundle grows with every new feature, you might have to figure out how to split code for every route individually. As your data fetching needs get more complex, you are likely to encounter server-client network waterfalls that make your app feel very slow. As your audience includes more users with poor network conditions and low-end devices, you might need to generate HTML from your components to display content early--either on the server, or during the build time. Changing your setup to run some of your code on the server or during the build can be very tricky.
+শুরুতে রাউটিং বা ডেটা আনার দরকার না হলেও পরে এসব কাজের জন্য কিছু লাইব্রেরি যোগ করতে চাইতে পারেন। নতুন ফিচারের সঙ্গে জাভাস্ক্রিপ্ট বান্ডল বড় হতে থাকলে প্রতিটি রুটের কোড কীভাবে আলাদা করবেন, তা ঠিক করতে হতে পারে। ডেটা আনার কাজ জটিল হলে ক্লায়েন্ট ও সার্ভারের মধ্যে একটির পর একটি নেটওয়ার্ক রিকোয়েস্টের জন্য অপেক্ষা করতে হতে পারে, যা অ্যাপকে অনেক ধীর করে দিতে পারে। ধীরগতির ইন্টারনেট বা কম ক্ষমতার ডিভাইস ব্যবহার করেন এমন ব্যবহারকারীর সংখ্যা বাড়লে, দ্রুত কনটেন্ট দেখাতে সার্ভারে বা বিল্ডের সময় কম্পোনেন্ট থেকে HTML তৈরি করতে হতে পারে। সার্ভারে বা বিল্ডের সময় কিছু কোড চালানোর জন্য সেটআপ বদলানো বেশ কঠিন হতে পারে।
 
-**These problems are not React-specific. This is why Svelte has SvelteKit, Vue has Nuxt, and so on.** To solve these problems on your own, you'll need to integrate your bundler with your router and with your data fetching library. It's not hard to get an initial setup working, but there are a lot of subtleties involved in making an app that loads quickly even as it grows over time. You'll want to send down the minimal amount of app code but do so in a single client–server roundtrip, in parallel with any data required for the page. You'll likely want the page to be interactive before your JavaScript code even runs, to support progressive enhancement. You may want to generate a folder of fully static HTML files for your marketing pages that can be hosted anywhere and still work with JavaScript disabled. Building these capabilities yourself takes real work.
+**এসব সমস্যা শুধু React-এর নয়। এ কারণেই Svelte-এর জন্য SvelteKit, Vue-এর জন্য Nuxt ইত্যাদি আছে।** নিজেরা এসব সমস্যার সমাধান করতে চাইলে বান্ডলারের সঙ্গে রাউটার এবং ডেটা আনার লাইব্রেরি যুক্ত করতে হবে। প্রাথমিক সেটআপ চালু করা সহজ হলেও, অ্যাপ বড় হওয়ার পরেও যাতে দ্রুত লোড হয়, সেজন্য অনেক খুঁটিনাটি সামলাতে হয়। অ্যাপের যতটুকু কোড দরকার, শুধু ততটুকুই পাঠাতে চাইবেন। পেইজের প্রয়োজনীয় ডেটা আর সেই কোড যেন একই সময়ে, ক্লায়েন্ট ও সার্ভারের মধ্যে একবারের আদান-প্রদানেই পৌঁছে যায়। Progressive enhancement সমর্থন করতে জাভাস্ক্রিপ্ট কোড চলার আগেই পেইজে কিছু ইন্টারঅ্যাকশনের সুযোগ দিতে চাইতে পারেন। মার্কেটিং পেইজগুলোর জন্য এমন একটি ফোল্ডার তৈরি করতে চাইতে পারেন, যাতে থাকবে পুরোপুরি স্ট্যাটিক HTML ফাইল। সেগুলো যেকোনো জায়গায় হোস্ট করা যাবে এবং জাভাস্ক্রিপ্ট বন্ধ থাকলেও কাজ করবে। এসব সুবিধা নিজে তৈরি করতে বেশ পরিশ্রম লাগে।
 
-**React frameworks on this page solve problems like these by default, with no extra work from your side.** They let you start very lean and then scale your app with your needs. Each React framework has a community, so finding answers to questions and upgrading tooling is easier. Frameworks also give structure to your code, helping you and others retain context and skills between different projects. Conversely, with a custom setup it's easier to get stuck on unsupported dependency versions, and you'll essentially end up creating your own framework—albeit one with no community or upgrade path (and if it's anything like the ones we've made in the past, more haphazardly designed).
+**এই পেইজের React ফ্রেমওয়ার্কগুলো বাড়তি কোনো কাজ ছাড়াই এসব সমস্যার সমাধান দেয়।** এগুলো দিয়ে অল্প কিছু নিয়ে শুরু করতে পারবেন, তারপর প্রয়োজন অনুযায়ী অ্যাপ বড় করতে পারবেন। প্রতিটি React ফ্রেমওয়ার্কের একটি কমিউনিটি আছে, তাই প্রশ্নের উত্তর খুঁজে পাওয়া এবং টুল আপগ্রেড করা সহজ। ফ্রেমওয়ার্ক আপনার কোডের একটা কাঠামোও দেয়, যাতে আপনি ও অন্যরা এক প্রোজেক্টে শেখা ধারণা আর দক্ষতা অন্য প্রোজেক্টে কাজে লাগাতে পারেন। অন্যদিকে কাস্টম সেটআপে সাপোর্ট নেই এমন ডিপেন্ডেন্সি ভার্সনে আটকে পড়া সহজ, আর শেষ পর্যন্ত কার্যত নিজের ফ্রেমওয়ার্কই বানিয়ে ফেলবেন। সেই ফ্রেমওয়ার্কের কোনো কমিউনিটি বা আপগ্রেডের পথ থাকবে না (আর তা আমাদের আগে বানানো ফ্রেমওয়ার্কগুলোর মতো হলে, এর ডিজাইনও কম গোছানো হবে)।
 
-If your app has unusual constraints not served well by these frameworks, or you prefer to solve these problems yourself, you can roll your own custom setup with React. Grab `react` and `react-dom` from npm, set up your custom build process with a bundler like [Vite](https://vitejs.dev/) or [Parcel](https://parceljs.org/), and add other tools as you need them for routing, static generation or server-side rendering, and more.
+আপনার অ্যাপের বিশেষ কোনো সীমাবদ্ধতা এই ফ্রেমওয়ার্কগুলো সামলাতে না পারলে, অথবা এসব সমস্যা নিজে সমাধান করতে চাইলে, React দিয়ে নিজের মতো করে সেটআপ বানাতে পারেন। npm থেকে `react` ও `react-dom` ইনস্টল করুন, [Vite](https://vitejs.dev/) বা [Parcel](https://parceljs.org/)-এর মতো বান্ডলার দিয়ে নিজের বিল্ড প্রক্রিয়া সাজান, আর রাউটিং, স্ট্যাটিক জেনারেশন, সার্ভার-সাইড রেন্ডারিং বা অন্য কাজের জন্য প্রয়োজনমতো টুল যোগ করুন।
 
 </DeepDive>
 
 ## Production grade React ফ্রেমওয়ার্কের তালিকা {/*production-grade-react-frameworks*/}
 
-These frameworks support all the features you need to deploy and scale your app in production and are working towards supporting our [full-stack architecture vision](#which-features-make-up-the-react-teams-full-stack-architecture-vision). All of the frameworks we recommend are open source with active communities for support, and can be deployed to your own server or a hosting provider. If you’re a framework author interested in being included on this list, [please let us know](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+).
+প্রডাকশনে অ্যাপ ডেপ্লয় ও স্কেল করতে প্রয়োজনীয় সব ফিচার এই ফ্রেমওয়ার্কগুলোতে আছে। এগুলো আমাদের [ফুল-স্ট্যাক আর্কিটেকচারের পরিকল্পনা](#which-features-make-up-the-react-teams-full-stack-architecture-vision) সমর্থন করার দিকেও এগোচ্ছে। আমাদের সুপারিশ করা সব ফ্রেমওয়ার্ক ওপেন সোর্স, আর সাহায্যের জন্য প্রতিটির সক্রিয় কমিউনিটি আছে। এগুলো দিয়ে তৈরি অ্যাপ নিজের সার্ভারে বা কোনো হোস্টিং সার্ভিসে ডেপ্লয় করতে পারেন। আপনার তৈরি ফ্রেমওয়ার্ক এই তালিকায় যোগ করতে চাইলে [আমাদের জানান](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+)।
 
 ### Next.js {/*nextjs-pages-router*/}
 
-**[Next.js' Pages Router](https://nextjs.org/) is a full-stack React framework.** It's versatile and lets you create React apps of any size--from a mostly static blog to a complex dynamic application. To create a new Next.js project, run in your terminal:
+**[Next.js-এর Pages Router](https://nextjs.org/) একটি ফুল-স্ট্যাক React ফ্রেমওয়ার্ক।** এটি দিয়ে বিভিন্ন ধরনের ও আকারের React অ্যাপ বানাতে পারেন, প্রায় পুরোপুরি স্ট্যাটিক ব্লগ থেকে শুরু করে জটিল ডায়নামিক অ্যাপ পর্যন্ত। নতুন Next.js প্রোজেক্ট তৈরি করতে টার্মিনালে এই কমান্ড চালান:
 
 <TerminalBlock>
 npx create-next-app@latest
 </TerminalBlock>
 
-আপনি যদি Next.js এ নতুন হয়ে থাকেন তাহলে [learn Next.js course](https://nextjs.org/learn)-টা দেখে ফেলুন।
+Next.js-এ নতুন হলে [Next.js শেখার কোর্সটি](https://nextjs.org/learn) দেখে নিন।
 
 Next.js এর রক্ষণাবেক্ষণের কাজ করে থাকে [Vercel](https://vercel.com/)। যেকোনো Node.js অথবা serverless হোস্টিং, অথবা আপনার নিজস্ব সার্ভারে [একটি Next.js অ্যাপ deploy](https://nextjs.org/docs/deployment) করতে পারবেন। Next.js সম্পূর্ণ [স্ট্যাটিক এক্সপোর্ট](https://nextjs.org/docs/pages/building-your-application/deploying/static-exports) সাপোর্ট করে যার কোন সার্ভারের প্রয়োজন নেই।
 
@@ -84,7 +84,7 @@ npx create-expo-app
 
 Expo এর রক্ষণাবেক্ষণের কাজ করে থাকে [Expo (the company)](https://expo.dev/about)। Expo দিয়ে বিনামূল্যে অ্যাপ তৈরি করতে পারবেন, এবং কোন সীমাবদ্ধতা ছাড়াই আপনি সেগুলিকে Google এবং Apple অ্যাপ স্টোরগুলিতে জমা দিতে পারবেন৷ Expo এছাড়াও অপ্ট-ইন ক্লাউড সার্ভিস প্রদান করে থাকে৷
 
-## Bleeding-edge React frameworks {/*bleeding-edge-react-frameworks*/}
+## নতুন প্রযুক্তি নিয়ে এগিয়ে থাকা React ফ্রেমওয়ার্ক {/*bleeding-edge-react-frameworks*/}
 
 আমরা কীভাবে React এর উন্নতি চালিয়ে যেতে পারি তার খোঁজ করেছি , আমরা বুঝতে পেরেছি যে ফ্রেমওয়ার্কগুলির সাথে React কে আরও ঘনিষ্ঠভাবে একীভূত করা (বিশেষত, রাউটিং, বান্ডলিং এবং সার্ভার প্রযুক্তির সাথে) React ব্যবহারকারীদের আরও ভাল অ্যাপ তৈরি করতে সহায়তা করার সবচেয়ে বড় সুযোগ। Next.js টিম [React সার্ভার কম্পোনেন্টের](/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023#react-server-components) মতো ফিচারের গবেষণা, বিকাশ, একীভূতকরণ এবং পরীক্ষা করতে আমাদের সাথে সহযোগিতা করতে সম্মত হয়েছে।
 
