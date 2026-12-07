@@ -22,7 +22,7 @@ title: "বিল্ট-ইন React API"
 
 ---
 
-## Resource APIs {/*resource-apis*/}
+## রিসোর্স API {/*resource-apis*/}
 
 *Resources* কম্পোনেন্ট দ্বারা অ্যাক্সেস করা যায় সেগুলোকে তাদের state এর অংশ হিসেবে না রেখেই। উদাহরণস্বরূপ, একটি কম্পোনেন্ট একটি Promise থেকে একটি মেসেজ পড়তে পারে বা একটি context থেকে styling তথ্য পড়তে পারে।
 
