@@ -18,7 +18,7 @@ The `react-dom` প্যাকেজে যেসব মেথড রয়েছ�
 * [`flushSync`](/reference/react-dom/flushSync) আপনাকে সুযোগ দেয় React কে একটি state আপডেট flush করতে বাধ্য করতে এবং একি সাথে DOM আপডেট করতে।
 * [`requestFormReset`](/reference/react-dom/requestFormReset) দিয়ে কাস্টম Action বা Transition ব্যবহার করে ফর্ম সাবমিশন পরিচালনার সময় ফর্ম রিসেট করার অনুরোধ করতে পারেন।
 
-## Resource Preloading APIs {/*resource-preloading-apis*/}
+## রিসোর্স আগে থেকে লোড করার API {/*resource-preloading-apis*/}
 
 এই API গুলো আপনার অ্যাপকে দ্রুততর করতে ব্যবহার করা যেতে পারে resource গুলো যেমন scripts, stylesheets, এবং fonts আগে থেকেই লোড করে রেখে যেগুলো আপনার প্রয়োজন হবে বলে জানেন, উদাহরণস্বরূপ অন্য পেজে নেভিগেট করার আগে যেখানে এই resource গুলো ব্যবহৃত হবে।
 
@@ -31,11 +31,11 @@ The `react-dom` প্যাকেজে যেসব মেথড রয়েছ�
 * [`preinit`](/reference/react-dom/preinit) আপনাকে একটি external script fetch এবং evaluate করতে বা stylesheet fetch এবং insert করতে দেয়।
 * [`preinitModule`](/reference/react-dom/preinitModule) আপনাকে একটি ESM module fetch এবং evaluate করতে দেয়।
 
-## Server Rendering APIs {/*server-rendering-apis*/}
+## সার্ভারে রেন্ডার করার API {/*server-rendering-apis*/}
 
-This API controls how components render on the server:
+এই API দিয়ে সার্ভারে কম্পোনেন্ট কীভাবে রেন্ডার হবে তা নিয়ন্ত্রণ করতে পারেন:
 
-* [`browser`](/reference/react-dom/browser) lets you mark a component as browser-only during server rendering.
+* [`browser`](/reference/react-dom/browser) দিয়ে সার্ভার রেন্ডারিংয়ের সময় কোনো কম্পোনেন্টকে শুধু ব্রাউজারে রেন্ডার করার জন্য চিহ্নিত করতে পারেন।
 
 ---
 
@@ -48,7 +48,7 @@ This API controls how components render on the server:
 
 ---
 
-## Removed APIs {/*removed-apis*/}
+## সরিয়ে ফেলা API {/*removed-apis*/}
 
 এই API গুলো React 19 এ সরিয়ে ফেলা হয়েছে:
 
