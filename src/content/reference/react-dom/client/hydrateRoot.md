@@ -322,9 +322,9 @@ export default function App() {
 
 এই ভাবে প্রাথমিক রেন্ডার পাস সার্ভারের মত একই কনটেন্ট রেন্ডার করবে, অমিল এড়িয়ে গিয়ে, কিন্তু hydration এর ঠিক পর সিংক্রোনাসভাবে অতিরিক্ত একটি পাস হবে।
 
-Use this approach when you want the client-rendered content to be different from the initial server-rendered HTML.
+ক্লায়েন্টে রেন্ডার হওয়া কনটেন্ট শুরুর সার্ভার-রেন্ডার করা HTML থেকে আলাদা রাখতে চাইলে এই পদ্ধতি ব্যবহার করুন।
 
-If a component should render only in the browser, call [`use(browser())`](/reference/react/use#use-browser) instead of waiting for an Effect.
+কোনো কম্পোনেন্ট শুধু ব্রাউজারেই রেন্ডার করতে হলে Effect-এর জন্য অপেক্ষা না করে [`use(browser())`](/reference/react/use#use-browser) কল করুন।
 
 <Pitfall>
 
