@@ -38,250 +38,250 @@ Fragment-এ ref-ও দেওয়া যায়। এর সাহায্য�
 
 - যখন আপনি `<><Child /></>` থেকে `[<Child />]` রেন্ডারিং এ চলে যান বা ফিরে আসেন, অথবা `<><Child /></>` থেকে `<Child />` রেন্ডারিং এ যান এবং ফিরে আসেন React [state রিসেট](/learn/preserving-and-resetting-state) করে না। এটা শুধুমাত্র এক স্তর গভীরে কাজ করেঃ উদাহরণস্বরূপ, `<><><Child /></></>` থেকে `<Child />` এ গেলে state রিসেট হয়। সুনির্দিষ্ট semantics দেখুন [এখানে।](https://gist.github.com/clemmy/b3ef00f9507909429d8aa0d3ee4f986b)
 
-* If you want to pass `ref` to a Fragment, you can't use the `<>...</>` syntax. You have to explicitly import `Fragment` from `'react'` and render `<Fragment ref={yourRef}>...</Fragment>`.
+* কোনো Fragment-এ `ref` দিতে চাইলে `<>...</>` সিনট্যাক্স ব্যবহার করতে পারবেন না। `'react'` থেকে সরাসরি `Fragment` ইমপোর্ট করে `<Fragment ref={yourRef}>...</Fragment>` রেন্ডার করতে হবে।
 
 ---
 
 ### `FragmentInstance` {/*fragmentinstance*/}
 
-When you pass a `ref` to a Fragment, React provides a `FragmentInstance` object. It implements methods for interacting with the first-level DOM children wrapped by the Fragment.
+কোনো Fragment-এ `ref` দিলে React একটি `FragmentInstance` অবজেক্ট দেয়। এর মেথডগুলো দিয়ে Fragment-এর প্রথম স্তরের DOM চাইল্ড নোডগুলোর সাথে কাজ করা যায়।
 
-* [`addEventListener`](#addeventlistener) and [`removeEventListener`](#removeeventlistener) manage event listeners across all first-level DOM children.
-* [`dispatchEvent`](#dispatchevent) dispatches an event on the Fragment, which can bubble to the DOM parent.
-* [`focus`](#focus), [`focusLast`](#focuslast), and [`blur`](#blur) manage focus across all nested children depth-first.
-* [`observeUsing`](#observeusing) and [`unobserveUsing`](#unobserveusing) attach and detach `IntersectionObserver` or `ResizeObserver` instances.
-* [`getClientRects`](#getclientrects) returns bounding rectangles of all first-level DOM children.
-* [`getRootNode`](#getrootnode) returns the root node of the Fragment's parent.
-* [`compareDocumentPosition`](#comparedocumentposition) compares the Fragment's position with another node.
-* [`scrollIntoView`](#scrollintoview) scrolls the Fragment's children into view.
+* [`addEventListener`](#addeventlistener) এবং [`removeEventListener`](#removeeventlistener) প্রথম স্তরের সব DOM চাইল্ড নোডের ইভেন্ট লিসেনার পরিচালনা করে।
+* [`dispatchEvent`](#dispatchevent) Fragment-এ একটি ইভেন্ট পাঠায়, যা প্যারেন্ট DOM নোড পর্যন্ত বাবল করতে পারে।
+* [`focus`](#focus), [`focusLast`](#focuslast), এবং [`blur`](#blur) সব নেস্টেড চাইল্ড নোডে depth-first ক্রমে ফোকাস পরিচালনা করে।
+* [`observeUsing`](#observeusing) এবং [`unobserveUsing`](#unobserveusing) দিয়ে `IntersectionObserver` বা `ResizeObserver` ইনস্ট্যান্স যুক্ত করা বা সরানো যায়।
+* [`getClientRects`](#getclientrects) প্রথম স্তরের সব DOM চাইল্ড নোডের সীমানার আয়তক্ষেত্র রিটার্ন করে।
+* [`getRootNode`](#getrootnode) Fragment-এর প্যারেন্টের রুট নোড রিটার্ন করে।
+* [`compareDocumentPosition`](#comparedocumentposition) অন্য একটি নোডের সাথে Fragment-এর অবস্থান তুলনা করে।
+* [`scrollIntoView`](#scrollintoview) Fragment-এর চাইল্ড নোডগুলোকে স্ক্রল করে দৃশ্যমান অংশে আনে।
 
 ---
 
 #### `addEventListener(type, listener, options?)` {/*addeventlistener*/}
 
-Adds an event listener to all first-level DOM children of the Fragment.
+Fragment-এর প্রথম স্তরের সব DOM চাইল্ড নোডে একটি ইভেন্ট লিসেনার যোগ করে।
 
 ```js
 fragmentRef.current.addEventListener('click', handleClick);
 ```
 
-##### Parameters {/*addeventlistener-parameters*/}
+##### প্যারামিটার {/*addeventlistener-parameters*/}
 
-* `type`: A string representing the event type to listen for (e.g. `'click'`, `'focus'`).
-* `listener`: The event handler function.
-* **optional** `options`: An options object or boolean for capture, matching the [DOM `addEventListener` API.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+* `type`: যে ধরনের ইভেন্ট শুনবেন, সেটি বোঝানোর একটি স্ট্রিং (যেমন `'click'`, `'focus'`)।
+* `listener`: ইভেন্ট হ্যান্ডলার ফাংশন।
+* **অপশনাল** `options`: [DOM-এর `addEventListener` API-এর](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) মতো একটি অপশন অবজেক্ট অথবা capture নির্ধারণের জন্য একটি বুলিয়ান।
 
-##### Returns {/*addeventlistener-returns*/}
+##### রিটার্ন {/*addeventlistener-returns*/}
 
-`addEventListener` does not return anything (`undefined`).
+`addEventListener` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `removeEventListener(type, listener, options?)` {/*removeeventlistener*/}
 
-Removes an event listener from all first-level DOM children of the Fragment.
+Fragment-এর প্রথম স্তরের সব DOM চাইল্ড নোড থেকে একটি ইভেন্ট লিসেনার সরিয়ে দেয়।
 
 ```js
 fragmentRef.current.removeEventListener('click', handleClick);
 ```
 
-##### Parameters {/*removeeventlistener-parameters*/}
+##### প্যারামিটার {/*removeeventlistener-parameters*/}
 
-* `type`: The event type string.
-* `listener`: The event handler function to remove.
-* **optional** `options`: An options object or boolean, matching the [DOM `removeEventListener` API.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+* `type`: ইভেন্টের ধরন বোঝানোর স্ট্রিং।
+* `listener`: যে ইভেন্ট হ্যান্ডলার ফাংশনটি সরাবেন।
+* **অপশনাল** `options`: [DOM-এর `removeEventListener` API-এর](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener) মতো একটি অপশন অবজেক্ট অথবা বুলিয়ান।
 
-##### Returns {/*removeeventlistener-returns*/}
+##### রিটার্ন {/*removeeventlistener-returns*/}
 
-`removeEventListener` does not return anything (`undefined`).
+`removeEventListener` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `dispatchEvent(event)` {/*dispatchevent*/}
 
-Dispatches an event on the Fragment. Added event listeners are called, and the event can bubble to the Fragment's DOM parent.
+Fragment-এ একটি ইভেন্ট পাঠায়। এতে যুক্ত ইভেন্ট লিসেনারগুলো কল হয় এবং ইভেন্টটি Fragment-এর প্যারেন্ট DOM নোড পর্যন্ত বাবল করতে পারে।
 
 ```js
 fragmentRef.current.dispatchEvent(new Event('custom', { bubbles: true }));
 ```
 
-##### Parameters {/*dispatchevent-parameters*/}
+##### প্যারামিটার {/*dispatchevent-parameters*/}
 
-* `event`: An [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) object to dispatch. If `bubbles` is `true`, the event bubbles to the Fragment's parent DOM node.
+* `event`: পাঠানোর জন্য একটি [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) অবজেক্ট। `bubbles`-এর মান `true` হলে ইভেন্টটি Fragment-এর প্যারেন্ট DOM নোড পর্যন্ত বাবল করে।
 
-##### Returns {/*dispatchevent-returns*/}
+##### রিটার্ন {/*dispatchevent-returns*/}
 
-`true` if the event was not cancelled, `false` if `preventDefault()` was called.
+ইভেন্ট বাতিল না হলে `true`, আর `preventDefault()` কল করা হলে `false`।
 
 ---
 
 #### `focus(options?)` {/*focus*/}
 
-Focuses the first focusable DOM node in the Fragment. Unlike calling `element.focus()` on a DOM element, this method searches *all* nested children depth-first until it finds a focusable element—not just the element itself or its direct children.
+Fragment-এ ফোকাস করা যায় এমন প্রথম DOM নোডে ফোকাস করে। কোনো DOM এলিমেন্টে `element.focus()` কল করার মতো নয়; এই মেথডটি উপযুক্ত এলিমেন্ট না পাওয়া পর্যন্ত *সব* নেস্টেড চাইল্ড নোডে depth-first ক্রমে খোঁজে। খোঁজটি এলিমেন্টটি নিজে বা তার সরাসরি চাইল্ড নোডে সীমাবদ্ধ থাকে না।
 
 ```js
 fragmentRef.current.focus();
 ```
 
-##### Parameters {/*focus-parameters*/}
+##### প্যারামিটার {/*focus-parameters*/}
 
-* **optional** `options`: A [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) object (e.g. `{ preventScroll: true }`).
+* **অপশনাল** `options`: একটি [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) অবজেক্ট (যেমন `{ preventScroll: true }`)।
 
-##### Returns {/*focus-returns*/}
+##### রিটার্ন {/*focus-returns*/}
 
-`focus` does not return anything (`undefined`).
+`focus` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `focusLast(options?)` {/*focuslast*/}
 
-Focuses the last focusable DOM node in the Fragment. Searches nested children depth-first, then iterates in reverse.
+Fragment-এ ফোকাস করা যায় এমন শেষ DOM নোডে ফোকাস করে। নেস্টেড চাইল্ড নোডগুলো depth-first ক্রমে খুঁজে তারপর বিপরীত ক্রমে দেখে।
 
 ```js
 fragmentRef.current.focusLast();
 ```
 
-##### Parameters {/*focuslast-parameters*/}
+##### প্যারামিটার {/*focuslast-parameters*/}
 
-* **optional** `options`: A [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) object.
+* **অপশনাল** `options`: একটি [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) অবজেক্ট।
 
-##### Returns {/*focuslast-returns*/}
+##### রিটার্ন {/*focuslast-returns*/}
 
-`focusLast` does not return anything (`undefined`).
+`focusLast` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `blur()` {/*blur*/}
 
-Removes focus from the active element if it is within the Fragment. If `document.activeElement` is not within the Fragment, `blur` does nothing.
+সক্রিয় এলিমেন্টটি Fragment-এর ভেতরে থাকলে সেটি থেকে ফোকাস সরিয়ে দেয়। `document.activeElement` Fragment-এর ভেতরে না থাকলে `blur` কিছুই করে না।
 
 ```js
 fragmentRef.current.blur();
 ```
 
-##### Returns {/*blur-returns*/}
+##### রিটার্ন {/*blur-returns*/}
 
-`blur` does not return anything (`undefined`).
+`blur` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `observeUsing(observer)` {/*observeusing*/}
 
-Starts observing all first-level DOM children of the Fragment with the provided observer.
+দেওয়া observer দিয়ে Fragment-এর প্রথম স্তরের সব DOM চাইল্ড নোড পর্যবেক্ষণ শুরু করে।
 
 ```js
 const observer = new IntersectionObserver(callback, options);
 fragmentRef.current.observeUsing(observer);
 ```
 
-##### Parameters {/*observeusing-parameters*/}
+##### প্যারামিটার {/*observeusing-parameters*/}
 
-* `observer`: An [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) or [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) instance.
+* `observer`: একটি [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) বা [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) ইনস্ট্যান্স।
 
-##### Returns {/*observeusing-returns*/}
+##### রিটার্ন {/*observeusing-returns*/}
 
-`observeUsing` does not return anything (`undefined`).
+`observeUsing` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `unobserveUsing(observer)` {/*unobserveusing*/}
 
-Stops observing the Fragment's DOM children with the specified observer.
+দেওয়া observer দিয়ে Fragment-এর DOM চাইল্ড নোডগুলো পর্যবেক্ষণ বন্ধ করে।
 
 ```js
 fragmentRef.current.unobserveUsing(observer);
 ```
 
-##### Parameters {/*unobserveusing-parameters*/}
+##### প্যারামিটার {/*unobserveusing-parameters*/}
 
-* `observer`: The same `IntersectionObserver` or `ResizeObserver` instance previously passed to [`observeUsing`](#observeusing).
+* `observer`: আগে [`observeUsing`](#observeusing)-এ দেওয়া একই `IntersectionObserver` বা `ResizeObserver` ইনস্ট্যান্স।
 
-##### Returns {/*unobserveusing-returns*/}
+##### রিটার্ন {/*unobserveusing-returns*/}
 
-`unobserveUsing` does not return anything (`undefined`).
+`unobserveUsing` কিছু রিটার্ন করে না (`undefined`)।
 
 ---
 
 #### `getClientRects()` {/*getclientrects*/}
 
-Returns a flat array of [`DOMRect`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) objects representing the bounding rectangles of all first-level DOM children.
+প্রথম স্তরের সব DOM চাইল্ড নোডের সীমানার আয়তক্ষেত্র বোঝাতে [`DOMRect`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) অবজেক্টের একটি ফ্ল্যাট অ্যারে রিটার্ন করে।
 
 ```js
 const rects = fragmentRef.current.getClientRects();
 ```
 
-##### Returns {/*getclientrects-returns*/}
+##### রিটার্ন {/*getclientrects-returns*/}
 
-An `Array<DOMRect>` containing the bounding rectangles of all children.
+সব চাইল্ড নোডের সীমানার আয়তক্ষেত্র নিয়ে একটি `Array<DOMRect>`।
 
 ---
 
 #### `getRootNode(options?)` {/*getrootnode*/}
 
-Returns the root node containing the Fragment's parent DOM node, matching the behavior of [`Node.getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode).
+[`Node.getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode)-এর মতোই Fragment-এর প্যারেন্ট DOM নোডটি যে রুট নোডের মধ্যে আছে, সেটি রিটার্ন করে।
 
 ```js
 const root = fragmentRef.current.getRootNode();
 ```
 
-##### Parameters {/*getrootnode-parameters*/}
+##### প্যারামিটার {/*getrootnode-parameters*/}
 
-* **optional** `options`: An object with a `composed` boolean property, matching the [DOM `getRootNode` API.](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode#options)
+* **অপশনাল** `options`: [DOM-এর `getRootNode` API-এর](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode#options) মতো `composed` নামের একটি বুলিয়ান প্রপার্টিসহ অবজেক্ট।
 
-##### Returns {/*getrootnode-returns*/}
+##### রিটার্ন {/*getrootnode-returns*/}
 
-A `Document`, `ShadowRoot`, or the `FragmentInstance` itself if there is no parent DOM node.
+একটি `Document` বা `ShadowRoot` রিটার্ন করে। প্যারেন্ট DOM নোড না থাকলে `FragmentInstance` নিজেই রিটার্ন হয়।
 
 ---
 
 #### `compareDocumentPosition(otherNode)` {/*comparedocumentposition*/}
 
-Compares the document position of the Fragment with another node, returning a bitmask matching the behavior of [`Node.compareDocumentPosition()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition).
+অন্য একটি নোডের সাথে ডকুমেন্টে Fragment-এর অবস্থান তুলনা করে এবং [`Node.compareDocumentPosition()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition)-এর মতো একটি বিটমাস্ক রিটার্ন করে।
 
 ```js
 const position = fragmentRef.current.compareDocumentPosition(otherElement);
 ```
 
-##### Parameters {/*comparedocumentposition-parameters*/}
+##### প্যারামিটার {/*comparedocumentposition-parameters*/}
 
-* `otherNode`: The DOM node to compare against.
+* `otherNode`: যে DOM নোডের সাথে তুলনা করবেন।
 
-##### Returns {/*comparedocumentposition-returns*/}
+##### রিটার্ন {/*comparedocumentposition-returns*/}
 
-A bitmask of [position flags](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition#return_value). Empty Fragments and Fragments with children rendered through a [portal](/reference/react-dom/createPortal) include `Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC` in the result.
+[অবস্থান নির্দেশক ফ্ল্যাগগুলোর](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition#return_value) একটি বিটমাস্ক। খালি Fragment এবং যেসব Fragment-এর চাইল্ড নোড [portal](/reference/react-dom/createPortal) দিয়ে রেন্ডার হয়, সেগুলোর ফলাফলে `Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC` থাকে।
 
 ---
 
 #### `scrollIntoView(alignToTop?)` {/*scrollintoview*/}
 
-Scrolls the Fragment's children into view. When `alignToTop` is `true` or omitted, scrolls to align the first child with the top of the scrollable ancestor. When `alignToTop` is `false`, scrolls to align the last child with the bottom.
+Fragment-এর চাইল্ড নোডগুলোকে স্ক্রল করে দৃশ্যমান অংশে আনে। `alignToTop`-এর মান `true` হলে বা সেটি বাদ দিলে প্রথম চাইল্ড নোডকে স্ক্রলযোগ্য অ্যানসেস্টর এলিমেন্টের ওপরের প্রান্তে আনে। `alignToTop`-এর মান `false` হলে শেষ চাইল্ড নোডকে নিচের প্রান্তে আনে।
 
 ```js
 fragmentRef.current.scrollIntoView();
 ```
 
-##### Parameters {/*scrollintoview-parameters*/}
+##### প্যারামিটার {/*scrollintoview-parameters*/}
 
-* **optional** `alignToTop`: A boolean. If `true` (the default), scrolls the first child to the top of the scrollable area. If `false`, scrolls the last child to the bottom. Unlike [`Element.scrollIntoView()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView), this method does not accept a `ScrollIntoViewOptions` object.
+* **অপশনাল** `alignToTop`: একটি বুলিয়ান। মান `true` (ডিফল্ট) হলে প্রথম চাইল্ড নোডকে স্ক্রলযোগ্য অংশের ওপরের প্রান্তে আনে। `false` হলে শেষ চাইল্ড নোডকে নিচের প্রান্তে আনে। [`Element.scrollIntoView()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)-এর মতো নয়, এই মেথড `ScrollIntoViewOptions` অবজেক্ট গ্রহণ করে না।
 
-##### Returns {/*scrollintoview-returns*/}
+##### রিটার্ন {/*scrollintoview-returns*/}
 
-`scrollIntoView` does not return anything (`undefined`).
+`scrollIntoView` কিছু রিটার্ন করে না (`undefined`)।
 
-##### Caveats {/*scrollintoview-caveats*/}
+##### সতর্কতা {/*scrollintoview-caveats*/}
 
-* `scrollIntoView` does not accept an options object. Passing one throws an error. Use the `alignToTop` boolean instead.
-* When the Fragment has no children, `scrollIntoView` scrolls the nearest sibling or parent into view as a fallback.
+* `scrollIntoView` কোনো অপশন অবজেক্ট নেয় না। অবজেক্ট দিলে একটি এরর হয়। এর বদলে `alignToTop` বুলিয়ান ব্যবহার করুন।
+* Fragment-এর কোনো চাইল্ড নোড না থাকলে `scrollIntoView` বিকল্প হিসেবে সবচেয়ে কাছের সিবলিং বা প্যারেন্ট নোডকে স্ক্রল করে দৃশ্যমান অংশে আনে।
 
 ---
 
-#### `FragmentInstance` Caveats {/*fragmentinstance-caveats*/}
+#### `FragmentInstance` ব্যবহারে সতর্কতা {/*fragmentinstance-caveats*/}
 
-* Methods that target children (such as `addEventListener`, `observeUsing`, and `getClientRects`) operate on *first-level host (DOM) children* of the Fragment. They do not directly target children nested inside another DOM element.
-* `focus` and `focusLast` search nested children depth-first for focusable elements, unlike event and observer methods which only target first-level host children.
-* `observeUsing` does not work on text nodes. React logs a warning in development if the Fragment contains only text children.
-* React does not apply event listeners added via `addEventListener` to hidden [`<Activity>`](/reference/react/Activity) trees. When an `Activity` boundary switches from hidden to visible, listeners are applied automatically.
-* Each first-level DOM child of a Fragment with a `ref` gets a `reactFragments` property—a `Set<FragmentInstance>` containing all Fragment instances that own the element. This enables [caching a shared observer](#caching-global-intersection-observer) across multiple Fragments.
+* চাইল্ড নোডে কাজ করে এমন মেথডগুলো (যেমন `addEventListener`, `observeUsing`, এবং `getClientRects`) Fragment-এর *প্রথম স্তরের হোস্ট (DOM) চাইল্ড নোডগুলোতে* কাজ করে। অন্য কোনো DOM এলিমেন্টের ভেতরে নেস্টেড চাইল্ড নোডে এগুলো সরাসরি কাজ করে না।
+* `focus` এবং `focusLast` ফোকাস করা যায় এমন এলিমেন্ট খুঁজতে নেস্টেড চাইল্ড নোডগুলো depth-first ক্রমে দেখে। ইভেন্ট ও observer মেথডগুলো কেবল প্রথম স্তরের হোস্ট চাইল্ড নোডে কাজ করে।
+* `observeUsing` টেক্সট নোডে কাজ করে না। Fragment-এর মধ্যে শুধু টেক্সট চাইল্ড নোড থাকলে React ডেভেলপমেন্টে একটি সতর্কতা লগ করে।
+* [`<Activity>`](/reference/react/Activity) দিয়ে লুকানো ট্রিতে React `addEventListener` দিয়ে যোগ করা ইভেন্ট লিসেনার প্রয়োগ করে না। কোনো `Activity` বাউন্ডারি লুকানো থেকে দৃশ্যমান হলে লিসেনারগুলো নিজে থেকেই প্রয়োগ হয়।
+* `ref` দেওয়া কোনো Fragment-এর প্রথম স্তরের প্রতিটি DOM চাইল্ড নোডে `reactFragments` প্রপার্টি থাকে। এটি একটি `Set<FragmentInstance>`, যেখানে এলিমেন্টটির সাথে যুক্ত সব Fragment ইনস্ট্যান্স থাকে। এভাবে একাধিক Fragment-এর জন্য [একটি শেয়ার করা observer ক্যাশ করে রাখা](#caching-global-intersection-observer) যায়।
 
 ---
 
@@ -459,9 +459,9 @@ function PostBody({ body }) {
 
 ---
 
-### Adding event listeners without a wrapper element {/*adding-event-listeners-without-wrapper*/}
+### wrapper এলিমেন্ট ছাড়াই ইভেন্ট লিসেনার যোগ করা {/*adding-event-listeners-without-wrapper*/}
 
-Fragment `ref`s let you add event listeners to a group of elements without adding a wrapper DOM node. Use a [ref callback](/reference/react-dom/components/common#ref-callback) to attach and clean up listeners:
+Fragment-এর `ref` দিয়ে wrapper DOM নোড যোগ না করেই একদল এলিমেন্টে ইভেন্ট লিসেনার যোগ করা যায়। লিসেনার যোগ করতে এবং পরে সরাতে একটি [ref কলব্যাক](/reference/react-dom/components/common#ref-callback) ব্যবহার করুন:
 
 <Sandpack>
 
@@ -520,13 +520,13 @@ export default function App() {
 
 </Sandpack>
 
-The `addEventListener` call applies the listener to every first-level DOM child of the Fragment. When children are dynamically added or removed, the `FragmentInstance` automatically adds or removes the listener.
+`addEventListener` কলটি Fragment-এর প্রথম স্তরের সব DOM চাইল্ড নোডে লিসেনার যোগ করে। চাইল্ড নোড যোগ বা সরানো হলে `FragmentInstance` নিজে থেকেই সেই নোডে লিসেনার যোগ করে বা সরিয়ে দেয়।
 
 <DeepDive>
 
-#### Which children does a Fragment ref target? {/*which-children-does-a-fragment-ref-target*/}
+#### Fragment-এর ref কোন চাইল্ড নোডগুলোতে কাজ করে? {/*which-children-does-a-fragment-ref-target*/}
 
-A `FragmentInstance` targets the **first-level host (DOM) children** of the Fragment. Consider this tree:
+Fragment-এর **প্রথম স্তরের হোস্ট (DOM) চাইল্ড নোডগুলোতে** একটি `FragmentInstance` কাজ করে। এই ট্রিটি দেখুন:
 
 ```js
 <Fragment ref={ref}>
@@ -540,17 +540,17 @@ A `FragmentInstance` targets the **first-level host (DOM) children** of the Frag
 </Fragment>
 ```
 
-`Wrapper` is a React component, so the `FragmentInstance` looks through it to find DOM nodes. The targeted children are `A`, `B`, and `D`. `C` is not targeted because it is nested inside the DOM element `B`.
+`Wrapper` একটি React কম্পোনেন্ট, তাই `FragmentInstance` এর ভেতরে DOM নোড খোঁজে। এখানে `A`, `B`, এবং `D`-তে কাজ করে। `C`-তে কাজ করে না, কারণ সেটি `B` DOM এলিমেন্টের ভেতরে আছে।
 
-Methods like `addEventListener`, `observeUsing`, and `getClientRects` operate on these first-level DOM children. `focus` and `focusLast` are different—they search *all* nested children depth-first to find focusable elements.
+`addEventListener`, `observeUsing`, এবং `getClientRects`-এর মতো মেথডগুলো প্রথম স্তরের এই DOM চাইল্ড নোডগুলোতে কাজ করে। `focus` ও `focusLast` ফোকাস করা যায় এমন এলিমেন্ট খুঁজতে *সব* নেস্টেড চাইল্ড নোড depth-first ক্রমে দেখে।
 
 </DeepDive>
 
 ---
 
-### Managing focus across a group of elements {/*managing-focus-across-elements*/}
+### একদল এলিমেন্টের মধ্যে ফোকাস পরিচালনা করা {/*managing-focus-across-elements*/}
 
-Fragment `ref`s provide `focus`, `focusLast`, and `blur` methods that operate across all DOM nodes within the Fragment:
+Fragment-এর `ref` থেকে `focus`, `focusLast`, এবং `blur` মেথড পাওয়া যায়। এগুলো Fragment-এর ভেতরের সব DOM নোডে কাজ করে:
 
 <Sandpack>
 
@@ -629,13 +629,13 @@ label {
 
 </Sandpack>
 
-Calling `focus()` focuses the `street` input—even though it is nested inside a `<fieldset>` and `<label>`. `focus()` searches depth-first through all nested children, not just direct children of the Fragment. `focusLast()` does the same in reverse, and `blur()` removes focus if the currently focused element is within the Fragment.
+`focus()` কল করলে `street` ইনপুটে ফোকাস পড়ে, যদিও সেটি একটি `<fieldset>` ও `<label>`-এর ভেতরে আছে। `focus()` শুধু Fragment-এর সরাসরি চাইল্ড নোডে সীমাবদ্ধ না থেকে সব নেস্টেড চাইল্ড নোড depth-first ক্রমে খোঁজে। `focusLast()` বিপরীত ক্রমে একই কাজ করে। বর্তমানে ফোকাস করা এলিমেন্টটি Fragment-এর ভেতরে থাকলে `blur()` সেটি থেকে ফোকাস সরিয়ে দেয়।
 
 ---
 
-### Scrolling a group of elements into view {/*scrolling-group-into-view*/}
+### একদল এলিমেন্টকে স্ক্রল করে দৃশ্যমান অংশে আনা {/*scrolling-group-into-view*/}
 
-Use `scrollIntoView` to scroll a Fragment's children into view without a wrapper element. Pass `true` (or omit the argument) to scroll the first child to the top. Pass `false` to scroll the last child to the bottom:
+wrapper এলিমেন্ট ছাড়াই Fragment-এর চাইল্ড নোডগুলোকে স্ক্রল করে দৃশ্যমান অংশে আনতে `scrollIntoView` ব্যবহার করুন। প্রথম চাইল্ড নোডকে ওপরের প্রান্তে আনতে `true` দিন (অথবা আর্গুমেন্টটি বাদ দিন)। শেষ চাইল্ড নোডকে নিচের প্রান্তে আনতে `false` দিন:
 
 <Sandpack>
 
@@ -727,9 +727,9 @@ p {
 
 ---
 
-### Observing visibility without a wrapper element {/*observing-visibility-without-wrapper*/}
+### wrapper এলিমেন্ট ছাড়াই দৃশ্যমানতা পর্যবেক্ষণ করা {/*observing-visibility-without-wrapper*/}
 
-Use `observeUsing` to attach an `IntersectionObserver` to all first-level DOM children of a Fragment. This lets you track visibility without requiring child components to expose `ref`s or adding a wrapper element:
+Fragment-এর প্রথম স্তরের সব DOM চাইল্ড নোডে একটি `IntersectionObserver` যুক্ত করতে `observeUsing` ব্যবহার করুন। এতে চাইল্ড কম্পোনেন্ট থেকে `ref` প্রকাশ করা বা wrapper এলিমেন্ট যোগ করা ছাড়াই দৃশ্যমানতা পর্যবেক্ষণ করতে পারবেন:
 
 <Sandpack>
 
@@ -839,11 +839,11 @@ export default function Card({ title }) {
 
 ---
 
-### Caching a global IntersectionObserver {/*caching-global-intersection-observer*/}
+### একটি গ্লোবাল IntersectionObserver ক্যাশ করে রাখা {/*caching-global-intersection-observer*/}
 
-A common performance optimization for sites with many observers is to share a single IntersectionObserver per config and route its entries to the correct callbacks based on which element intersected. Fragment `ref`s support this same pattern through the `reactFragments` property.
+অনেক observer থাকা সাইটের পারফরম্যান্স উন্নত করার একটি প্রচলিত উপায় হলো প্রতিটি কনফিগারেশনের জন্য একটি IntersectionObserver শেয়ার করা। কোন এলিমেন্টটি intersect করেছে, তার ভিত্তিতে observer-এর এন্ট্রিগুলো সঠিক কলব্যাকে পাঠানো হয়। Fragment-এর `ref`-এ `reactFragments` প্রপার্টি দিয়ে একই পদ্ধতি ব্যবহার করতে পারবেন।
 
-Each first-level DOM child of a Fragment with a `ref` has a `reactFragments` property: a `Set` of `FragmentInstance` objects that contain that element. When the shared observer fires, you can use this property to look up which `FragmentInstance` owns the intersecting element and run the right callbacks.
+`ref` দেওয়া কোনো Fragment-এর প্রথম স্তরের প্রতিটি DOM চাইল্ড নোডে `reactFragments` প্রপার্টি থাকে। এটি একটি `Set`, যাতে ওই এলিমেন্টটি ধারণ করে এমন `FragmentInstance` অবজেক্টগুলো থাকে। শেয়ার করা observer চালু হলে এখান থেকে খুঁজে নিতে পারবেন, intersect করা এলিমেন্টটি কোন `FragmentInstance`-এর অন্তর্ভুক্ত এবং কোন কলব্যাক চালাতে হবে।
 
 <Sandpack>
 
@@ -1027,4 +1027,4 @@ export default function Card({ title, className }) {
 
 </Sandpack>
 
-Multiple `ObservedGroup` components with the same options reuse a single `IntersectionObserver`. When either section scrolls into view, the shared observer fires and uses `reactFragments` to route the entry to the correct callback.
+একই অপশন ব্যবহার করা একাধিক `ObservedGroup` কম্পোনেন্ট একটি `IntersectionObserver` শেয়ার করে। যেকোনো সেকশন স্ক্রল করে দৃশ্যমান অংশে এলে শেয়ার করা observer চালু হয় এবং `reactFragments` ব্যবহার করে এন্ট্রিটি সঠিক কলব্যাকে পাঠায়।
