@@ -33,7 +33,7 @@ React সকল প্রকার ব্রাউজার বিল্ট-ই�
 
 ---
 
-## Resource and Metadata Components {/*resource-and-metadata-components*/}
+## রিসোর্স ও মেটাডেটা কম্পোনেন্ট {/*resource-and-metadata-components*/}
 
 এই বিল্ট-ইন ব্রাউজার কম্পোনেন্টগুলি আপনাকে বাহ্যিক রিসোর্স লোড করতে অথবা ডকুমেন্টে মেটাডেটা দিয়ে মার্ক করতে দেয়:
 
