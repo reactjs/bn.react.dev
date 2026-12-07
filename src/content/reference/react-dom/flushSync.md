@@ -134,12 +134,12 @@ export default function PrintApp() {
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
+## সমস্যার সমাধান {/*troubleshooting*/}
 
-### I'm getting an error: "flushSync was called from inside a lifecycle method" {/*im-getting-an-error-flushsync-was-called-from-inside-a-lifecycle-method*/}
+### একটি এরর দেখাচ্ছে: "flushSync was called from inside a lifecycle method" {/*im-getting-an-error-flushsync-was-called-from-inside-a-lifecycle-method*/}
 
 
-React cannot `flushSync` in the middle of a render. If you do, it will noop and warn:
+রেন্ডার চলার সময় React `flushSync` চালাতে পারে না। ওই সময়ে এটি কল করলে কোনো কাজ হবে না, আর React একটি সতর্কবার্তা দেখাবে:
 
 <ConsoleBlock level="error">
 
@@ -147,13 +147,13 @@ Warning: flushSync was called from inside a lifecycle method. React cannot flush
 
 </ConsoleBlock>
 
-This includes calling `flushSync` inside:
+এর মধ্যে নিচের জায়গাগুলোতে `flushSync` কল করাও পড়ে:
 
-- rendering a component.
-- `useLayoutEffect` or `useEffect` hooks.
-- Class component lifecycle methods.
+- কম্পোনেন্ট রেন্ডার করার সময়।
+- `useLayoutEffect` বা `useEffect` Hook-এর ভেতরে।
+- ক্লাস কম্পোনেন্টের লাইফসাইকেল মেথডের ভেতরে।
 
-For example, calling `flushSync` in an Effect will noop and warn:
+যেমন, কোনো Effect-এর ভেতর `flushSync` কল করলে কোনো কাজ হবে না, আর একটি সতর্কবার্তা দেখাবে:
 
 ```js
 import { useEffect } from 'react';
@@ -171,7 +171,7 @@ function MyComponent() {
 }
 ```
 
-To fix this, you usually want to move the `flushSync` call to an event:
+এটি ঠিক করতে সাধারণত `flushSync` কলটি কোনো ইভেন্ট হ্যান্ডলারে সরিয়ে নিতে পারেন:
 
 ```js
 function handleClick() {
@@ -183,7 +183,7 @@ function handleClick() {
 ```
 
 
-If it's difficult to move to an event, you can defer `flushSync` in a microtask:
+ইভেন্ট হ্যান্ডলারে সরানো কঠিন হলে `flushSync`-কে একটি মাইক্রোটাস্কে চালানোর জন্য রেখে দিতে পারেন:
 
 ```js {3,7}
 useEffect(() => {
@@ -196,10 +196,10 @@ useEffect(() => {
 }, []);
 ```
 
-This will allow the current render to finish and schedule another synchronous render to flush the updates.
+এতে চলমান রেন্ডারটি শেষ হতে পারবে এবং আপডেটগুলো সঙ্গে সঙ্গে প্রয়োগ করতে আরেকটি সিঙ্ক্রোনাস রেন্ডারের ব্যবস্থা হবে।
 
 <Pitfall>
 
-`flushSync` can significantly hurt performance, but this particular pattern is even worse for performance. Exhaust all other options before calling `flushSync` in a microtask as an escape hatch.
+`flushSync` পারফরম্যান্স অনেক কমিয়ে দিতে পারে। এই পদ্ধতিতে পারফরম্যান্সের ক্ষতি আরও বেশি। তাই শেষ উপায় হিসেবে মাইক্রোটাস্কের ভেতরে `flushSync` কল করার আগে বাকি সব উপায় চেষ্টা করে দেখুন।
 
 </Pitfall>
