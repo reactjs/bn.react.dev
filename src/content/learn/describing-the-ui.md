@@ -530,7 +530,7 @@ React কম্পোনেন্ট এবং মডিউলের ভেত�
 
 একটা React রেন্ডার ট্রি হল কম্পোনেন্টের মাঝে থাকা প্যারেন্ট-চাইল্ড সম্পর্কের একটা প্রতিফলন।
 
-<Diagram name="generic_render_tree" height={250} width={500} alt="A tree graph with five nodes, with each node representing a component. The root node is located at the top of the tree graph and is labelled 'Root Component'. It has two arrows extending down to two nodes labelled 'Component A' and 'Component C'. Each of the arrows is labelled with 'renders'. 'Component A' has a single 'renders' arrow to a node labelled 'Component B'. 'Component C' has a single 'renders' arrow to a node labelled 'Component D'.">
+<Diagram name="generic_render_tree" height={250} width={500} alt="পাঁচটি নোডের একটি ট্রি। প্রতিটি নোড একটি কম্পোনেন্টকে বোঝায়। ট্রির সবচেয়ে উপরে 'Root Component' লেখা রুট নোডটি আছে। সেখান থেকে নিচে 'Component A' ও 'Component C' নোড পর্যন্ত দুটি তির গেছে। প্রতিটি তিরে 'renders' লেখা। 'Component A' থেকে 'Component B' নোড পর্যন্ত একটি 'renders' তির গেছে। একইভাবে 'Component C' থেকে 'Component D' নোড পর্যন্ত একটি 'renders' তির গেছে।">
 
 React রেন্ডার ট্রিয়ের একটি উদাহরণ।
 
@@ -540,7 +540,7 @@ React রেন্ডার ট্রিয়ের একটি উদাহর�
 
 জাভাস্ক্রিপ্ট মডিউলগুলোর মধ্যকার সম্পর্ক মডেলিং আপনার অ্যাপ বুঝবার জন্য অন্য একটি কার্যকর উপায়। এটাকে আমরা module dependency tree বলে অভিহিত করি।
 
-<Diagram name="generic_dependency_tree" height={250} width={500} alt="A tree graph with five nodes. Each node represents a JavaScript module. The top-most node is labelled 'RootModule.js'. It has three arrows extending to the nodes: 'ModuleA.js', 'ModuleB.js', and 'ModuleC.js'. Each arrow is labelled as 'imports'. 'ModuleC.js' node has a single 'imports' arrow that points to a node labelled 'ModuleD.js'.">
+<Diagram name="generic_dependency_tree" height={250} width={500} alt="পাঁচটি নোডের একটি ট্রি। প্রতিটি নোড একটি জাভাস্ক্রিপ্ট মডিউলকে বোঝায়। সবচেয়ে উপরের নোডে 'RootModule.js' লেখা। সেখান থেকে 'ModuleA.js', 'ModuleB.js' ও 'ModuleC.js' নোড পর্যন্ত তিনটি তির গেছে। প্রতিটি তিরে 'imports' লেখা। 'ModuleC.js' নোড থেকে 'ModuleD.js' নোড পর্যন্ত একটি 'imports' তির গেছে।">
 
 Module dependency tree এর একটি উদাহরণ।
 
