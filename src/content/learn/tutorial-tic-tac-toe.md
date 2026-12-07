@@ -295,7 +295,7 @@ export default function Square() {
 }
 ```
 
-_browser_ সেকশনে নিচের মত X সহ একটি বর্গ দেখানোর কথা:
+_browser_ সেকশনে নিচের মতো X লেখা একটি ঘর দেখানোর কথা:
 
 ![X লেখা একটি ঘর](../images/tutorial/x-filled-square.png)
 
