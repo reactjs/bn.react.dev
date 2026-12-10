@@ -96,18 +96,18 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onDragStartCapture`: `onDragStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। কোনো বৈধ ড্রপ টার্গেটে কিছু ড্রপ করা হলে ফায়ার হয়।
 * `onDropCapture`: `onDrop`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* `onFocus`: A [`FocusEvent` handler](#focusevent-handler) function. Fires when an element receives focus. Unlike the built-in browser [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) event, in React the `onFocus` event bubbles.
-* `onFocusCapture`: A version of `onFocus` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when an element programmatically captures a pointer.
-* `onGotPointerCaptureCapture`: A version of `onGotPointerCapture` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Fires when a key is pressed.
-* `onKeyDownCapture`: A version of `onKeyDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyPress`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Deprecated. Use `onKeyDown` or `onBeforeInput` instead.
-* `onKeyPressCapture`: A version of `onKeyPress` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Fires when a key is released.
-* `onKeyUpCapture`: A version of `onKeyUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onLostPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/lostpointercapture_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when an element stops capturing a pointer.
-* `onLostPointerCaptureCapture`: A version of `onLostPointerCapture` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* `onFocus`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস পেলে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) ইভেন্টের চেয়ে ভিন্নভাবে, React-এ `onFocus` ইভেন্ট বাবল করে।
+* `onFocusCapture`: `onFocus`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট প্রোগ্রাম্যাটিকভাবে পয়েন্টার ক্যাপচার করলে ফায়ার হয়।
+* `onGotPointerCaptureCapture`: `onGotPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। কোনো কী চাপা হলে ফায়ার হয়।
+* `onKeyDownCapture`: `onKeyDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyPress`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। এটি ডেপ্রিকেটেড। এর বদলে `onKeyDown` বা `onBeforeInput` ব্যবহার করুন।
+* `onKeyPressCapture`: `onKeyPress`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। কোনো কী ছেড়ে দেওয়া হলে ফায়ার হয়।
+* `onKeyUpCapture`: `onKeyUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onLostPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/lostpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট পয়েন্টার ক্যাপচার করা বন্ধ করলে ফায়ার হয়।
+* `onLostPointerCaptureCapture`: `onLostPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onMouseDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer is pressed down.
 * `onMouseDownCapture`: A version of `onMouseDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onMouseEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves inside an element. Does not have a capture phase. Instead, `onMouseLeave` and `onMouseEnter` propagate from the element being left to the one being entered.
