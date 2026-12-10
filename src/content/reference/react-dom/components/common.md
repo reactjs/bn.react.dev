@@ -284,9 +284,9 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 ---
 
-### React event object {/*react-event-object*/}
+### React ইভেন্ট অবজেক্ট {/*react-event-object*/}
 
-Your event handlers will receive a *React event object.* It is also sometimes known as a "synthetic event".
+আপনার ইভেন্ট হ্যান্ডলারগুলো একটি *React ইভেন্ট অবজেক্ট* পাবে। এটি কখনো কখনো "synthetic event" নামেও পরিচিত।
 
 ```js
 <button onClick={e => {
@@ -294,26 +294,26 @@ Your event handlers will receive a *React event object.* It is also sometimes kn
 }} />
 ```
 
-It conforms to the same standard as the underlying DOM events, but fixes some browser inconsistencies.
+এটি অন্তর্নিহিত DOM ইভেন্টের মতো একই স্ট্যান্ডার্ড অনুসরণ করে, তবে ব্রাউজারভেদে কিছু অসামঞ্জস্যতা ঠিক করে দেয়।
 
-Some React events do not map directly to the browser's native events. For example in `onMouseLeave`, `e.nativeEvent` will point to a `mouseout` event. The specific mapping is not part of the public API and may change in the future. If you need the underlying browser event for some reason, read it from `e.nativeEvent`.
+কিছু React ইভেন্ট সরাসরি ব্রাউজারের নেটিভ ইভেন্টের সাথে ম্যাপ করে না। উদাহরণস্বরূপ, `onMouseLeave`-এ `e.nativeEvent` একটি `mouseout` ইভেন্টকে নির্দেশ করে। এই নির্দিষ্ট ম্যাপিং পাবলিক API-এর অংশ নয় এবং ভবিষ্যতে পরিবর্তন হতে পারে। কোনো কারণে অন্তর্নিহিত ব্রাউজার ইভেন্টের প্রয়োজন হলে তা `e.nativeEvent` থেকে পড়ুন।
 
-#### Properties {/*react-event-object-properties*/}
+#### প্রপার্টি {/*react-event-object-properties*/}
 
-React event objects implement some of the standard [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) properties:
+React ইভেন্ট অবজেক্টগুলো স্ট্যান্ডার্ড [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)-এর কিছু প্রপার্টি বাস্তবায়ন করে:
 
-* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): A boolean. Returns whether the event bubbles through the DOM.
-* [`cancelable`](https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelable): A boolean. Returns whether the event can be canceled.
-* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): A DOM node. Returns the node to which the current handler is attached in the React tree.
-* [`defaultPrevented`](https://developer.mozilla.org/en-US/docs/Web/API/Event/defaultPrevented): A boolean. Returns whether `preventDefault` was called.
-* [`eventPhase`](https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase): A number. Returns which phase the event is currently in.
-* [`isTrusted`](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted): A boolean. Returns whether the event was initiated by user.
-* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): A DOM node. Returns the node on which the event has occurred (which could be a distant child).
-* [`timeStamp`](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp): A number. Returns the time when the event occurred.
+* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): একটি বুলিয়ান। ইভেন্টটি DOM-এর মধ্য দিয়ে বাবল করে কি না তা রিটার্ন করে।
+* [`cancelable`](https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelable): একটি বুলিয়ান। ইভেন্টটি বাতিল (cancel) করা যাবে কি না তা রিটার্ন করে।
+* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): একটি DOM নোড। React ট্রিতে বর্তমান হ্যান্ডলারটি যে নোডের সাথে যুক্ত আছে তা রিটার্ন করে।
+* [`defaultPrevented`](https://developer.mozilla.org/en-US/docs/Web/API/Event/defaultPrevented): একটি বুলিয়ান। `preventDefault` কল করা হয়েছে কি না তা রিটার্ন করে।
+* [`eventPhase`](https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase): একটি সংখ্যা। ইভেন্টটি বর্তমানে কোন ফেজে আছে তা রিটার্ন করে।
+* [`isTrusted`](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted): একটি বুলিয়ান। ইভেন্টটি ব্যবহারকারীর মাধ্যমে শুরু হয়েছে কি না তা রিটার্ন করে।
+* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): একটি DOM নোড। যে নোডে ইভেন্টটি ঘটেছে (যা দূরের কোনো চাইল্ডও হতে পারে) তা রিটার্ন করে।
+* [`timeStamp`](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp): একটি সংখ্যা। ইভেন্টটি কখন ঘটেছে সেই সময় রিটার্ন করে।
 
-Additionally, React event objects provide these properties:
+অতিরিক্তভাবে, React ইভেন্ট অবজেক্টগুলো এই প্রপার্টিগুলো প্রদান করে:
 
-* `nativeEvent`: A DOM [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event). The original browser event object.
+* `nativeEvent`: একটি DOM [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)। আসল ব্রাউজার ইভেন্ট অবজেক্ট।
 
 #### Methods {/*react-event-object-methods*/}
 
