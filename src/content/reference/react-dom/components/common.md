@@ -335,9 +335,9 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 ---
 
-### `AnimationEvent` handler function {/*animationevent-handler*/}
+### `AnimationEvent` হ্যান্ডলার ফাংশন {/*animationevent-handler*/}
 
-An event handler type for the [CSS animation](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations) events.
+[CSS অ্যানিমেশন](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -347,18 +347,18 @@ An event handler type for the [CSS animation](https://developer.mozilla.org/en-U
 />
 ```
 
-#### Parameters {/*animationevent-handler-parameters*/}
+#### প্যারামিটারস {/*animationevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent) প্রপার্টিগুলো থাকে:
   * [`animationName`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/animationName)
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/elapsedTime)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/pseudoElement)
 
 ---
 
-### `ClipboardEvent` handler function {/*clipboadevent-handler*/}
+### `ClipboardEvent` হ্যান্ডলার ফাংশন {/*clipboadevent-handler*/}
 
-An event handler type for the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) events.
+[Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -368,17 +368,17 @@ An event handler type for the [Clipboard API](https://developer.mozilla.org/en-U
 />
 ```
 
-#### Parameters {/*clipboadevent-handler-parameters*/}
+#### প্যারামিটারস {/*clipboadevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent) প্রপার্টিগুলো থাকে:
 
   * [`clipboardData`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/clipboardData)
 
 ---
 
-### `CompositionEvent` handler function {/*compositionevent-handler*/}
+### `CompositionEvent` হ্যান্ডলার ফাংশন {/*compositionevent-handler*/}
 
-An event handler type for the [input method editor (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) events.
+[ইনপুট মেথড এডিটর (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -388,9 +388,9 @@ An event handler type for the [input method editor (IME)](https://developer.mozi
 />
 ```
 
-#### Parameters {/*compositionevent-handler-parameters*/}
+#### প্যারামিটারস {/*compositionevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent) প্রপার্টিগুলো থাকে:
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/data)
 
 ---
