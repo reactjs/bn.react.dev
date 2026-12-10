@@ -315,23 +315,23 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 * `nativeEvent`: একটি DOM [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)। আসল ব্রাউজার ইভেন্ট অবজেক্ট।
 
-#### Methods {/*react-event-object-methods*/}
+#### মেথড {/*react-event-object-methods*/}
 
-React event objects implement some of the standard [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) methods:
+React ইভেন্ট অবজেক্টগুলো স্ট্যান্ডার্ড [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)-এর কিছু মেথড বাস্তবায়ন করে:
 
-* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): Prevents the default browser action for the event.
-* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): Stops the event propagation through the React tree.
+* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): ইভেন্টটির জন্য ব্রাউজারের ডিফল্ট অ্যাকশন আটকে দেয়।
+* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): React ট্রির মধ্য দিয়ে ইভেন্টের প্রোপাগেশন থামিয়ে দেয়।
 
-Additionally, React event objects provide these methods:
+অতিরিক্তভাবে, React ইভেন্ট অবজেক্টগুলো এই মেথডগুলো প্রদান করে:
 
-* `isDefaultPrevented()`: Returns a boolean value indicating whether `preventDefault` was called.
-* `isPropagationStopped()`: Returns a boolean value indicating whether `stopPropagation` was called.
-* `persist()`: Not used with React DOM. With React Native, call this to read event's properties after the event.
-* `isPersistent()`: Not used with React DOM. With React Native, returns whether `persist` has been called.
+* `isDefaultPrevented()`: `preventDefault` কল করা হয়েছে কি না তা নির্দেশ করে একটি বুলিয়ান ভ্যালু রিটার্ন করে।
+* `isPropagationStopped()`: `stopPropagation` কল করা হয়েছে কি না তা নির্দেশ করে একটি বুলিয়ান ভ্যালু রিটার্ন করে।
+* `persist()`: React DOM-এর সাথে ব্যবহৃত হয় না। React Native-এ ইভেন্ট শেষ হওয়ার পর ইভেন্টের প্রপার্টিগুলো পড়তে এটি কল করুন।
+* `isPersistent()`: React DOM-এর সাথে ব্যবহৃত হয় না। React Native-এ `persist` কল করা হয়েছে কি না তা রিটার্ন করে।
 
-#### Caveats {/*react-event-object-caveats*/}
+#### সতর্কতা {/*react-event-object-caveats*/}
 
-* The values of `currentTarget`, `eventPhase`, `target`, and `type` reflect the values your React code expects. Under the hood, React attaches event handlers at the root, but this is not reflected in React event objects. For example, `e.currentTarget` may not be the same as the underlying `e.nativeEvent.currentTarget`. For polyfilled events, `e.type` (React event type) may differ from `e.nativeEvent.type` (underlying type).
+* `currentTarget`, `eventPhase`, `target`, এবং `type`-এর মানগুলো আপনার React কোডের প্রত্যাশিত মানই প্রতিফলিত করে। ভেতরে React ইভেন্ট হ্যান্ডলারগুলো রুটে যুক্ত করে, তবে তা React ইভেন্ট অবজেক্টে প্রতিফলিত হয় না। উদাহরণস্বরূপ, `e.currentTarget` এবং অন্তর্নিহিত `e.nativeEvent.currentTarget` এক নাও হতে পারে। পলিফিল করা ইভেন্টের ক্ষেত্রে `e.type` (React ইভেন্ট টাইপ) অন্তর্নিহিত `e.nativeEvent.type` থেকে ভিন্ন হতে পারে।
 
 ---
 
