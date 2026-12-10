@@ -223,21 +223,21 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onSeekedCapture`: `onSeeked`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onSeeking`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো সিক (seek) অপারেশন শুরু হলে ফায়ার হয়।
 * `onSeekingCapture`: `onSeeking`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onStalled`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event): An [`Event` handler](#event-handler) function. Fires when the browser is waiting for data but it keeps not loading.
-* `onStalledCapture`: A version of `onStalled` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSuspend`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/suspend_event): An [`Event` handler](#event-handler) function. Fires when loading the resource was suspended.
-* `onSuspendCapture`: A version of `onSuspend` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTimeUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event): An [`Event` handler](#event-handler) function. Fires when the current playback time updates.
-* `onTimeUpdateCapture`: A version of `onTimeUpdate` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onVolumeChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event): An [`Event` handler](#event-handler) function. Fires when the volume has changed.
-* `onVolumeChangeCapture`: A version of `onVolumeChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onWaiting`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event): An [`Event` handler](#event-handler) function. Fires when the playback stopped due to temporary lack of data.
-* `onWaitingCapture`: A version of `onWaiting` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onStalled`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্রাউজার ডেটার জন্য অপেক্ষা করতে থাকলেও ডেটা লোড না হলে ফায়ার হয়।
+* `onStalledCapture`: `onStalled`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSuspend`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/suspend_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড হওয়া স্থগিত হলে ফায়ার হয়।
+* `onSuspendCapture`: `onSuspend`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTimeUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। বর্তমান প্লেব্যাক সময় আপডেট হলে ফায়ার হয়।
+* `onTimeUpdateCapture`: `onTimeUpdate`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onVolumeChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ভলিউম পরিবর্তন হলে ফায়ার হয়।
+* `onVolumeChangeCapture`: `onVolumeChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onWaiting`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। সাময়িকভাবে ডেটার অভাবে প্লেব্যাক থেমে গেলে ফায়ার হয়।
+* `onWaitingCapture`: `onWaiting`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-#### Caveats {/*common-caveats*/}
+#### সতর্কতা {/*common-caveats*/}
 
-- You cannot pass both `children` and `dangerouslySetInnerHTML` at the same time.
-- Some events (like `onAbort` and `onLoad`) don't bubble in the browser, but bubble in React.
+- আপনি একই সাথে `children` এবং `dangerouslySetInnerHTML` উভয়ই পাস করতে পারবেন না।
+- কিছু ইভেন্ট (যেমন `onAbort` এবং `onLoad`) ব্রাউজারে বাবল করে না, কিন্তু React-এ বাবল করে।
 
 ---
 
