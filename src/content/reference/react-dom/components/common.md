@@ -476,34 +476,34 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 ---
 
-### `Event` handler function {/*event-handler*/}
+### `Event` হ্যান্ডলার ফাংশন {/*event-handler*/}
 
-An event handler type for generic events.
+সাধারণ ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
-#### Parameters {/*event-handler-parameters*/}
+#### প্যারামিটারস {/*event-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with no additional properties.
+* `e`: কোনো অতিরিক্ত প্রপার্টি ছাড়া একটি [React ইভেন্ট অবজেক্ট](#react-event-object)।
 
 ---
 
-### `InputEvent` handler function {/*inputevent-handler*/}
+### `InputEvent` হ্যান্ডলার ফাংশন {/*inputevent-handler*/}
 
-An event handler type for the `onBeforeInput` event.
+`onBeforeInput` ইভেন্টের জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input onBeforeInput={e => console.log('onBeforeInput')} />
 ```
 
-#### Parameters {/*inputevent-handler-parameters*/}
+#### প্যারামিটারস {/*inputevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent) প্রপার্টিগুলো থাকে:
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/data)
 
 ---
 
-### `KeyboardEvent` handler function {/*keyboardevent-handler*/}
+### `KeyboardEvent` হ্যান্ডলার ফাংশন {/*keyboardevent-handler*/}
 
-An event handler type for keyboard events.
+কীবোর্ড ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -512,11 +512,11 @@ An event handler type for keyboard events.
 />
 ```
 
-[See an example.](#handling-keyboard-events)
+[একটি উদাহরণ দেখুন।](#handling-keyboard-events)
 
-#### Parameters {/*keyboardevent-handler-parameters*/}
+#### প্যারামিটারস {/*keyboardevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/altKey)
   * [`charCode`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/charCode)
   * [`code`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code)
@@ -531,7 +531,7 @@ An event handler type for keyboard events.
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/shiftKey)
   * [`which`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/which)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
