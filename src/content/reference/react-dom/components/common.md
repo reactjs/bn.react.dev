@@ -76,14 +76,14 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onCompositionEndCapture`: `onCompositionEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onCompositionUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event): একটি [`CompositionEvent` হ্যান্ডলার](#compositionevent-handler) ফাংশন। কোনো [ইনপুট মেথড এডিটর](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) নতুন কোনো অক্ষর পেলে ফায়ার হয়।
 * `onCompositionUpdateCapture`: `onCompositionUpdate`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onContextMenu`](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the user tries to open a context menu.
-* `onContextMenuCapture`: A version of `onContextMenu` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCopy`](https://developer.mozilla.org/en-US/docs/Web/API/Element/copy_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to copy something into the clipboard.
-* `onCopyCapture`: A version of `onCopy` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/cut_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to cut something into the clipboard.
-* `onCutCapture`: A version of `onCut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onDoubleClick`: A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the user clicks twice. Corresponds to the browser [`dblclick` event.](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event)
-* `onDoubleClickCapture`: A version of `onDoubleClick` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onContextMenu`](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। ব্যবহারকারী কনটেক্সট মেনু খোলার চেষ্টা করলে ফায়ার হয়।
+* `onContextMenuCapture`: `onContextMenu`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCopy`](https://developer.mozilla.org/en-US/docs/Web/API/Element/copy_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ডে কিছু কপি করার চেষ্টা করলে ফায়ার হয়।
+* `onCopyCapture`: `onCopy`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/cut_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ডে কিছু কাট করার চেষ্টা করলে ফায়ার হয়।
+* `onCutCapture`: `onCut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onDoubleClick`: একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। ব্যবহারকারী পরপর দুইবার ক্লিক করলে ফায়ার হয়। এটি ব্রাউজারের [`dblclick` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event) সমতুল্য।
+* `onDoubleClickCapture`: `onDoubleClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onDrag`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event): A [`DragEvent` handler](#dragevent-handler) function. Fires while the user is dragging something.
 * `onDragCapture`: A version of `onDrag` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onDragEnd`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the user stops dragging something.
