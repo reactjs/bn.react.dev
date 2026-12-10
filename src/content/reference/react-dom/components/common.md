@@ -638,9 +638,9 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 ---
 
-### `TouchEvent` handler function {/*touchevent-handler*/}
+### `TouchEvent` হ্যান্ডলার ফাংশন {/*touchevent-handler*/}
 
-An event handler type for [touch events.](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events)
+[টাচ ইভেন্টগুলোর](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events) জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -651,9 +651,9 @@ An event handler type for [touch events.](https://developer.mozilla.org/en-US/do
 />
 ```
 
-#### Parameters {/*touchevent-handler-parameters*/}
+#### প্যারামিটারস {/*touchevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/altKey)
   * [`ctrlKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/ctrlKey)
   * [`changedTouches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/changedTouches)
@@ -663,16 +663,16 @@ An event handler type for [touch events.](https://developer.mozilla.org/en-US/do
   * [`touches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/touches)
   * [`targetTouches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/targetTouches)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `TransitionEvent` handler function {/*transitionevent-handler*/}
+### `TransitionEvent` হ্যান্ডলার ফাংশন {/*transitionevent-handler*/}
 
-An event handler type for the CSS transition events.
+CSS ট্রানজিশন ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -680,18 +680,18 @@ An event handler type for the CSS transition events.
 />
 ```
 
-#### Parameters {/*transitionevent-handler-parameters*/}
+#### প্যারামিটারস {/*transitionevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent) প্রপার্টিগুলো থাকে:
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/elapsedTime)
   * [`propertyName`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/propertyName)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/pseudoElement)
 
 ---
 
-### `UIEvent` handler function {/*uievent-handler*/}
+### `UIEvent` হ্যান্ডলার ফাংশন {/*uievent-handler*/}
 
-An event handler type for generic UI events.
+সাধারণ UI ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -699,9 +699,9 @@ An event handler type for generic UI events.
 />
 ```
 
-#### Parameters {/*uievent-handler-parameters*/}
+#### প্যারামিটারস {/*uievent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলো থাকে:
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
