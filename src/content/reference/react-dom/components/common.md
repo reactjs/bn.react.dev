@@ -164,17 +164,17 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম সাবমিট হলে ফায়ার হয়।
 * `onSubmitCapture`: `onSubmit`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire only for the [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) elements. Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো কেবল [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* [`onCancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event): An [`Event` handler](#event-handler) function. Fires when the user tries to dismiss the dialog.
-* `onCancelCapture`: A version of `onCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onClose`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event): An [`Event` handler](#event-handler) function. Fires when a dialog has been closed.
-* `onCloseCapture`: A version of `onClose` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onCancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডায়ালগ বন্ধ করার চেষ্টা করলে ফায়ার হয়।
+* `onCancelCapture`: `onCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onClose`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ডায়ালগ বন্ধ হয়ে গেলে ফায়ার হয়।
+* `onCloseCapture`: `onClose`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire only for the [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) elements. Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো কেবল [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* [`onToggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event): An [`Event` handler](#event-handler) function. Fires when the user toggles the details.
-* `onToggleCapture`: A version of `onToggle` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onToggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডিটেইলস টগল করলে ফায়ার হয়।
+* `onToggleCapture`: `onToggle`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
 These events fire for [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe), [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object), [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/embed), [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link), and [SVG `<image>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/SVG_Image_Tag) elements. Unlike browser events, they bubble in React:
 
