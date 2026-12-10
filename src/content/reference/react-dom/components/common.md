@@ -261,26 +261,26 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 আপনি যখনই একটি *ভিন্ন* `ref` কলব্যাক পাস করবেন, তখনও React আপনার `ref` কলব্যাক কল করবে। উপরের উদাহরণে প্রতিটি রেন্ডারে `(node) => { ... }` একটি ভিন্ন ফাংশন। আপনার কম্পোনেন্ট রি-রেন্ডার হলে *আগের* ফাংশন থেকে রিটার্ন করা ক্লিনআপ ফাংশনটি কল হবে এবং *পরের* ফাংশনটি DOM নোডসহ কল হবে। কোনো ক্লিনআপ ফাংশন রিটার্ন না করা হলে, এর বদলে *আগের* ফাংশনটি আর্গুমেন্ট হিসেবে `null` দিয়ে কল হবে।
 
-#### Parameters {/*ref-callback-parameters*/}
+#### প্যারামিটারস {/*ref-callback-parameters*/}
 
-* `node`: A DOM node. React will pass you the DOM node when the ref gets attached. Unless you pass the same function reference for the `ref` callback on every render, the callback will get temporarily cleanup and re-create during every re-render of the component.
+* `node`: একটি DOM নোড। ref যুক্ত হলে React আপনাকে DOM নোডটি পাস করবে। আপনি যদি প্রতিটি রেন্ডারে `ref` কলব্যাকের জন্য একই ফাংশন রেফারেন্স পাস না করেন, তবে কম্পোনেন্টের প্রতিটি রি-রেন্ডারের সময় কলব্যাকটি সাময়িকভাবে ক্লিনআপ হয়ে আবার তৈরি হবে।
 
 <Note>
 
-#### React 19 added cleanup functions for `ref` callbacks. {/*react-19-added-cleanup-functions-for-ref-callbacks*/}
+#### React 19 `ref` কলব্যাকের জন্য ক্লিনআপ ফাংশন যুক্ত করেছে। {/*react-19-added-cleanup-functions-for-ref-callbacks*/}
 
-To support backwards compatibility, if a cleanup function is not returned from the `ref` callback, `node` will be called with `null` when the `ref` is detached. This behavior will be removed in a future version.
+ব্যাকওয়ার্ডস কম্প্যাটিবিলিটি বজায় রাখার জন্য `ref` কলব্যাক থেকে কোনো ক্লিনআপ ফাংশন রিটার্ন না করা হলে `ref` বিচ্ছিন্ন হওয়ার সময় `node`-কে `null` দিয়ে কল করা হবে। ভবিষ্যতের কোনো ভার্সনে এই আচরণ সরিয়ে ফেলা হবে।
 
 </Note>
 
-#### Returns {/*returns*/}
+#### রিটার্নস {/*returns*/}
 
-* **optional** `cleanup function`: When the `ref` is detached, React will call the cleanup function. If a function is not returned by the `ref` callback, React will call the callback again with `null` as the argument when the `ref` gets detached. This behavior will be removed in a future version.
+* **optional** `cleanup function`: `ref` বিচ্ছিন্ন হলে React এই ক্লিনআপ ফাংশনটি কল করবে। `ref` কলব্যাক কোনো ফাংশন রিটার্ন না করলে, `ref` বিচ্ছিন্ন হওয়ার সময় React কলব্যাকটিকে আবার আর্গুমেন্ট হিসেবে `null` দিয়ে কল করবে। ভবিষ্যতের কোনো ভার্সনে এই আচরণ সরিয়ে ফেলা হবে।
 
-#### Caveats {/*caveats*/}
+#### সতর্কতা {/*caveats*/}
 
-* When Strict Mode is on, React will **run one extra development-only setup+cleanup cycle** before the first real setup. This is a stress-test that ensures that your cleanup logic "mirrors" your setup logic and that it stops or undoes whatever the setup is doing. If this causes a problem, implement the cleanup function.
-* When you pass a *different* `ref` callback, React will call the *previous* callback's cleanup function if provided. If no cleanup function is defined, the `ref` callback will be called with `null` as the argument. The *next* function will be called with the DOM node.
+* Strict Mode চালু থাকলে প্রথম আসল সেটআপের আগে React **ডেভেলপমেন্টের জন্য একটি অতিরিক্ত setup+cleanup চক্র চালাবে**। এটি একটি স্ট্রেস-টেস্ট যা নিশ্চিত করে যে আপনার ক্লিনআপ লজিক সেটআপ লজিকের সাথে সামঞ্জস্যপূর্ণ এবং সেটআপ যা করেছে তা সঠিকভাবে থামায় বা ফিরিয়ে নেয়। এতে কোনো সমস্যা হলে ক্লিনআপ ফাংশন বাস্তবায়ন করুন।
+* আপনি যখন একটি *ভিন্ন* `ref` কলব্যাক পাস করেন, তখন দেওয়া থাকলে React *আগের* কলব্যাকের ক্লিনআপ ফাংশনটি কল করবে। কোনো ক্লিনআপ ফাংশন নির্ধারিত না থাকলে `ref` কলব্যাকটি আর্গুমেন্ট হিসেবে `null` দিয়ে কল হবে। এরপর *পরের* ফাংশনটি DOM নোডসহ কল হবে।
 
 ---
 
