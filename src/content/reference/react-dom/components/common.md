@@ -1,10 +1,10 @@
 ---
-title: "Common components (e.g. <div>)"
+title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 ---
 
 <Intro>
 
-All built-in browser components, such as [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div), support some common props and events.
+সকল বিল্ট-ইন ব্রাউজার কম্পোনেন্ট, যেমন [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div), কিছু সাধারণ প্রপ ও ইভেন্ট সাপোর্ট করে।
 
 </Intro>
 
@@ -12,31 +12,31 @@ All built-in browser components, such as [`<div>`](https://developer.mozilla.org
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
-### Common components (e.g. `<div>`) {/*common*/}
+### সাধারণ কম্পোনেন্ট (যেমন `<div>`) {/*common*/}
 
 ```js
 <div className="wrapper">Some content</div>
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*common-props*/}
+#### প্রপস {/*common-props*/}
 
-These special React props are supported for all built-in components:
+এই বিশেষ React প্রপগুলো সকল বিল্ট-ইন কম্পোনেন্টে সাপোর্ট করে:
 
-* `children`: A React node (an element, a string, a number, [a portal,](/reference/react-dom/createPortal) an empty node like `null`, `undefined` and booleans, or an array of other React nodes). Specifies the content inside the component. When you use JSX, you will usually specify the `children` prop implicitly by nesting tags like `<div><span /></div>`.
+* `children`: একটি React নোড (একটি এলিমেন্ট, স্ট্রিং, সংখ্যা, [একটি পোর্টাল](/reference/react-dom/createPortal), `null`, `undefined` ও বুলিয়ানের মতো ফাঁকা নোড, অথবা অন্যান্য React নোডের একটি অ্যারে)। এটি কম্পোনেন্টের ভেতরের কনটেন্ট নির্ধারণ করে। JSX ব্যবহার করলে আপনি সাধারণত `<div><span /></div>`-এর মতো ট্যাগ নেস্ট করে পরোক্ষভাবে `children` প্রপ উল্লেখ করেন।
 
-* `dangerouslySetInnerHTML`: An object of the form `{ __html: '<p>some html</p>' }` with a raw HTML string or [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) value inside. Overrides the [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) property of the DOM node and displays the passed HTML inside. This should be used with extreme caution! If the HTML inside isn't trusted (for example, if it's based on user data), you risk introducing an [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) vulnerability. [Read more about using `dangerouslySetInnerHTML`.](#dangerously-setting-the-inner-html)
+* `dangerouslySetInnerHTML`: `{ __html: '<p>some html</p>' }` আকৃতির একটি অবজেক্ট, যার ভেতরে সরাসরি একটি কাঁচা HTML স্ট্রিং অথবা [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) ভ্যালু থাকে। এটি DOM নোডের [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) প্রপার্টি ওভাররাইড করে এবং পাস করা HTML ভেতরে দেখায়। এটি অত্যন্ত সতর্কতার সাথে ব্যবহার করা উচিত! ভেতরের HTML বিশ্বস্ত না হলে (উদাহরণস্বরূপ, এটি যদি ব্যবহারকারীর ডেটার ওপর নির্ভর করে), তাহলে আপনার অ্যাপে [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) নিরাপত্তা ঝুঁকি তৈরি হতে পারে। [`dangerouslySetInnerHTML` ব্যবহার সম্পর্কে আরও পড়ুন।](#dangerously-setting-the-inner-html)
 
-* `ref`: A ref object from [`useRef`](/reference/react/useRef) or [`createRef`](/reference/react/createRef), or a [`ref` callback function,](#ref-callback) or a string for [legacy refs.](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) Your ref will be filled with the DOM element for this node. [Read more about manipulating the DOM with refs.](#manipulating-a-dom-node-with-a-ref)
+* `ref`: [`useRef`](/reference/react/useRef) বা [`createRef`](/reference/react/createRef) থেকে পাওয়া একটি ref অবজেক্ট, অথবা একটি [`ref` কলব্যাক ফাংশন](#ref-callback), অথবা [লিগ্যাসি ref-এর](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) জন্য একটি স্ট্রিং। আপনার ref-এ এই নোডের DOM এলিমেন্টটি সংরক্ষিত হবে। [Ref দিয়ে DOM ম্যানিপুলেশন সম্পর্কে আরও পড়ুন।](#manipulating-a-dom-node-with-a-ref)
 
-* `suppressContentEditableWarning`: A boolean. If `true`, suppresses the warning that React shows for elements that both have `children` and `contentEditable={true}` (which normally do not work together). Use this if you're building a text input library that manages the `contentEditable` content manually.
+* `suppressContentEditableWarning`: একটি বুলিয়ান। `true` হলে, যেসব এলিমেন্টে `children` এবং `contentEditable={true}` একসাথে থাকে (যেগুলো সাধারণত একসাথে কাজ করে না), সেগুলোর জন্য React যে সতর্কবার্তা দেখায় তা বন্ধ রাখে। আপনি যদি এমন কোনো টেক্সট ইনপুট লাইব্রেরি তৈরি করেন যা `contentEditable` কনটেন্ট নিজে ম্যানুয়ালি পরিচালনা করে, তবে এটি ব্যবহার করুন।
 
-* `suppressHydrationWarning`: A boolean. If you use [server rendering,](/reference/react-dom/server) normally there is a warning when the server and the client render different content. In some rare cases (like timestamps), it is very hard or impossible to guarantee an exact match. If you set `suppressHydrationWarning` to `true`, React will not warn you about mismatches in the attributes and the content of that element. It only works one level deep, and is intended to be used as an escape hatch. Don't overuse it. [Read about suppressing hydration errors.](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
+* `suppressHydrationWarning`: একটি বুলিয়ান। আপনি [সার্ভার রেন্ডারিং](/reference/react-dom/server) ব্যবহার করলে সার্ভার ও ক্লায়েন্ট ভিন্ন কনটেন্ট রেন্ডার করলে সাধারণত একটি সতর্কবার্তা দেখা যায়। কিছু বিরল ক্ষেত্রে (যেমন টাইমস্ট্যাম্প), হুবহু মিল নিশ্চিত করা খুব কঠিন বা অসম্ভব হয়। `suppressHydrationWarning` `true` সেট করলে React ওই এলিমেন্টের অ্যাট্রিবিউট ও কনটেন্টের অমিল নিয়ে সতর্কবার্তা দেবে না। এটি কেবল এক লেভেল গভীরে কাজ করে এবং জরুরি বিকল্প (escape hatch) হিসেবে ব্যবহারের জন্য তৈরি। এর অতিরিক্ত ব্যবহার করবেন না। [হাইড্রেশন এরর দমন করা সম্পর্কে পড়ুন।](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
 
-* `style`: An object with CSS styles, for example `{ fontWeight: 'bold', margin: 20 }`. Similarly to the DOM [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) property, the CSS property names need to be written as `camelCase`, for example `fontWeight` instead of `font-weight`. You can pass strings or numbers as values. If you pass a number, like `width: 100`, React will automatically append `px` ("pixels") to the value unless it's a [unitless property.](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) We recommend using `style` only for dynamic styles where you don't know the style values ahead of time. In other cases, applying plain CSS classes with `className` is more efficient. [Read more about `className` and `style`.](#applying-css-styles)
+* `style`: CSS স্টাইলসহ একটি অবজেক্ট, উদাহরণস্বরূপ `{ fontWeight: 'bold', margin: 20 }`। DOM-এর [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) প্রপার্টির মতোই CSS প্রপার্টির নামগুলো `camelCase`-এ লিখতে হয়, যেমন `font-weight`-এর জায়গায় `fontWeight`। ভ্যালু হিসেবে আপনি স্ট্রিং বা সংখ্যা পাস করতে পারেন। আপনি যদি `width: 100`-এর মতো সংখ্যা পাস করেন, তাহলে [এককবিহীন প্রপার্টি](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) না হলে React স্বয়ংক্রিয়ভাবে ভ্যালুটির শেষে `px` (পিক্সেল) যোগ করে দেয়। আগে থেকে স্টাইলের মান জানা না থাকলে শুধু সেই ডায়নামিক স্টাইলগুলোর জন্যই `style` ব্যবহার করার পরামর্শ দেওয়া হয়। অন্য ক্ষেত্রে `className` দিয়ে সাধারণ CSS ক্লাস প্রয়োগ করা বেশি কার্যকর। [`className` এবং `style` সম্পর্কে আরও পড়ুন।](#applying-css-styles)
 
 These standard DOM props are also supported for all built-in components:
 
