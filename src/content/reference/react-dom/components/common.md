@@ -752,17 +752,17 @@ CSS ট্রানজিশন ইভেন্টগুলোর জন্য �
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Applying CSS styles {/*applying-css-styles*/}
+### CSS স্টাইল প্রয়োগ করা {/*applying-css-styles*/}
 
-In React, you specify a CSS class with [`className`.](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) It works like the `class` attribute in HTML:
+React-এ আপনি [`className`](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) দিয়ে একটি CSS ক্লাস নির্ধারণ করেন। এটি HTML-এর `class` অ্যাট্রিবিউটের মতোই কাজ করে:
 
 ```js
 <img className="avatar" />
 ```
 
-Then you write the CSS rules for it in a separate CSS file:
+এরপর আপনি একটি আলাদা CSS ফাইলে এর জন্য CSS নিয়মগুলো লেখেন:
 
 ```css
 /* In your CSS */
@@ -771,9 +771,9 @@ Then you write the CSS rules for it in a separate CSS file:
 }
 ```
 
-React does not prescribe how you add CSS files. In the simplest case, you'll add a [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) tag to your HTML. If you use a build tool or a framework, consult its documentation to learn how to add a CSS file to your project.
+আপনি কীভাবে CSS ফাইল যোগ করবেন তা React নির্ধারণ করে দেয় না। সবচেয়ে সহজ উপায়ে আপনি আপনার HTML-এ একটি [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) ট্যাগ যোগ করবেন। কোনো বিল্ড টুল বা ফ্রেমওয়ার্ক ব্যবহার করলে আপনার প্রজেক্টে কীভাবে CSS ফাইল যোগ করবেন তা জানতে সেটির ডকুমেন্টেশন দেখুন।
 
-Sometimes, the style values depend on data. Use the `style` attribute to pass some styles dynamically:
+কখনো কখনো স্টাইলের মানগুলো ডেটার ওপর নির্ভর করে। ডায়নামিকভাবে কিছু স্টাইল পাস করতে `style` অ্যাট্রিবিউট ব্যবহার করুন:
 
 ```js {3-6}
 <img
@@ -786,7 +786,7 @@ Sometimes, the style values depend on data. Use the `style` attribute to pass so
 ```
 
 
-In the above example, `style={{}}` is not a special syntax, but a regular `{}` object inside the `style={ }` [JSX curly braces.](/learn/javascript-in-jsx-with-curly-braces) We recommend only using the `style` attribute when your styles depend on JavaScript variables.
+উপরের উদাহরণে `style={{}}` কোনো বিশেষ সিনট্যাক্স নয়, বরং `style={ }` [JSX কার্লি ব্রেসের](/learn/javascript-in-jsx-with-curly-braces) ভেতরে একটি সাধারণ `{}` অবজেক্ট। কেবল যখন আপনার স্টাইলগুলো জাভাস্ক্রিপ্ট ভ্যারিয়েবলের ওপর নির্ভর করে, তখনই `style` অ্যাট্রিবিউট ব্যবহার করার পরামর্শ দেওয়া হয়।
 
 <Sandpack>
 
