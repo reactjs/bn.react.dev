@@ -830,13 +830,13 @@ export default function Avatar({ user }) {
 
 <DeepDive>
 
-#### How to apply multiple CSS classes conditionally? {/*how-to-apply-multiple-css-classes-conditionally*/}
+#### শর্তসাপেক্ষে একাধিক CSS ক্লাস কীভাবে প্রয়োগ করবেন? {/*how-to-apply-multiple-css-classes-conditionally*/}
 
-To apply CSS classes conditionally, you need to produce the `className` string yourself using JavaScript.
+শর্তসাপেক্ষে CSS ক্লাস প্রয়োগ করতে হলে জাভাস্ক্রিপ্ট ব্যবহার করে আপনাকেই `className` স্ট্রিংটি তৈরি করতে হবে।
 
-For example, `className={'row ' + (isSelected ? 'selected': '')}` will produce either `className="row"` or `className="row selected"` depending on whether `isSelected` is `true`.
+উদাহরণস্বরূপ, `isSelected` `true` কি না তার ওপর ভিত্তি করে `className={'row ' + (isSelected ? 'selected': '')}` হয় `className="row"` অথবা `className="row selected"` তৈরি করবে।
 
-To make this more readable, you can use a tiny helper library like [`classnames`:](https://github.com/JedWatson/classnames)
+এটিকে আরও সহজে পড়ার উপযোগী করতে আপনি [`classnames`](https://github.com/JedWatson/classnames)-এর মতো একটি ছোট হেল্পার লাইব্রেরি ব্যবহার করতে পারেন:
 
 ```js
 import cn from 'classnames';
@@ -850,7 +850,7 @@ function Row({ isSelected }) {
 }
 ```
 
-It is especially convenient if you have multiple conditional classes:
+আপনার যদি একাধিক শর্তসাপেক্ষ ক্লাস থাকে, তবে এটি বিশেষভাবে সুবিধাজনক:
 
 ```js
 import cn from 'classnames';
@@ -872,11 +872,11 @@ function Row({ isSelected, size }) {
 
 ---
 
-### Manipulating a DOM node with a ref {/*manipulating-a-dom-node-with-a-ref*/}
+### Ref দিয়ে একটি DOM নোড ম্যানিপুলেট করা {/*manipulating-a-dom-node-with-a-ref*/}
 
-Sometimes, you'll need to get the browser DOM node associated with a tag in JSX. For example, if you want to focus an `<input>` when a button is clicked, you need to call [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) on the browser `<input>` DOM node.
+কখনো কখনো JSX-এর কোনো ট্যাগের সাথে যুক্ত ব্রাউজার DOM নোডটি আপনার পাওয়া প্রয়োজন হতে পারে। উদাহরণস্বরূপ, কোনো বাটনে ক্লিক করলে একটি `<input>`-এ ফোকাস করতে চাইলে ব্রাউজারের `<input>` DOM নোডে [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) কল করতে হবে।
 
-To obtain the browser DOM node for a tag, [declare a ref](/reference/react/useRef) and pass it as the `ref` attribute to that tag:
+কোনো ট্যাগের ব্রাউজার DOM নোড পেতে [একটি ref ডিক্লেয়ার করুন](/reference/react/useRef) এবং সেটি ওই ট্যাগে `ref` অ্যাট্রিবিউট হিসেবে পাস করুন:
 
 ```js {7}
 import { useRef } from 'react';
@@ -889,7 +889,7 @@ export default function Form() {
     // ...
 ```
 
-React will put the DOM node into `inputRef.current` after it's been rendered to the screen.
+স্ক্রিনে রেন্ডার হওয়ার পর React DOM নোডটি `inputRef.current`-এ রেখে দেবে।
 
 <Sandpack>
 
@@ -916,9 +916,9 @@ export default function Form() {
 
 </Sandpack>
 
-Read more about [manipulating DOM with refs](/learn/manipulating-the-dom-with-refs) and [check out more examples.](/reference/react/useRef#usage)
+[Ref ব্যবহার করে DOM ম্যানিপুলেশন](/learn/manipulating-the-dom-with-refs) সম্পর্কে আরও পড়ুন এবং [আরও উদাহরণ দেখুন।](/reference/react/useRef#usage)
 
-For more advanced use cases, the `ref` attribute also accepts a [callback function.](#ref-callback)
+আরও অ্যাডভান্সড ব্যবহারের জন্য `ref` অ্যাট্রিবিউট একটি [কলব্যাক ফাংশনও](#ref-callback) গ্রহণ করে।
 
 ---
 
