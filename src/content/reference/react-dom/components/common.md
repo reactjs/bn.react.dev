@@ -157,12 +157,12 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 আপনি প্রপ হিসেবে কাস্টম অ্যাট্রিবিউটও পাস করতে পারেন, উদাহরণস্বরূপ `mycustomprop="someValue"`। থার্ড-পার্টি লাইব্রেরির সাথে ইন্টিগ্রেট করার সময় এটি কাজে আসতে পারে। কাস্টম অ্যাট্রিবিউটের নাম অবশ্যই ছোট হাতের অক্ষরে হতে হবে এবং `on` দিয়ে শুরু হওয়া যাবে না। এর ভ্যালু স্ট্রিংয়ে রূপান্তরিত হবে। আপনি `null` বা `undefined` পাস করলে কাস্টম অ্যাট্রিবিউটটি সরিয়ে ফেলা হবে।
 
-These events fire only for the [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) elements:
+এই ইভেন্টগুলো কেবল [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) এলিমেন্টের জন্য ফায়ার হয়:
 
-* [`onReset`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset_event): An [`Event` handler](#event-handler) function. Fires when a form gets reset.
-* `onResetCapture`: A version of `onReset` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): An [`Event` handler](#event-handler) function. Fires when a form gets submitted.
-* `onSubmitCapture`: A version of `onSubmit` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onReset`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম রিসেট হলে ফায়ার হয়।
+* `onResetCapture`: `onReset`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম সাবমিট হলে ফায়ার হয়।
+* `onSubmitCapture`: `onSubmit`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
 These events fire only for the [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) elements. Unlike browser events, they bubble in React:
 
