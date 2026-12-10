@@ -922,20 +922,20 @@ export default function Form() {
 
 ---
 
-### Dangerously setting the inner HTML {/*dangerously-setting-the-inner-html*/}
+### ঝুঁকি নিয়ে ভেতরের HTML সেট করা {/*dangerously-setting-the-inner-html*/}
 
-You can pass a raw HTML string or a [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) value to an element like so:
+আপনি এভাবে কোনো এলিমেন্টে সরাসরি একটি কাঁচা HTML স্ট্রিং বা [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) ভ্যালু পাস করতে পারেন:
 
 ```js
 const markup = { __html: '<p>some raw html</p>' };
 return <div dangerouslySetInnerHTML={markup} />;
 ```
 
-**This is dangerous. As with the underlying DOM [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) property, you must exercise extreme caution! Unless the markup is coming from a completely trusted source, it is trivial to introduce an [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) vulnerability this way.**
+**এটি ঝুঁকিপূর্ণ। অন্তর্নিহিত DOM [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) প্রপার্টির মতোই এখানেও আপনাকে অত্যন্ত সতর্কতা অবলম্বন করতে হবে! মার্কআপটি সম্পূর্ণ বিশ্বস্ত উৎস থেকে না এলে এভাবে খুব সহজেই [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) নিরাপত্তা ঝুঁকি তৈরি হয়ে যেতে পারে।**
 
-If your site enforces [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), pass a `TrustedHTML` value created by your security policy as `__html`. React passes the value to the browser without converting it to a string, allowing the browser to validate it. Your policy must still ensure that any input used to create the value is trusted and sanitized.
+আপনার সাইটে [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API) চালু থাকলে আপনার সিকিউরিটি পলিসি দিয়ে তৈরি একটি `TrustedHTML` ভ্যালু `__html` হিসেবে পাস করুন। React ভ্যালুটিকে স্ট্রিংয়ে রূপান্তর না করেই ব্রাউজারে পাঠিয়ে দেয়, ফলে ব্রাউজার তা যাচাই করতে পারে। তবুও ভ্যালুটি তৈরি করতে যেকোনো ইনপুট যে বিশ্বস্ত এবং স্যানিটাইজড, তা আপনার পলিসিকেই নিশ্চিত করতে হবে।
 
-For example, if you use a Markdown library that converts Markdown to HTML, you trust that its parser doesn't contain bugs, and the user only sees their own input, you can display the resulting HTML like this:
+উদাহরণস্বরূপ, আপনি যদি এমন একটি Markdown লাইব্রেরি ব্যবহার করেন যা Markdown-কে HTML-এ রূপান্তর করে, আপনি বিশ্বাস করেন যে এর পার্সারে কোনো বাগ নেই, এবং ব্যবহারকারী কেবল নিজের ইনপুটই দেখেন, তবে আপনি পাওয়া HTML এভাবে দেখাতে পারেন:
 
 <Sandpack>
 
@@ -1003,9 +1003,9 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 </Sandpack>
 
-The `{__html}` object should be created as close to where the HTML is generated as possible, like the above example does in the `renderMarkdownToHTML` function. This ensures that all raw HTML being used in your code is explicitly marked as such, and that only variables that you expect to contain HTML are passed to `dangerouslySetInnerHTML`. It is not recommended to create the object inline like `<div dangerouslySetInnerHTML={{__html: markup}} />`.
+`{__html}` অবজেক্টটি যেখানে HTML তৈরি হচ্ছে তার যতটা সম্ভব কাছাকাছি তৈরি করা উচিত, যেমন উপরের উদাহরণে `renderMarkdownToHTML` ফাংশনে করা হয়েছে। এতে নিশ্চিত হয় যে আপনার কোডে ব্যবহৃত সব কাঁচা HTML স্পষ্টভাবে চিহ্নিত আছে এবং কেবল যেসব ভ্যারিয়েবলে HTML থাকার কথা সেগুলোই `dangerouslySetInnerHTML`-এ পাস করা হচ্ছে। `<div dangerouslySetInnerHTML={{__html: markup}} />`-এর মতো ইনলাইনে অবজেক্টটি তৈরি করার পরামর্শ দেওয়া হয় না।
 
-To see why rendering arbitrary HTML is dangerous, replace the code above with this:
+যেকোনো HTML রেন্ডার করা কেন ঝুঁকিপূর্ণ তা দেখতে উপরের কোডের জায়গায় নিচের কোডটি বসিয়ে দেখুন:
 
 ```js {1-4,7,8}
 const post = {
@@ -1020,7 +1020,7 @@ export default function MarkdownPreview() {
 }
 ```
 
-The code embedded in the HTML will run. A hacker could use this security hole to steal user information or to perform actions on their behalf. **Only use `dangerouslySetInnerHTML` with trusted and sanitized data.**
+HTML-এর ভেতরে থাকা কোডটি রান হয়ে যাবে। একজন হ্যাকার এই নিরাপত্তা দুর্বলতা ব্যবহার করে ব্যবহারকারীর তথ্য চুরি করতে বা তার হয়ে কাজ করতে পারে। **কেবল বিশ্বস্ত ও স্যানিটাইজড ডেটার সাথেই `dangerouslySetInnerHTML` ব্যবহার করুন।**
 
 ---
 
