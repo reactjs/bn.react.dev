@@ -1024,9 +1024,9 @@ HTML-এর ভেতরে থাকা কোডটি রান হয়ে য
 
 ---
 
-### Handling mouse events {/*handling-mouse-events*/}
+### মাউস ইভেন্ট হ্যান্ডেল করা {/*handling-mouse-events*/}
 
-This example shows some common [mouse events](#mouseevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [মাউস ইভেন্ট](#mouseevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
@@ -1071,9 +1071,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling pointer events {/*handling-pointer-events*/}
+### পয়েন্টার ইভেন্ট হ্যান্ডেল করা {/*handling-pointer-events*/}
 
-This example shows some common [pointer events](#pointerevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [পয়েন্টার ইভেন্ট](#pointerevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
@@ -1119,9 +1119,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling focus events {/*handling-focus-events*/}
+### ফোকাস ইভেন্ট হ্যান্ডেল করা {/*handling-focus-events*/}
 
-In React, [focus events](#focusevent-handler) bubble. You can use the `currentTarget` and `relatedTarget` to differentiate if the focusing or blurring events originated from outside of the parent element. The example shows how to detect focusing a child, focusing the parent element, and how to detect focus entering or leaving the whole subtree.
+React-এ [ফোকাস ইভেন্টগুলো](#focusevent-handler) বাবল করে। ফোকাস বা ব্লার ইভেন্ট প্যারেন্ট এলিমেন্টের বাইরে থেকে এসেছে কি না তা আলাদা করতে আপনি `currentTarget` এবং `relatedTarget` ব্যবহার করতে পারেন। এই উদাহরণে দেখানো হয়েছে কীভাবে কোনো চাইল্ডে ফোকাস করা, প্যারেন্ট এলিমেন্টে ফোকাস করা এবং পুরো সাবট্রিতে ফোকাস প্রবেশ করা বা বেরিয়ে যাওয়া শনাক্ত করতে হয়।
 
 <Sandpack>
 
@@ -1175,9 +1175,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling keyboard events {/*handling-keyboard-events*/}
+### কীবোর্ড ইভেন্ট হ্যান্ডেল করা {/*handling-keyboard-events*/}
 
-This example shows some common [keyboard events](#keyboardevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [কীবোর্ড ইভেন্ট](#keyboardevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
