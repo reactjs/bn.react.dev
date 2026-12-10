@@ -538,9 +538,9 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 ---
 
-### `MouseEvent` handler function {/*mouseevent-handler*/}
+### `MouseEvent` হ্যান্ডলার ফাংশন {/*mouseevent-handler*/}
 
-An event handler type for mouse events.
+মাউস ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -553,11 +553,11 @@ An event handler type for mouse events.
 />
 ```
 
-[See an example.](#handling-mouse-events)
+[একটি উদাহরণ দেখুন।](#handling-mouse-events)
 
-#### Parameters {/*mouseevent-handler-parameters*/}
+#### প্যারামিটারস {/*mouseevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
   * [`buttons`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons)
@@ -575,16 +575,16 @@ An event handler type for mouse events.
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `PointerEvent` handler function {/*pointerevent-handler*/}
+### `PointerEvent` হ্যান্ডলার ফাংশন {/*pointerevent-handler*/}
 
-An event handler type for [pointer events.](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+[পয়েন্টার ইভেন্টগুলোর](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -596,11 +596,11 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
 />
 ```
 
-[See an example.](#handling-pointer-events)
+[একটি উদাহরণ দেখুন।](#handling-pointer-events)
 
-#### Parameters {/*pointerevent-handler-parameters*/}
+#### প্যারামিটারস {/*pointerevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) প্রপার্টিগুলো থাকে:
   * [`height`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/height)
   * [`isPrimary`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isPrimary)
   * [`pointerId`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId)
@@ -612,7 +612,7 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
   * [`twist`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/twist)
   * [`width`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/width)
 
-  It also includes the inherited [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+  এতে ইনহেরিট করা [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলোও থাকে:
 
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
@@ -631,7 +631,7 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
