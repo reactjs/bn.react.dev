@@ -130,12 +130,12 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onPointerOutCapture`: `onPointerOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onPointerUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার আর সক্রিয় না থাকলে ফায়ার হয়।
 * `onPointerUpCapture`: `onPointerUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onPaste`](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to paste something from the clipboard.
-* `onPasteCapture`: A version of `onPaste` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onScroll`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event): An [`Event` handler](#event-handler) function. Fires when an element has been scrolled. This event does not bubble.
-* `onScrollCapture`: A version of `onScroll` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): An [`Event` handler](#event-handler) function. Fires after the selection inside an editable element like an input changes. React extends the `onSelect` event to work for `contentEditable={true}` elements as well. In addition, React extends it to fire for empty selection and on edits (which may affect the selection).
-* `onSelectCapture`: A version of `onSelect` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onPaste`](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ড থেকে কিছু পেস্ট করার চেষ্টা করলে ফায়ার হয়।
+* `onPasteCapture`: `onPaste`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onScroll`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো এলিমেন্ট স্ক্রল করা হলে ফায়ার হয়। এই ইভেন্ট বাবল করে না।
+* `onScrollCapture`: `onScroll`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ইনপুটের মতো কোনো এডিটযোগ্য এলিমেন্টের ভেতরে সিলেকশন পরিবর্তন হলে ফায়ার হয়। React `onSelect` ইভেন্টকে বিস্তৃত করেছে যেন এটি `contentEditable={true}` এলিমেন্টের ক্ষেত্রেও কাজ করে। পাশাপাশি ফাঁকা সিলেকশন এবং এডিটের সময়ও (যা সিলেকশনকে প্রভাবিত করতে পারে) যেন এটি ফায়ার হয়, React সেটিও যুক্ত করেছে।
+* `onSelectCapture`: `onSelect`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onTouchCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchcancel_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires when the browser cancels a touch interaction.
 * `onTouchCancelCapture`: A version of `onTouchCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onTouchEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchend_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires when one or more touch points are removed.
