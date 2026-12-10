@@ -118,18 +118,18 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onMouseOutCapture`: `onMouseOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার ছেড়ে দেওয়া হলে ফায়ার হয়।
 * `onMouseUpCapture`: `onMouseUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onPointerCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when the browser cancels a pointer interaction.
-* `onPointerCancelCapture`: A version of `onPointerCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer becomes active.
-* `onPointerDownCapture`: A version of `onPointerDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves inside an element. Does not have a capture phase. Instead, `onPointerLeave` and `onPointerEnter` propagate from the element being left to the one being entered.
-* [`onPointerLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerleave_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves outside an element. Does not have a capture phase. Instead, `onPointerLeave` and `onPointerEnter` propagate from the element being left to the one being entered.
-* [`onPointerMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer changes coordinates.
-* `onPointerMoveCapture`: A version of `onPointerMove` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves outside an element, if the pointer interaction is cancelled, and [a few other reasons.](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event)
-* `onPointerOutCapture`: A version of `onPointerOut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer is no longer active.
-* `onPointerUpCapture`: A version of `onPointerUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onPointerCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। ব্রাউজার কোনো পয়েন্টার ইন্টারঅ্যাকশন বাতিল করলে ফায়ার হয়।
+* `onPointerCancelCapture`: `onPointerCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো পয়েন্টার সক্রিয় হলে ফায়ার হয়।
+* `onPointerDownCapture`: `onPointerDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের ভেতরে ঢুকলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onPointerLeave` এবং `onPointerEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onPointerLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerleave_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onPointerLeave` এবং `onPointerEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onPointerMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টারের স্থানাঙ্ক পরিবর্তন হলে ফায়ার হয়।
+* `onPointerMoveCapture`: `onPointerMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে, পয়েন্টার ইন্টারঅ্যাকশন বাতিল হলে এবং [আরও কয়েকটি কারণে](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event) ফায়ার হয়।
+* `onPointerOutCapture`: `onPointerOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার আর সক্রিয় না থাকলে ফায়ার হয়।
+* `onPointerUpCapture`: `onPointerUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onPaste`](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to paste something from the clipboard.
 * `onPasteCapture`: A version of `onPaste` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onScroll`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event): An [`Event` handler](#event-handler) function. Fires when an element has been scrolled. This event does not bubble.
