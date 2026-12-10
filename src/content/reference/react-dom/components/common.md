@@ -1,10 +1,10 @@
 ---
-title: "Common components (e.g. <div>)"
+title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 ---
 
 <Intro>
 
-All built-in browser components, such as [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div), support some common props and events.
+সকল বিল্ট-ইন ব্রাউজার কম্পোনেন্ট, যেমন [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div), কিছু সাধারণ প্রপ ও ইভেন্ট সাপোর্ট করে।
 
 </Intro>
 
@@ -12,238 +12,238 @@ All built-in browser components, such as [`<div>`](https://developer.mozilla.org
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
-### Common components (e.g. `<div>`) {/*common*/}
+### সাধারণ কম্পোনেন্ট (যেমন `<div>`) {/*common*/}
 
 ```js
 <div className="wrapper">Some content</div>
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*common-props*/}
+#### প্রপস {/*common-props*/}
 
-These special React props are supported for all built-in components:
+এই বিশেষ React প্রপগুলো সকল বিল্ট-ইন কম্পোনেন্টে সাপোর্ট করে:
 
-* `children`: A React node (an element, a string, a number, [a portal,](/reference/react-dom/createPortal) an empty node like `null`, `undefined` and booleans, or an array of other React nodes). Specifies the content inside the component. When you use JSX, you will usually specify the `children` prop implicitly by nesting tags like `<div><span /></div>`.
+* `children`: একটি React নোড (একটি এলিমেন্ট, স্ট্রিং, সংখ্যা, [একটি পোর্টাল](/reference/react-dom/createPortal), `null`, `undefined` ও বুলিয়ানের মতো ফাঁকা নোড, অথবা অন্যান্য React নোডের একটি অ্যারে)। এটি কম্পোনেন্টের ভেতরের কনটেন্ট নির্ধারণ করে। JSX ব্যবহার করলে আপনি সাধারণত `<div><span /></div>`-এর মতো ট্যাগ নেস্ট করে পরোক্ষভাবে `children` প্রপ উল্লেখ করেন।
 
-* `dangerouslySetInnerHTML`: An object of the form `{ __html: '<p>some html</p>' }` with a raw HTML string or [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) value inside. Overrides the [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) property of the DOM node and displays the passed HTML inside. This should be used with extreme caution! If the HTML inside isn't trusted (for example, if it's based on user data), you risk introducing an [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) vulnerability. [Read more about using `dangerouslySetInnerHTML`.](#dangerously-setting-the-inner-html)
+* `dangerouslySetInnerHTML`: `{ __html: '<p>some html</p>' }` আকৃতির একটি অবজেক্ট, যার ভেতরে সরাসরি একটি কাঁচা HTML স্ট্রিং অথবা [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) ভ্যালু থাকে। এটি DOM নোডের [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) প্রপার্টি ওভাররাইড করে এবং পাস করা HTML ভেতরে দেখায়। এটি অত্যন্ত সতর্কতার সাথে ব্যবহার করা উচিত! ভেতরের HTML বিশ্বস্ত না হলে (উদাহরণস্বরূপ, এটি যদি ব্যবহারকারীর ডেটার ওপর নির্ভর করে), তাহলে আপনার অ্যাপে [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) নিরাপত্তা ঝুঁকি তৈরি হতে পারে। [`dangerouslySetInnerHTML` ব্যবহার সম্পর্কে আরও পড়ুন।](#dangerously-setting-the-inner-html)
 
-* `ref`: A ref object from [`useRef`](/reference/react/useRef) or [`createRef`](/reference/react/createRef), or a [`ref` callback function,](#ref-callback) or a string for [legacy refs.](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) Your ref will be filled with the DOM element for this node. [Read more about manipulating the DOM with refs.](#manipulating-a-dom-node-with-a-ref)
+* `ref`: [`useRef`](/reference/react/useRef) বা [`createRef`](/reference/react/createRef) থেকে পাওয়া একটি ref অবজেক্ট, অথবা একটি [`ref` কলব্যাক ফাংশন](#ref-callback), অথবা [লিগ্যাসি ref-এর](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) জন্য একটি স্ট্রিং। আপনার ref-এ এই নোডের DOM এলিমেন্টটি সংরক্ষিত হবে। [Ref দিয়ে DOM ম্যানিপুলেশন সম্পর্কে আরও পড়ুন।](#manipulating-a-dom-node-with-a-ref)
 
-* `suppressContentEditableWarning`: A boolean. If `true`, suppresses the warning that React shows for elements that both have `children` and `contentEditable={true}` (which normally do not work together). Use this if you're building a text input library that manages the `contentEditable` content manually.
+* `suppressContentEditableWarning`: একটি বুলিয়ান। `true` হলে, যেসব এলিমেন্টে `children` এবং `contentEditable={true}` একসাথে থাকে (যেগুলো সাধারণত একসাথে কাজ করে না), সেগুলোর জন্য React যে সতর্কবার্তা দেখায় তা বন্ধ রাখে। আপনি যদি এমন কোনো টেক্সট ইনপুট লাইব্রেরি তৈরি করেন যা `contentEditable` কনটেন্ট নিজে ম্যানুয়ালি পরিচালনা করে, তবে এটি ব্যবহার করুন।
 
-* `suppressHydrationWarning`: A boolean. If you use [server rendering,](/reference/react-dom/server) normally there is a warning when the server and the client render different content. In some rare cases (like timestamps), it is very hard or impossible to guarantee an exact match. If you set `suppressHydrationWarning` to `true`, React will not warn you about mismatches in the attributes and the content of that element. It only works one level deep, and is intended to be used as an escape hatch. Don't overuse it. [Read about suppressing hydration errors.](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
+* `suppressHydrationWarning`: একটি বুলিয়ান। আপনি [সার্ভার রেন্ডারিং](/reference/react-dom/server) ব্যবহার করলে সার্ভার ও ক্লায়েন্ট ভিন্ন কনটেন্ট রেন্ডার করলে সাধারণত একটি সতর্কবার্তা দেখা যায়। কিছু বিরল ক্ষেত্রে (যেমন টাইমস্ট্যাম্প), হুবহু মিল নিশ্চিত করা খুব কঠিন বা অসম্ভব হয়। `suppressHydrationWarning` `true` সেট করলে React ওই এলিমেন্টের অ্যাট্রিবিউট ও কনটেন্টের অমিল নিয়ে সতর্কবার্তা দেবে না। এটি কেবল এক লেভেল গভীরে কাজ করে এবং জরুরি বিকল্প (escape hatch) হিসেবে ব্যবহারের জন্য তৈরি। এর অতিরিক্ত ব্যবহার করবেন না। [হাইড্রেশন এরর দমন করা সম্পর্কে পড়ুন।](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
 
-* `style`: An object with CSS styles, for example `{ fontWeight: 'bold', margin: 20 }`. Similarly to the DOM [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) property, the CSS property names need to be written as `camelCase`, for example `fontWeight` instead of `font-weight`. You can pass strings or numbers as values. If you pass a number, like `width: 100`, React will automatically append `px` ("pixels") to the value unless it's a [unitless property.](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) We recommend using `style` only for dynamic styles where you don't know the style values ahead of time. In other cases, applying plain CSS classes with `className` is more efficient. [Read more about `className` and `style`.](#applying-css-styles)
+* `style`: CSS স্টাইলসহ একটি অবজেক্ট, উদাহরণস্বরূপ `{ fontWeight: 'bold', margin: 20 }`। DOM-এর [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) প্রপার্টির মতোই CSS প্রপার্টির নামগুলো `camelCase`-এ লিখতে হয়, যেমন `font-weight`-এর জায়গায় `fontWeight`। ভ্যালু হিসেবে আপনি স্ট্রিং বা সংখ্যা পাস করতে পারেন। আপনি যদি `width: 100`-এর মতো সংখ্যা পাস করেন, তাহলে [এককবিহীন প্রপার্টি](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) না হলে React স্বয়ংক্রিয়ভাবে ভ্যালুটির শেষে `px` (পিক্সেল) যোগ করে দেয়। আগে থেকে স্টাইলের মান জানা না থাকলে শুধু সেই ডায়নামিক স্টাইলগুলোর জন্যই `style` ব্যবহার করার পরামর্শ দেওয়া হয়। অন্য ক্ষেত্রে `className` দিয়ে সাধারণ CSS ক্লাস প্রয়োগ করা বেশি কার্যকর। [`className` এবং `style` সম্পর্কে আরও পড়ুন।](#applying-css-styles)
 
-These standard DOM props are also supported for all built-in components:
+এই স্ট্যান্ডার্ড DOM প্রপগুলোও সকল বিল্ট-ইন কম্পোনেন্টে সাপোর্ট করে:
 
-* [`accessKey`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey): A string. Specifies a keyboard shortcut for the element. [Not generally recommended.](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey#accessibility_concerns)
-* [`aria-*`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes): ARIA attributes let you specify the accessibility tree information for this element. See [ARIA attributes](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes) for a complete reference. In React, all ARIA attribute names are exactly the same as in HTML.
-* [`autoCapitalize`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize): A string. Specifies whether and how the user input should be capitalized.
-* [`className`](https://developer.mozilla.org/en-US/docs/Web/API/Element/className): A string. Specifies the element's CSS class name. [Read more about applying CSS styles.](#applying-css-styles)
-* [`contentEditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable): A boolean. If `true`, the browser lets the user edit the rendered element directly. This is used to implement rich text input libraries like [Lexical.](https://lexical.dev/) React warns if you try to pass React children to an element with `contentEditable={true}` because React will not be able to update its content after user edits.
-* [`data-*`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*): Data attributes let you attach some string data to the element, for example `data-fruit="banana"`. In React, they are not commonly used because you would usually read data from props or state instead.
-* [`dir`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir): Either `'ltr'` or `'rtl'`. Specifies the text direction of the element.
-* [`draggable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/draggable): A boolean. Specifies whether the element is draggable. Part of [HTML Drag and Drop API.](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
-* [`enterKeyHint`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/enterKeyHint): A string. Specifies which action to present for the enter key on virtual keyboards.
-* [`htmlFor`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor): A string. For [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) and [`<output>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output), lets you [associate the label with some control.](/reference/react-dom/components/input#providing-a-label-for-an-input) Same as [`for` HTML attribute.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) React uses the standard DOM property names (`htmlFor`) instead of HTML attribute names.
-* [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden): A boolean or a string. Specifies whether the element should be hidden.
-* [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id): A string. Specifies a unique identifier for this element, which can be used to find it later or connect it with other elements. Generate it with [`useId`](/reference/react/useId) to avoid clashes between multiple instances of the same component.
-* [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is): A string. If specified, the component will behave like a [custom element.](/reference/react-dom/components#custom-html-elements)
-* [`inputMode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode): A string. Specifies what kind of keyboard to display (for example, text, number or telephone).
-* [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop): A string. Specifies which property the element represents for structured data crawlers.
-* [`lang`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang): A string. Specifies the language of the element.
-* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when a CSS animation completes.
-* `onAnimationEndCapture`: A version of `onAnimationEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAnimationIteration`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when an iteration of a CSS animation ends, and another one begins.
-* `onAnimationIterationCapture`: A version of `onAnimationIteration` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAnimationStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when a CSS animation starts.
-* `onAnimationStartCapture`: `onAnimationStart`, but fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAuxClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when a non-primary pointer button was clicked.
-* `onAuxClickCapture`: A version of `onAuxClick` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onBeforeInput`: An [`InputEvent` handler](#inputevent-handler) function. Fires before the value of an editable element is modified. React does *not* yet use the native [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) event, and instead attempts to polyfill it using other events.
-* `onBeforeInputCapture`: A version of `onBeforeInput` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onBlur`: A [`FocusEvent` handler](#focusevent-handler) function. Fires when an element lost focus. Unlike the built-in browser [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) event, in React the `onBlur` event bubbles.
-* `onBlurCapture`: A version of `onBlur` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the primary button was clicked on the pointing device.
-* `onClickCapture`: A version of `onClick` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCompositionStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event): A [`CompositionEvent` handler](#compositionevent-handler) function. Fires when an [input method editor](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) starts a new composition session.
-* `onCompositionStartCapture`: A version of `onCompositionStart` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCompositionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event): A [`CompositionEvent` handler](#compositionevent-handler) function. Fires when an [input method editor](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) completes or cancels a composition session.
-* `onCompositionEndCapture`: A version of `onCompositionEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCompositionUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event): A [`CompositionEvent` handler](#compositionevent-handler) function. Fires when an [input method editor](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) receives a new character.
-* `onCompositionUpdateCapture`: A version of `onCompositionUpdate` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onContextMenu`](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the user tries to open a context menu.
-* `onContextMenuCapture`: A version of `onContextMenu` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCopy`](https://developer.mozilla.org/en-US/docs/Web/API/Element/copy_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to copy something into the clipboard.
-* `onCopyCapture`: A version of `onCopy` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/cut_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to cut something into the clipboard.
-* `onCutCapture`: A version of `onCut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onDoubleClick`: A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the user clicks twice. Corresponds to the browser [`dblclick` event.](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event)
-* `onDoubleClickCapture`: A version of `onDoubleClick` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDrag`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event): A [`DragEvent` handler](#dragevent-handler) function. Fires while the user is dragging something.
-* `onDragCapture`: A version of `onDrag` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragEnd`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the user stops dragging something.
-* `onDragEndCapture`: A version of `onDragEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragEnter`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragenter_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the dragged content enters a valid drop target.
-* `onDragEnterCapture`: A version of `onDragEnter` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragOver`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragover_event): A [`DragEvent` handler](#dragevent-handler) function. Fires on a valid drop target while the dragged content is dragged over it. You must call `e.preventDefault()` here to allow dropping.
-* `onDragOverCapture`: A version of `onDragOver` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragstart_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the user starts dragging an element.
-* `onDragStartCapture`: A version of `onDragStart` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when something is dropped on a valid drop target.
-* `onDropCapture`: A version of `onDrop` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onFocus`: A [`FocusEvent` handler](#focusevent-handler) function. Fires when an element receives focus. Unlike the built-in browser [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) event, in React the `onFocus` event bubbles.
-* `onFocusCapture`: A version of `onFocus` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when an element programmatically captures a pointer.
-* `onGotPointerCaptureCapture`: A version of `onGotPointerCapture` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Fires when a key is pressed.
-* `onKeyDownCapture`: A version of `onKeyDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyPress`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Deprecated. Use `onKeyDown` or `onBeforeInput` instead.
-* `onKeyPressCapture`: A version of `onKeyPress` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onKeyUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event): A [`KeyboardEvent` handler](#keyboardevent-handler) function. Fires when a key is released.
-* `onKeyUpCapture`: A version of `onKeyUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onLostPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/lostpointercapture_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when an element stops capturing a pointer.
-* `onLostPointerCaptureCapture`: A version of `onLostPointerCapture` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer is pressed down.
-* `onMouseDownCapture`: A version of `onMouseDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves inside an element. Does not have a capture phase. Instead, `onMouseLeave` and `onMouseEnter` propagate from the element being left to the one being entered.
-* [`onMouseLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves outside an element. Does not have a capture phase. Instead, `onMouseLeave` and `onMouseEnter` propagate from the element being left to the one being entered.
-* [`onMouseMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer changes coordinates.
-* `onMouseMoveCapture`: A version of `onMouseMove` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves outside an element, or if it moves into a child element.
-* `onMouseOutCapture`: A version of `onMouseOut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer is released.
-* `onMouseUpCapture`: A version of `onMouseUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when the browser cancels a pointer interaction.
-* `onPointerCancelCapture`: A version of `onPointerCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer becomes active.
-* `onPointerDownCapture`: A version of `onPointerDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves inside an element. Does not have a capture phase. Instead, `onPointerLeave` and `onPointerEnter` propagate from the element being left to the one being entered.
-* [`onPointerLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerleave_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves outside an element. Does not have a capture phase. Instead, `onPointerLeave` and `onPointerEnter` propagate from the element being left to the one being entered.
-* [`onPointerMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer changes coordinates.
-* `onPointerMoveCapture`: A version of `onPointerMove` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer moves outside an element, if the pointer interaction is cancelled, and [a few other reasons.](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event)
-* `onPointerOutCapture`: A version of `onPointerOut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPointerUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer is no longer active.
-* `onPointerUpCapture`: A version of `onPointerUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPaste`](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event): A [`ClipboardEvent` handler](#clipboardevent-handler) function. Fires when the user tries to paste something from the clipboard.
-* `onPasteCapture`: A version of `onPaste` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onScroll`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event): An [`Event` handler](#event-handler) function. Fires when an element has been scrolled. This event does not bubble.
-* `onScrollCapture`: A version of `onScroll` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): An [`Event` handler](#event-handler) function. Fires after the selection inside an editable element like an input changes. React extends the `onSelect` event to work for `contentEditable={true}` elements as well. In addition, React extends it to fire for empty selection and on edits (which may affect the selection).
-* `onSelectCapture`: A version of `onSelect` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTouchCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchcancel_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires when the browser cancels a touch interaction.
-* `onTouchCancelCapture`: A version of `onTouchCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTouchEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchend_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires when one or more touch points are removed.
-* `onTouchEndCapture`: A version of `onTouchEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTouchMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchmove_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires one or more touch points are moved.
-* `onTouchMoveCapture`: A version of `onTouchMove` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): A [`TouchEvent` handler](#touchevent-handler) function. Fires when one or more touch points are placed.
-* `onTouchStartCapture`: A version of `onTouchStart` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): A [`TransitionEvent` handler](#transitionevent-handler) function. Fires when a CSS transition completes.
-* `onTransitionEndCapture`: A version of `onTransitionEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onWheel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event): A [`WheelEvent` handler](#wheelevent-handler) function. Fires when the user rotates a wheel button.
-* `onWheelCapture`: A version of `onWheel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): A string. Specifies the element role explicitly for assistive technologies.
-* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): A string. Specifies the slot name when using shadow DOM. In React, an equivalent pattern is typically achieved by passing JSX as props, for example `<Layout left={<Sidebar />} right={<Content />} />`.
-* [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): A boolean or null. If explicitly set to `true` or `false`, enables or disables spellchecking.
-* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): A number. Overrides the default Tab button behavior. [Avoid using values other than `-1` and `0`.](https://www.tpgi.com/using-the-tabindex-attribute/)
-* [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): A string. Specifies the tooltip text for the element.
-* [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): Either `'yes'` or `'no'`. Passing `'no'` excludes the element content from being translated.
+* [`accessKey`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey): একটি স্ট্রিং। এলিমেন্টের জন্য একটি কীবোর্ড শর্টকাট নির্ধারণ করে। [সাধারণত এটি ব্যবহারের পরামর্শ দেওয়া হয় না।](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey#accessibility_concerns)
+* [`aria-*`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes): ARIA অ্যাট্রিবিউটগুলো আপনাকে এই এলিমেন্টের জন্য অ্যাক্সেসিবিলিটি ট্রির তথ্য নির্ধারণ করতে দেয়। সম্পূর্ণ রেফারেন্সের জন্য [ARIA অ্যাট্রিবিউট](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes) দেখুন। React-এ সকল ARIA অ্যাট্রিবিউটের নাম HTML-এর সাথে হুবহু এক।
+* [`autoCapitalize`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize): একটি স্ট্রিং। ব্যবহারকারীর ইনপুট বড় হাতের অক্ষরে রূপান্তরিত হবে কি না এবং কীভাবে হবে তা নির্ধারণ করে।
+* [`className`](https://developer.mozilla.org/en-US/docs/Web/API/Element/className): একটি স্ট্রিং। এলিমেন্টের CSS ক্লাসের নাম নির্ধারণ করে। [CSS স্টাইল প্রয়োগ সম্পর্কে আরও পড়ুন।](#applying-css-styles)
+* [`contentEditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable): একটি বুলিয়ান। `true` হলে ব্রাউজার ব্যবহারকারীকে রেন্ডার করা এলিমেন্টটি সরাসরি এডিট করতে দেয়। এটি [Lexical](https://lexical.dev/)-এর মতো রিচ টেক্সট ইনপুট লাইব্রেরি তৈরিতে ব্যবহৃত হয়। `contentEditable={true}` থাকা কোনো এলিমেন্টে React children পাস করার চেষ্টা করলে React সতর্কবার্তা দেয়, কারণ ব্যবহারকারী এডিট করার পর React আর এর কনটেন্ট আপডেট করতে পারবে না।
+* [`data-*`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*): ডেটা অ্যাট্রিবিউটগুলো আপনাকে এলিমেন্টের সাথে কিছু স্ট্রিং ডেটা যুক্ত করতে দেয়, যেমন `data-fruit="banana"`। React-এ এগুলো সাধারণত খুব কম ব্যবহৃত হয়, কারণ এর বদলে আপনি সাধারণত props বা state থেকে ডেটা পড়েন।
+* [`dir`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir): `'ltr'` অথবা `'rtl'`। এলিমেন্টের টেক্সটের দিক নির্ধারণ করে।
+* [`draggable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/draggable): একটি বুলিয়ান। এলিমেন্টটি ড্র্যাগ করা যাবে কি না তা নির্ধারণ করে। এটি [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)-এর অংশ।
+* [`enterKeyHint`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/enterKeyHint): একটি স্ট্রিং। ভার্চুয়াল কীবোর্ডে Enter কী-এর জন্য কোন অ্যাকশন দেখানো হবে তা নির্ধারণ করে।
+* [`htmlFor`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor): একটি স্ট্রিং। [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) এবং [`<output>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output)-এর জন্য এটি আপনাকে [কোনো কন্ট্রোলের সাথে লেবেল যুক্ত করতে দেয়।](/reference/react-dom/components/input#providing-a-label-for-an-input) এটি HTML-এর [`for` অ্যাট্রিবিউটের](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) মতোই। React HTML অ্যাট্রিবিউটের নামের বদলে স্ট্যান্ডার্ড DOM প্রপার্টির নাম (`htmlFor`) ব্যবহার করে।
+* [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden): একটি বুলিয়ান অথবা স্ট্রিং। এলিমেন্টটি লুকানো থাকবে কি না তা নির্ধারণ করে।
+* [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id): একটি স্ট্রিং। এই এলিমেন্টের জন্য একটি ইউনিক আইডেন্টিফায়ার নির্ধারণ করে, যা পরে এটিকে খুঁজে পেতে বা অন্য এলিমেন্টের সাথে যুক্ত করতে ব্যবহার করা যায়। একই কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এটি তৈরি করুন।
+* [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is): একটি স্ট্রিং। এটি উল্লেখ করা হলে কম্পোনেন্টটি একটি [কাস্টম এলিমেন্টের](/reference/react-dom/components#custom-html-elements) মতো আচরণ করবে।
+* [`inputMode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode): একটি স্ট্রিং। কী ধরনের কীবোর্ড দেখানো হবে তা নির্ধারণ করে (যেমন text, number বা telephone)।
+* [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop): একটি স্ট্রিং। স্ট্রাকচার্ড ডেটা ক্রলারের জন্য এলিমেন্টটি কোন প্রপার্টি নির্দেশ করছে তা নির্ধারণ করে।
+* [`lang`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang): একটি স্ট্রিং। এলিমেন্টটির ভাষা নির্ধারণ করে।
+* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। কোনো CSS অ্যানিমেশন সম্পন্ন হলে ফায়ার হয়।
+* `onAnimationEndCapture`: `onAnimationEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAnimationIteration`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। CSS অ্যানিমেশনের একটি পুনরাবৃত্তি শেষ হয়ে আরেকটি শুরু হলে ফায়ার হয়।
+* `onAnimationIterationCapture`: `onAnimationIteration`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAnimationStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। কোনো CSS অ্যানিমেশন শুরু হলে ফায়ার হয়।
+* `onAnimationStartCapture`: `onAnimationStart`-এর মতোই, তবে [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAuxClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। প্রাইমারি নয় এমন কোনো পয়েন্টার বাটনে ক্লিক করা হলে ফায়ার হয়।
+* `onAuxClickCapture`: `onAuxClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onBeforeInput`: একটি [`InputEvent` হ্যান্ডলার](#inputevent-handler) ফাংশন। কোনো এডিটযোগ্য এলিমেন্টের ভ্যালু পরিবর্তন হওয়ার আগে ফায়ার হয়। React এখনো নেটিভ [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) ইভেন্ট ব্যবহার করে *না*, বরং অন্যান্য ইভেন্ট ব্যবহার করে এটি পলিফিল করার চেষ্টা করে।
+* `onBeforeInputCapture`: `onBeforeInput`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onBlur`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস হারালে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) ইভেন্টের চেয়ে ভিন্নভাবে, React-এ `onBlur` ইভেন্ট বাবল করে।
+* `onBlurCapture`: `onBlur`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টিং ডিভাইসের প্রাইমারি বাটনে ক্লিক করা হলে ফায়ার হয়।
+* `onClickCapture`: `onClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCompositionStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event): একটি [`CompositionEvent` হ্যান্ডলার](#compositionevent-handler) ফাংশন। কোনো [ইনপুট মেথড এডিটর](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) নতুন কম্পোজিশন সেশন শুরু করলে ফায়ার হয়।
+* `onCompositionStartCapture`: `onCompositionStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCompositionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event): একটি [`CompositionEvent` হ্যান্ডলার](#compositionevent-handler) ফাংশন। কোনো [ইনপুট মেথড এডিটর](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) কম্পোজিশন সেশন সম্পন্ন বা বাতিল করলে ফায়ার হয়।
+* `onCompositionEndCapture`: `onCompositionEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCompositionUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event): একটি [`CompositionEvent` হ্যান্ডলার](#compositionevent-handler) ফাংশন। কোনো [ইনপুট মেথড এডিটর](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) নতুন কোনো অক্ষর পেলে ফায়ার হয়।
+* `onCompositionUpdateCapture`: `onCompositionUpdate`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onContextMenu`](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। ব্যবহারকারী কনটেক্সট মেনু খোলার চেষ্টা করলে ফায়ার হয়।
+* `onContextMenuCapture`: `onContextMenu`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCopy`](https://developer.mozilla.org/en-US/docs/Web/API/Element/copy_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ডে কিছু কপি করার চেষ্টা করলে ফায়ার হয়।
+* `onCopyCapture`: `onCopy`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/cut_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ডে কিছু কাট করার চেষ্টা করলে ফায়ার হয়।
+* `onCutCapture`: `onCut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onDoubleClick`: একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। ব্যবহারকারী পরপর দুইবার ক্লিক করলে ফায়ার হয়। এটি ব্রাউজারের [`dblclick` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event) সমতুল্য।
+* `onDoubleClickCapture`: `onDoubleClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDrag`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কিছু ড্র্যাগ করার সময় ফায়ার হয়।
+* `onDragCapture`: `onDrag`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragEnd`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কিছু ড্র্যাগ করা বন্ধ করলে ফায়ার হয়।
+* `onDragEndCapture`: `onDragEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragEnter`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragenter_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ড্র্যাগ করা কনটেন্ট কোনো বৈধ ড্রপ টার্গেটে প্রবেশ করলে ফায়ার হয়।
+* `onDragEnterCapture`: `onDragEnter`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragOver`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragover_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ড্র্যাগ করা কনটেন্ট কোনো বৈধ ড্রপ টার্গেটের ওপর দিয়ে যাওয়ার সময় ফায়ার হয়। ড্রপ করার অনুমতি দিতে এখানে আপনাকে অবশ্যই `e.preventDefault()` কল করতে হবে।
+* `onDragOverCapture`: `onDragOver`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragstart_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কোনো এলিমেন্ট ড্র্যাগ করা শুরু করলে ফায়ার হয়।
+* `onDragStartCapture`: `onDragStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। কোনো বৈধ ড্রপ টার্গেটে কিছু ড্রপ করা হলে ফায়ার হয়।
+* `onDropCapture`: `onDrop`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onFocus`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস পেলে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) ইভেন্টের চেয়ে ভিন্নভাবে, React-এ `onFocus` ইভেন্ট বাবল করে।
+* `onFocusCapture`: `onFocus`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট প্রোগ্রাম্যাটিকভাবে পয়েন্টার ক্যাপচার করলে ফায়ার হয়।
+* `onGotPointerCaptureCapture`: `onGotPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। কোনো কী চাপা হলে ফায়ার হয়।
+* `onKeyDownCapture`: `onKeyDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyPress`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। এটি ডেপ্রিকেটেড। এর বদলে `onKeyDown` বা `onBeforeInput` ব্যবহার করুন।
+* `onKeyPressCapture`: `onKeyPress`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onKeyUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event): একটি [`KeyboardEvent` হ্যান্ডলার](#keyboardevent-handler) ফাংশন। কোনো কী ছেড়ে দেওয়া হলে ফায়ার হয়।
+* `onKeyUpCapture`: `onKeyUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onLostPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/lostpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট পয়েন্টার ক্যাপচার করা বন্ধ করলে ফায়ার হয়।
+* `onLostPointerCaptureCapture`: `onLostPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার নিচে চাপা হলে ফায়ার হয়।
+* `onMouseDownCapture`: `onMouseDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের ভেতরে ঢুকলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onMouseLeave` এবং `onMouseEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onMouseLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onMouseLeave` এবং `onMouseEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onMouseMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টারের স্থানাঙ্ক (coordinates) পরিবর্তন হলে ফায়ার হয়।
+* `onMouseMoveCapture`: `onMouseMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে অথবা কোনো চাইল্ড এলিমেন্টের ভেতরে চলে গেলে ফায়ার হয়।
+* `onMouseOutCapture`: `onMouseOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার ছেড়ে দেওয়া হলে ফায়ার হয়।
+* `onMouseUpCapture`: `onMouseUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। ব্রাউজার কোনো পয়েন্টার ইন্টারঅ্যাকশন বাতিল করলে ফায়ার হয়।
+* `onPointerCancelCapture`: `onPointerCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো পয়েন্টার সক্রিয় হলে ফায়ার হয়।
+* `onPointerDownCapture`: `onPointerDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের ভেতরে ঢুকলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onPointerLeave` এবং `onPointerEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onPointerLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerleave_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onPointerLeave` এবং `onPointerEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onPointerMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টারের স্থানাঙ্ক পরিবর্তন হলে ফায়ার হয়।
+* `onPointerMoveCapture`: `onPointerMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে, পয়েন্টার ইন্টারঅ্যাকশন বাতিল হলে এবং [আরও কয়েকটি কারণে](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event) ফায়ার হয়।
+* `onPointerOutCapture`: `onPointerOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPointerUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। পয়েন্টার আর সক্রিয় না থাকলে ফায়ার হয়।
+* `onPointerUpCapture`: `onPointerUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPaste`](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event): একটি [`ClipboardEvent` হ্যান্ডলার](#clipboardevent-handler) ফাংশন। ব্যবহারকারী ক্লিপবোর্ড থেকে কিছু পেস্ট করার চেষ্টা করলে ফায়ার হয়।
+* `onPasteCapture`: `onPaste`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onScroll`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো এলিমেন্ট স্ক্রল করা হলে ফায়ার হয়। এই ইভেন্ট বাবল করে না।
+* `onScrollCapture`: `onScroll`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ইনপুটের মতো কোনো এডিটযোগ্য এলিমেন্টের ভেতরে সিলেকশন পরিবর্তন হলে ফায়ার হয়। React `onSelect` ইভেন্টকে বিস্তৃত করেছে যেন এটি `contentEditable={true}` এলিমেন্টের ক্ষেত্রেও কাজ করে। পাশাপাশি ফাঁকা সিলেকশন এবং এডিটের সময়ও (যা সিলেকশনকে প্রভাবিত করতে পারে) যেন এটি ফায়ার হয়, React সেটিও যুক্ত করেছে।
+* `onSelectCapture`: `onSelect`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTouchCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchcancel_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। ব্রাউজার কোনো টাচ ইন্টারঅ্যাকশন বাতিল করলে ফায়ার হয়।
+* `onTouchCancelCapture`: `onTouchCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTouchEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchend_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট সরিয়ে নেওয়া হলে ফায়ার হয়।
+* `onTouchEndCapture`: `onTouchEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTouchMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchmove_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট সরানো হলে ফায়ার হয়।
+* `onTouchMoveCapture`: `onTouchMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট স্পর্শ করা হলে ফায়ার হয়।
+* `onTouchStartCapture`: `onTouchStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): একটি [`TransitionEvent` হ্যান্ডলার](#transitionevent-handler) ফাংশন। কোনো CSS ট্রানজিশন সম্পন্ন হলে ফায়ার হয়।
+* `onTransitionEndCapture`: `onTransitionEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onWheel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event): একটি [`WheelEvent` হ্যান্ডলার](#wheelevent-handler) ফাংশন। ব্যবহারকারী হুইল বাটন ঘোরালে ফায়ার হয়।
+* `onWheelCapture`: `onWheel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। সহায়ক প্রযুক্তির (assistive technologies) জন্য এলিমেন্টের রোল স্পষ্টভাবে নির্ধারণ করে।
+* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। Shadow DOM ব্যবহারের সময় স্লটের নাম নির্ধারণ করে। React-এ এর সমতুল্য প্যাটার্ন সাধারণত প্রপ হিসেবে JSX পাস করে করা হয়, যেমন `<Layout left={<Sidebar />} right={<Content />} />`।
+* [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): একটি বুলিয়ান অথবা `null`। স্পষ্টভাবে `true` বা `false` সেট করা হলে বানান পরীক্ষা চালু বা বন্ধ করে।
+* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): একটি সংখ্যা। Tab বাটনের ডিফল্ট আচরণ ওভাররাইড করে। [`-1` এবং `0` ছাড়া অন্য মান ব্যবহার এড়িয়ে চলুন।](https://www.tpgi.com/using-the-tabindex-attribute/)
+* [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): একটি স্ট্রিং। এলিমেন্টের জন্য টুলটিপ টেক্সট নির্ধারণ করে।
+* [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): `'yes'` অথবা `'no'`। `'no'` পাস করলে এলিমেন্টের কনটেন্ট অনুবাদ হওয়া থেকে বাদ থাকে।
 
-You can also pass custom attributes as props, for example `mycustomprop="someValue"`. This can be useful when integrating with third-party libraries. The custom attribute name must be lowercase and must not start with `on`. The value will be converted to a string. If you pass `null` or `undefined`, the custom attribute will be removed.
+আপনি প্রপ হিসেবে কাস্টম অ্যাট্রিবিউটও পাস করতে পারেন, উদাহরণস্বরূপ `mycustomprop="someValue"`। থার্ড-পার্টি লাইব্রেরির সাথে ইন্টিগ্রেট করার সময় এটি কাজে আসতে পারে। কাস্টম অ্যাট্রিবিউটের নাম অবশ্যই ছোট হাতের অক্ষরে হতে হবে এবং `on` দিয়ে শুরু হওয়া যাবে না। এর ভ্যালু স্ট্রিংয়ে রূপান্তরিত হবে। আপনি `null` বা `undefined` পাস করলে কাস্টম অ্যাট্রিবিউটটি সরিয়ে ফেলা হবে।
 
-These events fire only for the [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) elements:
+এই ইভেন্টগুলো কেবল [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) এলিমেন্টের জন্য ফায়ার হয়:
 
-* [`onReset`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset_event): An [`Event` handler](#event-handler) function. Fires when a form gets reset.
-* `onResetCapture`: A version of `onReset` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): An [`Event` handler](#event-handler) function. Fires when a form gets submitted.
-* `onSubmitCapture`: A version of `onSubmit` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onReset`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম রিসেট হলে ফায়ার হয়।
+* `onResetCapture`: `onReset`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম সাবমিট হলে ফায়ার হয়।
+* `onSubmitCapture`: `onSubmit`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire only for the [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) elements. Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো কেবল [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* [`onCancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event): An [`Event` handler](#event-handler) function. Fires when the user tries to dismiss the dialog.
-* `onCancelCapture`: A version of `onCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onClose`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event): An [`Event` handler](#event-handler) function. Fires when a dialog has been closed.
-* `onCloseCapture`: A version of `onClose` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onCancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডায়ালগ বন্ধ করার চেষ্টা করলে ফায়ার হয়।
+* `onCancelCapture`: `onCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onClose`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ডায়ালগ বন্ধ হয়ে গেলে ফায়ার হয়।
+* `onCloseCapture`: `onClose`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire only for the [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) elements. Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো কেবল [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* [`onToggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event): An [`Event` handler](#event-handler) function. Fires when the user toggles the details.
-* `onToggleCapture`: A version of `onToggle` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onToggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডিটেইলস টগল করলে ফায়ার হয়।
+* `onToggleCapture`: `onToggle`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire for [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe), [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object), [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/embed), [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link), and [SVG `<image>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/SVG_Image_Tag) elements. Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe), [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object), [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/embed), [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link), এবং [SVG `<image>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/SVG_Image_Tag) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* `onLoad`: An [`Event` handler](#event-handler) function. Fires when the resource has loaded.
-* `onLoadCapture`: A version of `onLoad` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onError`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error_event): An [`Event` handler](#event-handler) function. Fires when the resource could not be loaded.
-* `onErrorCapture`: A version of `onError` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* `onLoad`: একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড হয়ে গেলে ফায়ার হয়।
+* `onLoadCapture`: `onLoad`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onError`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড করা না গেলে ফায়ার হয়।
+* `onErrorCapture`: `onError`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-These events fire for resources like [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) and [`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video). Unlike browser events, they bubble in React:
+এই ইভেন্টগুলো [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) এবং [`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)-এর মতো রিসোর্সের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
 
-* [`onAbort`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/abort_event): An [`Event` handler](#event-handler) function. Fires when the resource has not fully loaded, but not due to an error.
-* `onAbortCapture`: A version of `onAbort` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCanPlay`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplay_event): An [`Event` handler](#event-handler) function. Fires when there's enough data to start playing, but not enough to play to the end without buffering.
-* `onCanPlayCapture`: A version of `onCanPlay` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onCanPlayThrough`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplaythrough_event): An [`Event` handler](#event-handler) function. Fires when there's enough data that it's likely possible to start playing without buffering until the end.
-* `onCanPlayThroughCapture`: A version of `onCanPlayThrough` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDurationChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/durationchange_event): An [`Event` handler](#event-handler) function. Fires when the media duration has updated.
-* `onDurationChangeCapture`: A version of `onDurationChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onEmptied`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/emptied_event): An [`Event` handler](#event-handler) function. Fires when the media has become empty.
-* `onEmptiedCapture`: A version of `onEmptied` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onEncrypted`](https://w3c.github.io/encrypted-media/#dom-evt-encrypted): An [`Event` handler](#event-handler) function. Fires when the browser encounters encrypted media.
-* `onEncryptedCapture`: A version of `onEncrypted` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onEnded`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ended_event): An [`Event` handler](#event-handler) function. Fires when the playback stops because there's nothing left to play.
-* `onEndedCapture`: A version of `onEnded` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onError`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error_event): An [`Event` handler](#event-handler) function. Fires when the resource could not be loaded.
-* `onErrorCapture`: A version of `onError` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onLoadedData`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadeddata_event): An [`Event` handler](#event-handler) function. Fires when the current playback frame has loaded.
-* `onLoadedDataCapture`: A version of `onLoadedData` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onLoadedMetadata`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadedmetadata_event): An [`Event` handler](#event-handler) function. Fires when metadata has loaded.
-* `onLoadedMetadataCapture`: A version of `onLoadedMetadata` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onLoadStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadstart_event): An [`Event` handler](#event-handler) function. Fires when the browser started loading the resource.
-* `onLoadStartCapture`: A version of `onLoadStart` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPause`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/pause_event): An [`Event` handler](#event-handler) function. Fires when the media was paused.
-* `onPauseCapture`: A version of `onPause` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPlay`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play_event): An [`Event` handler](#event-handler) function. Fires when the media is no longer paused.
-* `onPlayCapture`: A version of `onPlay` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onPlaying`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/playing_event): An [`Event` handler](#event-handler) function. Fires when the media starts or restarts playing.
-* `onPlayingCapture`: A version of `onPlaying` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onProgress`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/progress_event): An [`Event` handler](#event-handler) function. Fires periodically while the resource is loading.
-* `onProgressCapture`: A version of `onProgress` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onRateChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ratechange_event): An [`Event` handler](#event-handler) function. Fires when playback rate changes.
-* `onRateChangeCapture`: A version of `onRateChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onResize`: An [`Event` handler](#event-handler) function. Fires when video changes size.
-* `onResizeCapture`: A version of `onResize` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSeeked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event): An [`Event` handler](#event-handler) function. Fires when a seek operation completes.
-* `onSeekedCapture`: A version of `onSeeked` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSeeking`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event): An [`Event` handler](#event-handler) function. Fires when a seek operation starts.
-* `onSeekingCapture`: A version of `onSeeking` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onStalled`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event): An [`Event` handler](#event-handler) function. Fires when the browser is waiting for data but it keeps not loading.
-* `onStalledCapture`: A version of `onStalled` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSuspend`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/suspend_event): An [`Event` handler](#event-handler) function. Fires when loading the resource was suspended.
-* `onSuspendCapture`: A version of `onSuspend` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onTimeUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event): An [`Event` handler](#event-handler) function. Fires when the current playback time updates.
-* `onTimeUpdateCapture`: A version of `onTimeUpdate` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onVolumeChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event): An [`Event` handler](#event-handler) function. Fires when the volume has changed.
-* `onVolumeChangeCapture`: A version of `onVolumeChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onWaiting`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event): An [`Event` handler](#event-handler) function. Fires when the playback stopped due to temporary lack of data.
-* `onWaitingCapture`: A version of `onWaiting` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onAbort`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/abort_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো এরর ছাড়াই রিসোর্স পুরোপুরি লোড না হলে ফায়ার হয়।
+* `onAbortCapture`: `onAbort`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCanPlay`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplay_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। প্লে শুরু করার মতো পর্যাপ্ত ডেটা থাকলে, তবে বাফারিং ছাড়া শেষ পর্যন্ত চালানোর মতো ডেটা না থাকলে ফায়ার হয়।
+* `onCanPlayCapture`: `onCanPlay`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onCanPlayThrough`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplaythrough_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। বাফারিং ছাড়াই শেষ পর্যন্ত চালানো সম্ভব হতে পারে—এমন পর্যাপ্ত ডেটা থাকলে ফায়ার হয়।
+* `onCanPlayThroughCapture`: `onCanPlayThrough`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDurationChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/durationchange_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মিডিয়ার সময়কাল (duration) আপডেট হলে ফায়ার হয়।
+* `onDurationChangeCapture`: `onDurationChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onEmptied`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/emptied_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মিডিয়া খালি হয়ে গেলে ফায়ার হয়।
+* `onEmptiedCapture`: `onEmptied`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onEncrypted`](https://w3c.github.io/encrypted-media/#dom-evt-encrypted): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্রাউজার এনক্রিপ্টেড মিডিয়ার মুখোমুখি হলে ফায়ার হয়।
+* `onEncryptedCapture`: `onEncrypted`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onEnded`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ended_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। প্লে করার মতো আর কিছু বাকি না থাকায় প্লেব্যাক থেমে গেলে ফায়ার হয়।
+* `onEndedCapture`: `onEnded`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onError`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড করা না গেলে ফায়ার হয়।
+* `onErrorCapture`: `onError`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onLoadedData`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadeddata_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। বর্তমান প্লেব্যাক ফ্রেম লোড হয়ে গেলে ফায়ার হয়।
+* `onLoadedDataCapture`: `onLoadedData`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onLoadedMetadata`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadedmetadata_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মেটাডেটা লোড হয়ে গেলে ফায়ার হয়।
+* `onLoadedMetadataCapture`: `onLoadedMetadata`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onLoadStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadstart_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্রাউজার রিসোর্স লোড করা শুরু করলে ফায়ার হয়।
+* `onLoadStartCapture`: `onLoadStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPause`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/pause_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মিডিয়া পজ করা হলে ফায়ার হয়।
+* `onPauseCapture`: `onPause`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPlay`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মিডিয়া আর পজ অবস্থায় না থাকলে ফায়ার হয়।
+* `onPlayCapture`: `onPlay`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onPlaying`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/playing_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। মিডিয়া চলা শুরু করলে বা পুনরায় শুরু হলে ফায়ার হয়।
+* `onPlayingCapture`: `onPlaying`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onProgress`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/progress_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড হওয়ার সময় নিয়মিত বিরতিতে ফায়ার হয়।
+* `onProgressCapture`: `onProgress`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onRateChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ratechange_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। প্লেব্যাকের গতি পরিবর্তন হলে ফায়ার হয়।
+* `onRateChangeCapture`: `onRateChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onResize`: একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ভিডিওর আকার পরিবর্তন হলে ফায়ার হয়।
+* `onResizeCapture`: `onResize`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSeeked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো সিক (seek) অপারেশন সম্পন্ন হলে ফায়ার হয়।
+* `onSeekedCapture`: `onSeeked`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSeeking`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো সিক (seek) অপারেশন শুরু হলে ফায়ার হয়।
+* `onSeekingCapture`: `onSeeking`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onStalled`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্রাউজার ডেটার জন্য অপেক্ষা করতে থাকলেও ডেটা লোড না হলে ফায়ার হয়।
+* `onStalledCapture`: `onStalled`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSuspend`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/suspend_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড হওয়া স্থগিত হলে ফায়ার হয়।
+* `onSuspendCapture`: `onSuspend`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onTimeUpdate`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। বর্তমান প্লেব্যাক সময় আপডেট হলে ফায়ার হয়।
+* `onTimeUpdateCapture`: `onTimeUpdate`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onVolumeChange`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ভলিউম পরিবর্তন হলে ফায়ার হয়।
+* `onVolumeChangeCapture`: `onVolumeChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onWaiting`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। সাময়িকভাবে ডেটার অভাবে প্লেব্যাক থেমে গেলে ফায়ার হয়।
+* `onWaitingCapture`: `onWaiting`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-#### Caveats {/*common-caveats*/}
+#### সতর্কতা {/*common-caveats*/}
 
-- You cannot pass both `children` and `dangerouslySetInnerHTML` at the same time.
-- Some events (like `onAbort` and `onLoad`) don't bubble in the browser, but bubble in React.
+- আপনি একই সাথে `children` এবং `dangerouslySetInnerHTML` উভয়ই পাস করতে পারবেন না।
+- কিছু ইভেন্ট (যেমন `onAbort` এবং `onLoad`) ব্রাউজারে বাবল করে না, কিন্তু React-এ বাবল করে।
 
 ---
 
-### `ref` callback function {/*ref-callback*/}
+### `ref` কলব্যাক ফাংশন {/*ref-callback*/}
 
-Instead of a ref object (like the one returned by [`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref)), you may pass a function to the `ref` attribute.
+একটি ref অবজেক্টের ([`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref) থেকে রিটার্ন হওয়া অবজেক্টের মতো) বদলে আপনি `ref` অ্যাট্রিবিউটে একটি ফাংশন পাস করতে পারেন।
 
 ```js
 <div ref={(node) => {
@@ -255,38 +255,38 @@ Instead of a ref object (like the one returned by [`useRef`](/reference/react/us
 }}>
 ```
 
-[See an example of using the `ref` callback.](/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback)
+[`ref` কলব্যাক ব্যবহারের একটি উদাহরণ দেখুন।](/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback)
 
-When the `<div>` DOM node is added to the screen, React will call your `ref` callback with the DOM `node` as the argument. When that `<div>` DOM node is removed, React will call the cleanup function returned from the callback.
+`<div>` DOM নোডটি স্ক্রিনে যুক্ত হলে React আর্গুমেন্ট হিসেবে DOM `node` দিয়ে আপনার `ref` কলব্যাক কল করবে। সেই `<div>` DOM নোডটি সরিয়ে ফেলা হলে React কলব্যাক থেকে রিটার্ন করা ক্লিনআপ ফাংশনটি কল করবে।
 
-React will also call your `ref` callback whenever you pass a *different* `ref` callback. In the above example, `(node) => { ... }` is a different function on every render. When your component re-renders, the cleanup function returned by the *previous* function will be called, and the *next* function will be called with the DOM node. If no cleanup function is returned, the *previous* function will be called with `null` as the argument instead.
+আপনি যখনই একটি *ভিন্ন* `ref` কলব্যাক পাস করবেন, তখনও React আপনার `ref` কলব্যাক কল করবে। উপরের উদাহরণে প্রতিটি রেন্ডারে `(node) => { ... }` একটি ভিন্ন ফাংশন। আপনার কম্পোনেন্ট রি-রেন্ডার হলে *আগের* ফাংশন থেকে রিটার্ন করা ক্লিনআপ ফাংশনটি কল হবে এবং *পরের* ফাংশনটি DOM নোডসহ কল হবে। কোনো ক্লিনআপ ফাংশন রিটার্ন না করা হলে, এর বদলে *আগের* ফাংশনটি আর্গুমেন্ট হিসেবে `null` দিয়ে কল হবে।
 
-#### Parameters {/*ref-callback-parameters*/}
+#### প্যারামিটারস {/*ref-callback-parameters*/}
 
-* `node`: A DOM node. React will pass you the DOM node when the ref gets attached. Unless you pass the same function reference for the `ref` callback on every render, the callback will get temporarily cleanup and re-create during every re-render of the component.
+* `node`: একটি DOM নোড। ref যুক্ত হলে React আপনাকে DOM নোডটি পাস করবে। আপনি যদি প্রতিটি রেন্ডারে `ref` কলব্যাকের জন্য একই ফাংশন রেফারেন্স পাস না করেন, তবে কম্পোনেন্টের প্রতিটি রি-রেন্ডারের সময় কলব্যাকটি সাময়িকভাবে ক্লিনআপ হয়ে আবার তৈরি হবে।
 
 <Note>
 
-#### React 19 added cleanup functions for `ref` callbacks. {/*react-19-added-cleanup-functions-for-ref-callbacks*/}
+#### React 19 `ref` কলব্যাকের জন্য ক্লিনআপ ফাংশন যুক্ত করেছে। {/*react-19-added-cleanup-functions-for-ref-callbacks*/}
 
-To support backwards compatibility, if a cleanup function is not returned from the `ref` callback, `node` will be called with `null` when the `ref` is detached. This behavior will be removed in a future version.
+ব্যাকওয়ার্ডস কম্প্যাটিবিলিটি বজায় রাখার জন্য `ref` কলব্যাক থেকে কোনো ক্লিনআপ ফাংশন রিটার্ন না করা হলে `ref` বিচ্ছিন্ন হওয়ার সময় `node`-কে `null` দিয়ে কল করা হবে। ভবিষ্যতের কোনো ভার্সনে এই আচরণ সরিয়ে ফেলা হবে।
 
 </Note>
 
-#### Returns {/*returns*/}
+#### রিটার্নস {/*returns*/}
 
-* **optional** `cleanup function`: When the `ref` is detached, React will call the cleanup function. If a function is not returned by the `ref` callback, React will call the callback again with `null` as the argument when the `ref` gets detached. This behavior will be removed in a future version.
+* **optional** `cleanup function`: `ref` বিচ্ছিন্ন হলে React এই ক্লিনআপ ফাংশনটি কল করবে। `ref` কলব্যাক কোনো ফাংশন রিটার্ন না করলে, `ref` বিচ্ছিন্ন হওয়ার সময় React কলব্যাকটিকে আবার আর্গুমেন্ট হিসেবে `null` দিয়ে কল করবে। ভবিষ্যতের কোনো ভার্সনে এই আচরণ সরিয়ে ফেলা হবে।
 
-#### Caveats {/*caveats*/}
+#### সতর্কতা {/*caveats*/}
 
-* When Strict Mode is on, React will **run one extra development-only setup+cleanup cycle** before the first real setup. This is a stress-test that ensures that your cleanup logic "mirrors" your setup logic and that it stops or undoes whatever the setup is doing. If this causes a problem, implement the cleanup function.
-* When you pass a *different* `ref` callback, React will call the *previous* callback's cleanup function if provided. If no cleanup function is defined, the `ref` callback will be called with `null` as the argument. The *next* function will be called with the DOM node.
+* Strict Mode চালু থাকলে প্রথম আসল সেটআপের আগে React **ডেভেলপমেন্টের জন্য একটি অতিরিক্ত setup+cleanup চক্র চালাবে**। এটি একটি স্ট্রেস-টেস্ট যা নিশ্চিত করে যে আপনার ক্লিনআপ লজিক সেটআপ লজিকের সাথে সামঞ্জস্যপূর্ণ এবং সেটআপ যা করেছে তা সঠিকভাবে থামায় বা ফিরিয়ে নেয়। এতে কোনো সমস্যা হলে ক্লিনআপ ফাংশন বাস্তবায়ন করুন।
+* আপনি যখন একটি *ভিন্ন* `ref` কলব্যাক পাস করেন, তখন দেওয়া থাকলে React *আগের* কলব্যাকের ক্লিনআপ ফাংশনটি কল করবে। কোনো ক্লিনআপ ফাংশন নির্ধারিত না থাকলে `ref` কলব্যাকটি আর্গুমেন্ট হিসেবে `null` দিয়ে কল হবে। এরপর *পরের* ফাংশনটি DOM নোডসহ কল হবে।
 
 ---
 
-### React event object {/*react-event-object*/}
+### React ইভেন্ট অবজেক্ট {/*react-event-object*/}
 
-Your event handlers will receive a *React event object.* It is also sometimes known as a "synthetic event".
+আপনার ইভেন্ট হ্যান্ডলারগুলো একটি *React ইভেন্ট অবজেক্ট* পাবে। এটি কখনো কখনো "synthetic event" নামেও পরিচিত।
 
 ```js
 <button onClick={e => {
@@ -294,50 +294,50 @@ Your event handlers will receive a *React event object.* It is also sometimes kn
 }} />
 ```
 
-It conforms to the same standard as the underlying DOM events, but fixes some browser inconsistencies.
+এটি অন্তর্নিহিত DOM ইভেন্টের মতো একই স্ট্যান্ডার্ড অনুসরণ করে, তবে ব্রাউজারভেদে কিছু অসামঞ্জস্যতা ঠিক করে দেয়।
 
-Some React events do not map directly to the browser's native events. For example in `onMouseLeave`, `e.nativeEvent` will point to a `mouseout` event. The specific mapping is not part of the public API and may change in the future. If you need the underlying browser event for some reason, read it from `e.nativeEvent`.
+কিছু React ইভেন্ট সরাসরি ব্রাউজারের নেটিভ ইভেন্টের সাথে ম্যাপ করে না। উদাহরণস্বরূপ, `onMouseLeave`-এ `e.nativeEvent` একটি `mouseout` ইভেন্টকে নির্দেশ করে। এই নির্দিষ্ট ম্যাপিং পাবলিক API-এর অংশ নয় এবং ভবিষ্যতে পরিবর্তন হতে পারে। কোনো কারণে অন্তর্নিহিত ব্রাউজার ইভেন্টের প্রয়োজন হলে তা `e.nativeEvent` থেকে পড়ুন।
 
-#### Properties {/*react-event-object-properties*/}
+#### প্রপার্টি {/*react-event-object-properties*/}
 
-React event objects implement some of the standard [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) properties:
+React ইভেন্ট অবজেক্টগুলো স্ট্যান্ডার্ড [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)-এর কিছু প্রপার্টি বাস্তবায়ন করে:
 
-* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): A boolean. Returns whether the event bubbles through the DOM.
-* [`cancelable`](https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelable): A boolean. Returns whether the event can be canceled.
-* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): A DOM node. Returns the node to which the current handler is attached in the React tree.
-* [`defaultPrevented`](https://developer.mozilla.org/en-US/docs/Web/API/Event/defaultPrevented): A boolean. Returns whether `preventDefault` was called.
-* [`eventPhase`](https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase): A number. Returns which phase the event is currently in.
-* [`isTrusted`](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted): A boolean. Returns whether the event was initiated by user.
-* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): A DOM node. Returns the node on which the event has occurred (which could be a distant child).
-* [`timeStamp`](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp): A number. Returns the time when the event occurred.
+* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): একটি বুলিয়ান। ইভেন্টটি DOM-এর মধ্য দিয়ে বাবল করে কি না তা রিটার্ন করে।
+* [`cancelable`](https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelable): একটি বুলিয়ান। ইভেন্টটি বাতিল (cancel) করা যাবে কি না তা রিটার্ন করে।
+* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): একটি DOM নোড। React ট্রিতে বর্তমান হ্যান্ডলারটি যে নোডের সাথে যুক্ত আছে তা রিটার্ন করে।
+* [`defaultPrevented`](https://developer.mozilla.org/en-US/docs/Web/API/Event/defaultPrevented): একটি বুলিয়ান। `preventDefault` কল করা হয়েছে কি না তা রিটার্ন করে।
+* [`eventPhase`](https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase): একটি সংখ্যা। ইভেন্টটি বর্তমানে কোন ফেজে আছে তা রিটার্ন করে।
+* [`isTrusted`](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted): একটি বুলিয়ান। ইভেন্টটি ব্যবহারকারীর মাধ্যমে শুরু হয়েছে কি না তা রিটার্ন করে।
+* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): একটি DOM নোড। যে নোডে ইভেন্টটি ঘটেছে (যা দূরের কোনো চাইল্ডও হতে পারে) তা রিটার্ন করে।
+* [`timeStamp`](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp): একটি সংখ্যা। ইভেন্টটি কখন ঘটেছে সেই সময় রিটার্ন করে।
 
-Additionally, React event objects provide these properties:
+অতিরিক্তভাবে, React ইভেন্ট অবজেক্টগুলো এই প্রপার্টিগুলো প্রদান করে:
 
-* `nativeEvent`: A DOM [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event). The original browser event object.
+* `nativeEvent`: একটি DOM [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)। আসল ব্রাউজার ইভেন্ট অবজেক্ট।
 
-#### Methods {/*react-event-object-methods*/}
+#### মেথড {/*react-event-object-methods*/}
 
-React event objects implement some of the standard [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) methods:
+React ইভেন্ট অবজেক্টগুলো স্ট্যান্ডার্ড [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)-এর কিছু মেথড বাস্তবায়ন করে:
 
-* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): Prevents the default browser action for the event.
-* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): Stops the event propagation through the React tree.
+* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): ইভেন্টটির জন্য ব্রাউজারের ডিফল্ট অ্যাকশন আটকে দেয়।
+* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): React ট্রির মধ্য দিয়ে ইভেন্টের প্রোপাগেশন থামিয়ে দেয়।
 
-Additionally, React event objects provide these methods:
+অতিরিক্তভাবে, React ইভেন্ট অবজেক্টগুলো এই মেথডগুলো প্রদান করে:
 
-* `isDefaultPrevented()`: Returns a boolean value indicating whether `preventDefault` was called.
-* `isPropagationStopped()`: Returns a boolean value indicating whether `stopPropagation` was called.
-* `persist()`: Not used with React DOM. With React Native, call this to read event's properties after the event.
-* `isPersistent()`: Not used with React DOM. With React Native, returns whether `persist` has been called.
+* `isDefaultPrevented()`: `preventDefault` কল করা হয়েছে কি না তা নির্দেশ করে একটি বুলিয়ান ভ্যালু রিটার্ন করে।
+* `isPropagationStopped()`: `stopPropagation` কল করা হয়েছে কি না তা নির্দেশ করে একটি বুলিয়ান ভ্যালু রিটার্ন করে।
+* `persist()`: React DOM-এর সাথে ব্যবহৃত হয় না। React Native-এ ইভেন্ট শেষ হওয়ার পর ইভেন্টের প্রপার্টিগুলো পড়তে এটি কল করুন।
+* `isPersistent()`: React DOM-এর সাথে ব্যবহৃত হয় না। React Native-এ `persist` কল করা হয়েছে কি না তা রিটার্ন করে।
 
-#### Caveats {/*react-event-object-caveats*/}
+#### সতর্কতা {/*react-event-object-caveats*/}
 
-* The values of `currentTarget`, `eventPhase`, `target`, and `type` reflect the values your React code expects. Under the hood, React attaches event handlers at the root, but this is not reflected in React event objects. For example, `e.currentTarget` may not be the same as the underlying `e.nativeEvent.currentTarget`. For polyfilled events, `e.type` (React event type) may differ from `e.nativeEvent.type` (underlying type).
+* `currentTarget`, `eventPhase`, `target`, এবং `type`-এর মানগুলো আপনার React কোডের প্রত্যাশিত মানই প্রতিফলিত করে। ভেতরে React ইভেন্ট হ্যান্ডলারগুলো রুটে যুক্ত করে, তবে তা React ইভেন্ট অবজেক্টে প্রতিফলিত হয় না। উদাহরণস্বরূপ, `e.currentTarget` এবং অন্তর্নিহিত `e.nativeEvent.currentTarget` এক নাও হতে পারে। পলিফিল করা ইভেন্টের ক্ষেত্রে `e.type` (React ইভেন্ট টাইপ) অন্তর্নিহিত `e.nativeEvent.type` থেকে ভিন্ন হতে পারে।
 
 ---
 
-### `AnimationEvent` handler function {/*animationevent-handler*/}
+### `AnimationEvent` হ্যান্ডলার ফাংশন {/*animationevent-handler*/}
 
-An event handler type for the [CSS animation](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations) events.
+[CSS অ্যানিমেশন](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -347,18 +347,18 @@ An event handler type for the [CSS animation](https://developer.mozilla.org/en-U
 />
 ```
 
-#### Parameters {/*animationevent-handler-parameters*/}
+#### প্যারামিটারস {/*animationevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent) প্রপার্টিগুলো থাকে:
   * [`animationName`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/animationName)
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/elapsedTime)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/pseudoElement)
 
 ---
 
-### `ClipboardEvent` handler function {/*clipboadevent-handler*/}
+### `ClipboardEvent` হ্যান্ডলার ফাংশন {/*clipboadevent-handler*/}
 
-An event handler type for the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) events.
+[Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -368,17 +368,17 @@ An event handler type for the [Clipboard API](https://developer.mozilla.org/en-U
 />
 ```
 
-#### Parameters {/*clipboadevent-handler-parameters*/}
+#### প্যারামিটারস {/*clipboadevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent) প্রপার্টিগুলো থাকে:
 
   * [`clipboardData`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/clipboardData)
 
 ---
 
-### `CompositionEvent` handler function {/*compositionevent-handler*/}
+### `CompositionEvent` হ্যান্ডলার ফাংশন {/*compositionevent-handler*/}
 
-An event handler type for the [input method editor (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) events.
+[ইনপুট মেথড এডিটর (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -388,16 +388,16 @@ An event handler type for the [input method editor (IME)](https://developer.mozi
 />
 ```
 
-#### Parameters {/*compositionevent-handler-parameters*/}
+#### প্যারামিটারস {/*compositionevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent) প্রপার্টিগুলো থাকে:
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/data)
 
 ---
 
-### `DragEvent` handler function {/*dragevent-handler*/}
+### `DragEvent` হ্যান্ডলার ফাংশন {/*dragevent-handler*/}
 
-An event handler type for the [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API) events.
+[HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API) ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <>
@@ -420,12 +420,12 @@ An event handler type for the [HTML Drag and Drop API](https://developer.mozilla
 </>
 ```
 
-#### Parameters {/*dragevent-handler-parameters*/}
+#### প্যারামিটারস {/*dragevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`DragEvent`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`DragEvent`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent) প্রপার্টিগুলো থাকে:
   * [`dataTransfer`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/dataTransfer)
 
-  It also includes the inherited [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+  এতে ইনহেরিট করা [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলোও থাকে:
 
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
@@ -444,16 +444,16 @@ An event handler type for the [HTML Drag and Drop API](https://developer.mozilla
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `FocusEvent` handler function {/*focusevent-handler*/}
+### `FocusEvent` হ্যান্ডলার ফাংশন {/*focusevent-handler*/}
 
-An event handler type for the focus events.
+ফোকাস ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -462,48 +462,48 @@ An event handler type for the focus events.
 />
 ```
 
-[See an example.](#handling-focus-events)
+[একটি উদাহরণ দেখুন।](#handling-focus-events)
 
-#### Parameters {/*focusevent-handler-parameters*/}
+#### প্যারামিটারস {/*focusevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`FocusEvent`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`FocusEvent`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent) প্রপার্টিগুলো থাকে:
   * [`relatedTarget`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/relatedTarget)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `Event` handler function {/*event-handler*/}
+### `Event` হ্যান্ডলার ফাংশন {/*event-handler*/}
 
-An event handler type for generic events.
+সাধারণ ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
-#### Parameters {/*event-handler-parameters*/}
+#### প্যারামিটারস {/*event-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with no additional properties.
+* `e`: কোনো অতিরিক্ত প্রপার্টি ছাড়া একটি [React ইভেন্ট অবজেক্ট](#react-event-object)।
 
 ---
 
-### `InputEvent` handler function {/*inputevent-handler*/}
+### `InputEvent` হ্যান্ডলার ফাংশন {/*inputevent-handler*/}
 
-An event handler type for the `onBeforeInput` event.
+`onBeforeInput` ইভেন্টের জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input onBeforeInput={e => console.log('onBeforeInput')} />
 ```
 
-#### Parameters {/*inputevent-handler-parameters*/}
+#### প্যারামিটারস {/*inputevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent) প্রপার্টিগুলো থাকে:
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/data)
 
 ---
 
-### `KeyboardEvent` handler function {/*keyboardevent-handler*/}
+### `KeyboardEvent` হ্যান্ডলার ফাংশন {/*keyboardevent-handler*/}
 
-An event handler type for keyboard events.
+কীবোর্ড ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <input
@@ -512,11 +512,11 @@ An event handler type for keyboard events.
 />
 ```
 
-[See an example.](#handling-keyboard-events)
+[একটি উদাহরণ দেখুন।](#handling-keyboard-events)
 
-#### Parameters {/*keyboardevent-handler-parameters*/}
+#### প্যারামিটারস {/*keyboardevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/altKey)
   * [`charCode`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/charCode)
   * [`code`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code)
@@ -531,16 +531,16 @@ An event handler type for keyboard events.
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/shiftKey)
   * [`which`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/which)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `MouseEvent` handler function {/*mouseevent-handler*/}
+### `MouseEvent` হ্যান্ডলার ফাংশন {/*mouseevent-handler*/}
 
-An event handler type for mouse events.
+মাউস ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -553,11 +553,11 @@ An event handler type for mouse events.
 />
 ```
 
-[See an example.](#handling-mouse-events)
+[একটি উদাহরণ দেখুন।](#handling-mouse-events)
 
-#### Parameters {/*mouseevent-handler-parameters*/}
+#### প্যারামিটারস {/*mouseevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
   * [`buttons`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons)
@@ -575,16 +575,16 @@ An event handler type for mouse events.
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `PointerEvent` handler function {/*pointerevent-handler*/}
+### `PointerEvent` হ্যান্ডলার ফাংশন {/*pointerevent-handler*/}
 
-An event handler type for [pointer events.](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+[পয়েন্টার ইভেন্টগুলোর](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -596,11 +596,11 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
 />
 ```
 
-[See an example.](#handling-pointer-events)
+[একটি উদাহরণ দেখুন।](#handling-pointer-events)
 
-#### Parameters {/*pointerevent-handler-parameters*/}
+#### প্যারামিটারস {/*pointerevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) প্রপার্টিগুলো থাকে:
   * [`height`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/height)
   * [`isPrimary`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isPrimary)
   * [`pointerId`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId)
@@ -612,7 +612,7 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
   * [`twist`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/twist)
   * [`width`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/width)
 
-  It also includes the inherited [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+  এতে ইনহেরিট করা [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলোও থাকে:
 
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
@@ -631,16 +631,16 @@ An event handler type for [pointer events.](https://developer.mozilla.org/en-US/
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `TouchEvent` handler function {/*touchevent-handler*/}
+### `TouchEvent` হ্যান্ডলার ফাংশন {/*touchevent-handler*/}
 
-An event handler type for [touch events.](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events)
+[টাচ ইভেন্টগুলোর](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events) জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -651,9 +651,9 @@ An event handler type for [touch events.](https://developer.mozilla.org/en-US/do
 />
 ```
 
-#### Parameters {/*touchevent-handler-parameters*/}
+#### প্যারামিটারস {/*touchevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent) প্রপার্টিগুলো থাকে:
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/altKey)
   * [`ctrlKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/ctrlKey)
   * [`changedTouches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/changedTouches)
@@ -663,16 +663,16 @@ An event handler type for [touch events.](https://developer.mozilla.org/en-US/do
   * [`touches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/touches)
   * [`targetTouches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/targetTouches)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `TransitionEvent` handler function {/*transitionevent-handler*/}
+### `TransitionEvent` হ্যান্ডলার ফাংশন {/*transitionevent-handler*/}
 
-An event handler type for the CSS transition events.
+CSS ট্রানজিশন ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -680,18 +680,18 @@ An event handler type for the CSS transition events.
 />
 ```
 
-#### Parameters {/*transitionevent-handler-parameters*/}
+#### প্যারামিটারস {/*transitionevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent) প্রপার্টিগুলো থাকে:
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/elapsedTime)
   * [`propertyName`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/propertyName)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/pseudoElement)
 
 ---
 
-### `UIEvent` handler function {/*uievent-handler*/}
+### `UIEvent` হ্যান্ডলার ফাংশন {/*uievent-handler*/}
 
-An event handler type for generic UI events.
+সাধারণ UI ইভেন্টগুলোর জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -699,17 +699,17 @@ An event handler type for generic UI events.
 />
 ```
 
-#### Parameters {/*uievent-handler-parameters*/}
+#### প্যারামিটারস {/*uievent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলো থাকে:
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-### `WheelEvent` handler function {/*wheelevent-handler*/}
+### `WheelEvent` হ্যান্ডলার ফাংশন {/*wheelevent-handler*/}
 
-An event handler type for the `onWheel` event.
+`onWheel` ইভেন্টের জন্য একটি ইভেন্ট হ্যান্ডলার টাইপ।
 
 ```js
 <div
@@ -717,16 +717,16 @@ An event handler type for the `onWheel` event.
 />
 ```
 
-#### Parameters {/*wheelevent-handler-parameters*/}
+#### প্যারামিটারস {/*wheelevent-handler-parameters*/}
 
-* `e`: A [React event object](#react-event-object) with these extra [`WheelEvent`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent) properties:
+* `e`: একটি [React ইভেন্ট অবজেক্ট](#react-event-object), যাতে এই অতিরিক্ত [`WheelEvent`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent) প্রপার্টিগুলো থাকে:
   * [`deltaMode`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode)
   * [`deltaX`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaX)
   * [`deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY)
   * [`deltaZ`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaZ)
 
 
-  It also includes the inherited [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) properties:
+  এতে ইনহেরিট করা [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) প্রপার্টিগুলোও থাকে:
 
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
@@ -745,24 +745,24 @@ An event handler type for the `onWheel` event.
   * [`screenY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY)
   * [`shiftKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/shiftKey)
 
-  It also includes the inherited [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) properties:
+  এতে ইনহেরিট করা [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) প্রপার্টিগুলোও থাকে:
 
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Applying CSS styles {/*applying-css-styles*/}
+### CSS স্টাইল প্রয়োগ করা {/*applying-css-styles*/}
 
-In React, you specify a CSS class with [`className`.](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) It works like the `class` attribute in HTML:
+React-এ আপনি [`className`](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) দিয়ে একটি CSS ক্লাস নির্ধারণ করেন। এটি HTML-এর `class` অ্যাট্রিবিউটের মতোই কাজ করে:
 
 ```js
 <img className="avatar" />
 ```
 
-Then you write the CSS rules for it in a separate CSS file:
+এরপর আপনি একটি আলাদা CSS ফাইলে এর জন্য CSS নিয়মগুলো লেখেন:
 
 ```css
 /* In your CSS */
@@ -771,9 +771,9 @@ Then you write the CSS rules for it in a separate CSS file:
 }
 ```
 
-React does not prescribe how you add CSS files. In the simplest case, you'll add a [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) tag to your HTML. If you use a build tool or a framework, consult its documentation to learn how to add a CSS file to your project.
+আপনি কীভাবে CSS ফাইল যোগ করবেন তা React নির্ধারণ করে দেয় না। সবচেয়ে সহজ উপায়ে আপনি আপনার HTML-এ একটি [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) ট্যাগ যোগ করবেন। কোনো বিল্ড টুল বা ফ্রেমওয়ার্ক ব্যবহার করলে আপনার প্রজেক্টে কীভাবে CSS ফাইল যোগ করবেন তা জানতে সেটির ডকুমেন্টেশন দেখুন।
 
-Sometimes, the style values depend on data. Use the `style` attribute to pass some styles dynamically:
+কখনো কখনো স্টাইলের মানগুলো ডেটার ওপর নির্ভর করে। ডায়নামিকভাবে কিছু স্টাইল পাস করতে `style` অ্যাট্রিবিউট ব্যবহার করুন:
 
 ```js {3-6}
 <img
@@ -786,7 +786,7 @@ Sometimes, the style values depend on data. Use the `style` attribute to pass so
 ```
 
 
-In the above example, `style={{}}` is not a special syntax, but a regular `{}` object inside the `style={ }` [JSX curly braces.](/learn/javascript-in-jsx-with-curly-braces) We recommend only using the `style` attribute when your styles depend on JavaScript variables.
+উপরের উদাহরণে `style={{}}` কোনো বিশেষ সিনট্যাক্স নয়, বরং `style={ }` [JSX কার্লি ব্রেসের](/learn/javascript-in-jsx-with-curly-braces) ভেতরে একটি সাধারণ `{}` অবজেক্ট। কেবল যখন আপনার স্টাইলগুলো জাভাস্ক্রিপ্ট ভ্যারিয়েবলের ওপর নির্ভর করে, তখনই `style` অ্যাট্রিবিউট ব্যবহার করার পরামর্শ দেওয়া হয়।
 
 <Sandpack>
 
@@ -830,13 +830,13 @@ export default function Avatar({ user }) {
 
 <DeepDive>
 
-#### How to apply multiple CSS classes conditionally? {/*how-to-apply-multiple-css-classes-conditionally*/}
+#### শর্তসাপেক্ষে একাধিক CSS ক্লাস কীভাবে প্রয়োগ করবেন? {/*how-to-apply-multiple-css-classes-conditionally*/}
 
-To apply CSS classes conditionally, you need to produce the `className` string yourself using JavaScript.
+শর্তসাপেক্ষে CSS ক্লাস প্রয়োগ করতে হলে জাভাস্ক্রিপ্ট ব্যবহার করে আপনাকেই `className` স্ট্রিংটি তৈরি করতে হবে।
 
-For example, `className={'row ' + (isSelected ? 'selected': '')}` will produce either `className="row"` or `className="row selected"` depending on whether `isSelected` is `true`.
+উদাহরণস্বরূপ, `isSelected` `true` কি না তার ওপর ভিত্তি করে `className={'row ' + (isSelected ? 'selected': '')}` হয় `className="row"` অথবা `className="row selected"` তৈরি করবে।
 
-To make this more readable, you can use a tiny helper library like [`classnames`:](https://github.com/JedWatson/classnames)
+এটিকে আরও সহজে পড়ার উপযোগী করতে আপনি [`classnames`](https://github.com/JedWatson/classnames)-এর মতো একটি ছোট হেল্পার লাইব্রেরি ব্যবহার করতে পারেন:
 
 ```js
 import cn from 'classnames';
@@ -850,7 +850,7 @@ function Row({ isSelected }) {
 }
 ```
 
-It is especially convenient if you have multiple conditional classes:
+আপনার যদি একাধিক শর্তসাপেক্ষ ক্লাস থাকে, তবে এটি বিশেষভাবে সুবিধাজনক:
 
 ```js
 import cn from 'classnames';
@@ -872,11 +872,11 @@ function Row({ isSelected, size }) {
 
 ---
 
-### Manipulating a DOM node with a ref {/*manipulating-a-dom-node-with-a-ref*/}
+### Ref দিয়ে একটি DOM নোড ম্যানিপুলেট করা {/*manipulating-a-dom-node-with-a-ref*/}
 
-Sometimes, you'll need to get the browser DOM node associated with a tag in JSX. For example, if you want to focus an `<input>` when a button is clicked, you need to call [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) on the browser `<input>` DOM node.
+কখনো কখনো JSX-এর কোনো ট্যাগের সাথে যুক্ত ব্রাউজার DOM নোডটি আপনার পাওয়া প্রয়োজন হতে পারে। উদাহরণস্বরূপ, কোনো বাটনে ক্লিক করলে একটি `<input>`-এ ফোকাস করতে চাইলে ব্রাউজারের `<input>` DOM নোডে [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) কল করতে হবে।
 
-To obtain the browser DOM node for a tag, [declare a ref](/reference/react/useRef) and pass it as the `ref` attribute to that tag:
+কোনো ট্যাগের ব্রাউজার DOM নোড পেতে [একটি ref ডিক্লেয়ার করুন](/reference/react/useRef) এবং সেটি ওই ট্যাগে `ref` অ্যাট্রিবিউট হিসেবে পাস করুন:
 
 ```js {7}
 import { useRef } from 'react';
@@ -889,7 +889,7 @@ export default function Form() {
     // ...
 ```
 
-React will put the DOM node into `inputRef.current` after it's been rendered to the screen.
+স্ক্রিনে রেন্ডার হওয়ার পর React DOM নোডটি `inputRef.current`-এ রেখে দেবে।
 
 <Sandpack>
 
@@ -916,26 +916,26 @@ export default function Form() {
 
 </Sandpack>
 
-Read more about [manipulating DOM with refs](/learn/manipulating-the-dom-with-refs) and [check out more examples.](/reference/react/useRef#usage)
+[Ref ব্যবহার করে DOM ম্যানিপুলেশন](/learn/manipulating-the-dom-with-refs) সম্পর্কে আরও পড়ুন এবং [আরও উদাহরণ দেখুন।](/reference/react/useRef#usage)
 
-For more advanced use cases, the `ref` attribute also accepts a [callback function.](#ref-callback)
+আরও অ্যাডভান্সড ব্যবহারের জন্য `ref` অ্যাট্রিবিউট একটি [কলব্যাক ফাংশনও](#ref-callback) গ্রহণ করে।
 
 ---
 
-### Dangerously setting the inner HTML {/*dangerously-setting-the-inner-html*/}
+### ঝুঁকি নিয়ে ভেতরের HTML সেট করা {/*dangerously-setting-the-inner-html*/}
 
-You can pass a raw HTML string or a [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) value to an element like so:
+আপনি এভাবে কোনো এলিমেন্টে সরাসরি একটি কাঁচা HTML স্ট্রিং বা [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) ভ্যালু পাস করতে পারেন:
 
 ```js
 const markup = { __html: '<p>some raw html</p>' };
 return <div dangerouslySetInnerHTML={markup} />;
 ```
 
-**This is dangerous. As with the underlying DOM [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) property, you must exercise extreme caution! Unless the markup is coming from a completely trusted source, it is trivial to introduce an [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) vulnerability this way.**
+**এটি ঝুঁকিপূর্ণ। অন্তর্নিহিত DOM [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) প্রপার্টির মতোই এখানেও আপনাকে অত্যন্ত সতর্কতা অবলম্বন করতে হবে! মার্কআপটি সম্পূর্ণ বিশ্বস্ত উৎস থেকে না এলে এভাবে খুব সহজেই [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) নিরাপত্তা ঝুঁকি তৈরি হয়ে যেতে পারে।**
 
-If your site enforces [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), pass a `TrustedHTML` value created by your security policy as `__html`. React passes the value to the browser without converting it to a string, allowing the browser to validate it. Your policy must still ensure that any input used to create the value is trusted and sanitized.
+আপনার সাইটে [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API) চালু থাকলে আপনার সিকিউরিটি পলিসি দিয়ে তৈরি একটি `TrustedHTML` ভ্যালু `__html` হিসেবে পাস করুন। React ভ্যালুটিকে স্ট্রিংয়ে রূপান্তর না করেই ব্রাউজারে পাঠিয়ে দেয়, ফলে ব্রাউজার তা যাচাই করতে পারে। তবুও ভ্যালুটি তৈরি করতে যেকোনো ইনপুট যে বিশ্বস্ত এবং স্যানিটাইজড, তা আপনার পলিসিকেই নিশ্চিত করতে হবে।
 
-For example, if you use a Markdown library that converts Markdown to HTML, you trust that its parser doesn't contain bugs, and the user only sees their own input, you can display the resulting HTML like this:
+উদাহরণস্বরূপ, আপনি যদি এমন একটি Markdown লাইব্রেরি ব্যবহার করেন যা Markdown-কে HTML-এ রূপান্তর করে, আপনি বিশ্বাস করেন যে এর পার্সারে কোনো বাগ নেই, এবং ব্যবহারকারী কেবল নিজের ইনপুটই দেখেন, তবে আপনি পাওয়া HTML এভাবে দেখাতে পারেন:
 
 <Sandpack>
 
@@ -1003,9 +1003,9 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 </Sandpack>
 
-The `{__html}` object should be created as close to where the HTML is generated as possible, like the above example does in the `renderMarkdownToHTML` function. This ensures that all raw HTML being used in your code is explicitly marked as such, and that only variables that you expect to contain HTML are passed to `dangerouslySetInnerHTML`. It is not recommended to create the object inline like `<div dangerouslySetInnerHTML={{__html: markup}} />`.
+`{__html}` অবজেক্টটি যেখানে HTML তৈরি হচ্ছে তার যতটা সম্ভব কাছাকাছি তৈরি করা উচিত, যেমন উপরের উদাহরণে `renderMarkdownToHTML` ফাংশনে করা হয়েছে। এতে নিশ্চিত হয় যে আপনার কোডে ব্যবহৃত সব কাঁচা HTML স্পষ্টভাবে চিহ্নিত আছে এবং কেবল যেসব ভ্যারিয়েবলে HTML থাকার কথা সেগুলোই `dangerouslySetInnerHTML`-এ পাস করা হচ্ছে। `<div dangerouslySetInnerHTML={{__html: markup}} />`-এর মতো ইনলাইনে অবজেক্টটি তৈরি করার পরামর্শ দেওয়া হয় না।
 
-To see why rendering arbitrary HTML is dangerous, replace the code above with this:
+যেকোনো HTML রেন্ডার করা কেন ঝুঁকিপূর্ণ তা দেখতে উপরের কোডের জায়গায় নিচের কোডটি বসিয়ে দেখুন:
 
 ```js {1-4,7,8}
 const post = {
@@ -1020,13 +1020,13 @@ export default function MarkdownPreview() {
 }
 ```
 
-The code embedded in the HTML will run. A hacker could use this security hole to steal user information or to perform actions on their behalf. **Only use `dangerouslySetInnerHTML` with trusted and sanitized data.**
+HTML-এর ভেতরে থাকা কোডটি রান হয়ে যাবে। একজন হ্যাকার এই নিরাপত্তা দুর্বলতা ব্যবহার করে ব্যবহারকারীর তথ্য চুরি করতে বা তার হয়ে কাজ করতে পারে। **কেবল বিশ্বস্ত ও স্যানিটাইজড ডেটার সাথেই `dangerouslySetInnerHTML` ব্যবহার করুন।**
 
 ---
 
-### Handling mouse events {/*handling-mouse-events*/}
+### মাউস ইভেন্ট হ্যান্ডেল করা {/*handling-mouse-events*/}
 
-This example shows some common [mouse events](#mouseevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [মাউস ইভেন্ট](#mouseevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
@@ -1071,9 +1071,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling pointer events {/*handling-pointer-events*/}
+### পয়েন্টার ইভেন্ট হ্যান্ডেল করা {/*handling-pointer-events*/}
 
-This example shows some common [pointer events](#pointerevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [পয়েন্টার ইভেন্ট](#pointerevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
@@ -1119,9 +1119,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling focus events {/*handling-focus-events*/}
+### ফোকাস ইভেন্ট হ্যান্ডেল করা {/*handling-focus-events*/}
 
-In React, [focus events](#focusevent-handler) bubble. You can use the `currentTarget` and `relatedTarget` to differentiate if the focusing or blurring events originated from outside of the parent element. The example shows how to detect focusing a child, focusing the parent element, and how to detect focus entering or leaving the whole subtree.
+React-এ [ফোকাস ইভেন্টগুলো](#focusevent-handler) বাবল করে। ফোকাস বা ব্লার ইভেন্ট প্যারেন্ট এলিমেন্টের বাইরে থেকে এসেছে কি না তা আলাদা করতে আপনি `currentTarget` এবং `relatedTarget` ব্যবহার করতে পারেন। এই উদাহরণে দেখানো হয়েছে কীভাবে কোনো চাইল্ডে ফোকাস করা, প্যারেন্ট এলিমেন্টে ফোকাস করা এবং পুরো সাবট্রিতে ফোকাস প্রবেশ করা বা বেরিয়ে যাওয়া শনাক্ত করতে হয়।
 
 <Sandpack>
 
@@ -1175,9 +1175,9 @@ input { margin-left: 10px; }
 
 ---
 
-### Handling keyboard events {/*handling-keyboard-events*/}
+### কীবোর্ড ইভেন্ট হ্যান্ডেল করা {/*handling-keyboard-events*/}
 
-This example shows some common [keyboard events](#keyboardevent-handler) and when they fire.
+এই উদাহরণে কিছু সাধারণ [কীবোর্ড ইভেন্ট](#keyboardevent-handler) এবং সেগুলো কখন ফায়ার হয় তা দেখানো হয়েছে।
 
 <Sandpack>
 
