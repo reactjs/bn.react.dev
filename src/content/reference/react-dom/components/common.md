@@ -56,16 +56,16 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * [`inputMode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode): একটি স্ট্রিং। কী ধরনের কীবোর্ড দেখানো হবে তা নির্ধারণ করে (যেমন text, number বা telephone)।
 * [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop): একটি স্ট্রিং। স্ট্রাকচার্ড ডেটা ক্রলারের জন্য এলিমেন্টটি কোন প্রপার্টি নির্দেশ করছে তা নির্ধারণ করে।
 * [`lang`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang): একটি স্ট্রিং। এলিমেন্টটির ভাষা নির্ধারণ করে।
-* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when a CSS animation completes.
-* `onAnimationEndCapture`: A version of `onAnimationEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAnimationIteration`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when an iteration of a CSS animation ends, and another one begins.
-* `onAnimationIterationCapture`: A version of `onAnimationIteration` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAnimationStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event): An [`AnimationEvent` handler](#animationevent-handler) function. Fires when a CSS animation starts.
-* `onAnimationStartCapture`: `onAnimationStart`, but fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onAuxClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when a non-primary pointer button was clicked.
-* `onAuxClickCapture`: A version of `onAuxClick` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* `onBeforeInput`: An [`InputEvent` handler](#inputevent-handler) function. Fires before the value of an editable element is modified. React does *not* yet use the native [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) event, and instead attempts to polyfill it using other events.
-* `onBeforeInputCapture`: A version of `onBeforeInput` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। কোনো CSS অ্যানিমেশন সম্পন্ন হলে ফায়ার হয়।
+* `onAnimationEndCapture`: `onAnimationEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAnimationIteration`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। CSS অ্যানিমেশনের একটি পুনরাবৃত্তি শেষ হয়ে আরেকটি শুরু হলে ফায়ার হয়।
+* `onAnimationIterationCapture`: `onAnimationIteration`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAnimationStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event): একটি [`AnimationEvent` হ্যান্ডলার](#animationevent-handler) ফাংশন। কোনো CSS অ্যানিমেশন শুরু হলে ফায়ার হয়।
+* `onAnimationStartCapture`: `onAnimationStart`-এর মতোই, তবে [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onAuxClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। প্রাইমারি নয় এমন কোনো পয়েন্টার বাটনে ক্লিক করা হলে ফায়ার হয়।
+* `onAuxClickCapture`: `onAuxClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* `onBeforeInput`: একটি [`InputEvent` হ্যান্ডলার](#inputevent-handler) ফাংশন। কোনো এডিটযোগ্য এলিমেন্টের ভ্যালু পরিবর্তন হওয়ার আগে ফায়ার হয়। React এখনো নেটিভ [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) ইভেন্ট ব্যবহার করে *না*, বরং অন্যান্য ইভেন্ট ব্যবহার করে এটি পলিফিল করার চেষ্টা করে।
+* `onBeforeInputCapture`: `onBeforeInput`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * `onBlur`: A [`FocusEvent` handler](#focusevent-handler) function. Fires when an element lost focus. Unlike the built-in browser [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) event, in React the `onBlur` event bubbles.
 * `onBlurCapture`: A version of `onBlur` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the primary button was clicked on the pointing device.
