@@ -144,18 +144,18 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onTouchMoveCapture`: `onTouchMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট স্পর্শ করা হলে ফায়ার হয়।
 * `onTouchStartCapture`: `onTouchStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): A [`TransitionEvent` handler](#transitionevent-handler) function. Fires when a CSS transition completes.
-* `onTransitionEndCapture`: A version of `onTransitionEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onWheel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event): A [`WheelEvent` handler](#wheelevent-handler) function. Fires when the user rotates a wheel button.
-* `onWheelCapture`: A version of `onWheel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): A string. Specifies the element role explicitly for assistive technologies.
-* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): A string. Specifies the slot name when using shadow DOM. In React, an equivalent pattern is typically achieved by passing JSX as props, for example `<Layout left={<Sidebar />} right={<Content />} />`.
-* [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): A boolean or null. If explicitly set to `true` or `false`, enables or disables spellchecking.
-* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): A number. Overrides the default Tab button behavior. [Avoid using values other than `-1` and `0`.](https://www.tpgi.com/using-the-tabindex-attribute/)
-* [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): A string. Specifies the tooltip text for the element.
-* [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): Either `'yes'` or `'no'`. Passing `'no'` excludes the element content from being translated.
+* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): একটি [`TransitionEvent` হ্যান্ডলার](#transitionevent-handler) ফাংশন। কোনো CSS ট্রানজিশন সম্পন্ন হলে ফায়ার হয়।
+* `onTransitionEndCapture`: `onTransitionEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onWheel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event): একটি [`WheelEvent` হ্যান্ডলার](#wheelevent-handler) ফাংশন। ব্যবহারকারী হুইল বাটন ঘোরালে ফায়ার হয়।
+* `onWheelCapture`: `onWheel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। সহায়ক প্রযুক্তির (assistive technologies) জন্য এলিমেন্টের রোল স্পষ্টভাবে নির্ধারণ করে।
+* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। Shadow DOM ব্যবহারের সময় স্লটের নাম নির্ধারণ করে। React-এ এর সমতুল্য প্যাটার্ন সাধারণত প্রপ হিসেবে JSX পাস করে করা হয়, যেমন `<Layout left={<Sidebar />} right={<Content />} />`।
+* [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): একটি বুলিয়ান অথবা `null`। স্পষ্টভাবে `true` বা `false` সেট করা হলে বানান পরীক্ষা চালু বা বন্ধ করে।
+* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): একটি সংখ্যা। Tab বাটনের ডিফল্ট আচরণ ওভাররাইড করে। [`-1` এবং `0` ছাড়া অন্য মান ব্যবহার এড়িয়ে চলুন।](https://www.tpgi.com/using-the-tabindex-attribute/)
+* [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): একটি স্ট্রিং। এলিমেন্টের জন্য টুলটিপ টেক্সট নির্ধারণ করে।
+* [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): `'yes'` অথবা `'no'`। `'no'` পাস করলে এলিমেন্টের কনটেন্ট অনুবাদ হওয়া থেকে বাদ থাকে।
 
-You can also pass custom attributes as props, for example `mycustomprop="someValue"`. This can be useful when integrating with third-party libraries. The custom attribute name must be lowercase and must not start with `on`. The value will be converted to a string. If you pass `null` or `undefined`, the custom attribute will be removed.
+আপনি প্রপ হিসেবে কাস্টম অ্যাট্রিবিউটও পাস করতে পারেন, উদাহরণস্বরূপ `mycustomprop="someValue"`। থার্ড-পার্টি লাইব্রেরির সাথে ইন্টিগ্রেট করার সময় এটি কাজে আসতে পারে। কাস্টম অ্যাট্রিবিউটের নাম অবশ্যই ছোট হাতের অক্ষরে হতে হবে এবং `on` দিয়ে শুরু হওয়া যাবে না। এর ভ্যালু স্ট্রিংয়ে রূপান্তরিত হবে। আপনি `null` বা `undefined` পাস করলে কাস্টম অ্যাট্রিবিউটটি সরিয়ে ফেলা হবে।
 
 These events fire only for the [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) elements:
 
