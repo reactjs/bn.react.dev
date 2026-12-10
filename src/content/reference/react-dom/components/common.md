@@ -241,9 +241,9 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 ---
 
-### `ref` callback function {/*ref-callback*/}
+### `ref` কলব্যাক ফাংশন {/*ref-callback*/}
 
-Instead of a ref object (like the one returned by [`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref)), you may pass a function to the `ref` attribute.
+একটি ref অবজেক্টের ([`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref) থেকে রিটার্ন হওয়া অবজেক্টের মতো) বদলে আপনি `ref` অ্যাট্রিবিউটে একটি ফাংশন পাস করতে পারেন।
 
 ```js
 <div ref={(node) => {
@@ -255,11 +255,11 @@ Instead of a ref object (like the one returned by [`useRef`](/reference/react/us
 }}>
 ```
 
-[See an example of using the `ref` callback.](/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback)
+[`ref` কলব্যাক ব্যবহারের একটি উদাহরণ দেখুন।](/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback)
 
-When the `<div>` DOM node is added to the screen, React will call your `ref` callback with the DOM `node` as the argument. When that `<div>` DOM node is removed, React will call the cleanup function returned from the callback.
+`<div>` DOM নোডটি স্ক্রিনে যুক্ত হলে React আর্গুমেন্ট হিসেবে DOM `node` দিয়ে আপনার `ref` কলব্যাক কল করবে। সেই `<div>` DOM নোডটি সরিয়ে ফেলা হলে React কলব্যাক থেকে রিটার্ন করা ক্লিনআপ ফাংশনটি কল করবে।
 
-React will also call your `ref` callback whenever you pass a *different* `ref` callback. In the above example, `(node) => { ... }` is a different function on every render. When your component re-renders, the cleanup function returned by the *previous* function will be called, and the *next* function will be called with the DOM node. If no cleanup function is returned, the *previous* function will be called with `null` as the argument instead.
+আপনি যখনই একটি *ভিন্ন* `ref` কলব্যাক পাস করবেন, তখনও React আপনার `ref` কলব্যাক কল করবে। উপরের উদাহরণে প্রতিটি রেন্ডারে `(node) => { ... }` একটি ভিন্ন ফাংশন। আপনার কম্পোনেন্ট রি-রেন্ডার হলে *আগের* ফাংশন থেকে রিটার্ন করা ক্লিনআপ ফাংশনটি কল হবে এবং *পরের* ফাংশনটি DOM নোডসহ কল হবে। কোনো ক্লিনআপ ফাংশন রিটার্ন না করা হলে, এর বদলে *আগের* ফাংশনটি আর্গুমেন্ট হিসেবে `null` দিয়ে কল হবে।
 
 #### Parameters {/*ref-callback-parameters*/}
 
