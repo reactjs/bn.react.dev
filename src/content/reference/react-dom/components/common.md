@@ -108,16 +108,16 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onKeyUpCapture`: `onKeyUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onLostPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/lostpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট পয়েন্টার ক্যাপচার করা বন্ধ করলে ফায়ার হয়।
 * `onLostPointerCaptureCapture`: `onLostPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onMouseDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer is pressed down.
-* `onMouseDownCapture`: A version of `onMouseDown` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves inside an element. Does not have a capture phase. Instead, `onMouseLeave` and `onMouseEnter` propagate from the element being left to the one being entered.
-* [`onMouseLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves outside an element. Does not have a capture phase. Instead, `onMouseLeave` and `onMouseEnter` propagate from the element being left to the one being entered.
-* [`onMouseMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer changes coordinates.
-* `onMouseMoveCapture`: A version of `onMouseMove` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer moves outside an element, or if it moves into a child element.
-* `onMouseOutCapture`: A version of `onMouseOut` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): A [`MouseEvent` handler](#mouseevent-handler) function. Fires when the pointer is released.
-* `onMouseUpCapture`: A version of `onMouseUp` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onMouseDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার নিচে চাপা হলে ফায়ার হয়।
+* `onMouseDownCapture`: `onMouseDown`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseEnter`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের ভেতরে ঢুকলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onMouseLeave` এবং `onMouseEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onMouseLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে ফায়ার হয়। এর কোনো ক্যাপচার ফেজ নেই। এর বদলে `onMouseLeave` এবং `onMouseEnter` যে এলিমেন্ট ছেড়ে যাওয়া হচ্ছে সেখান থেকে যে এলিমেন্টে প্রবেশ করা হচ্ছে সেদিকে প্রোপাগেট করে।
+* [`onMouseMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টারের স্থানাঙ্ক (coordinates) পরিবর্তন হলে ফায়ার হয়।
+* `onMouseMoveCapture`: `onMouseMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার কোনো এলিমেন্টের বাইরে গেলে অথবা কোনো চাইল্ড এলিমেন্টের ভেতরে চলে গেলে ফায়ার হয়।
+* `onMouseOutCapture`: `onMouseOut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টার ছেড়ে দেওয়া হলে ফায়ার হয়।
+* `onMouseUpCapture`: `onMouseUp`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onPointerCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when the browser cancels a pointer interaction.
 * `onPointerCancelCapture`: A version of `onPointerCancel` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onPointerDown`](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when a pointer becomes active.
