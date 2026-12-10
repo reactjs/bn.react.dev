@@ -84,18 +84,18 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onCutCapture`: `onCut`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * `onDoubleClick`: একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। ব্যবহারকারী পরপর দুইবার ক্লিক করলে ফায়ার হয়। এটি ব্রাউজারের [`dblclick` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event) সমতুল্য।
 * `onDoubleClickCapture`: `onDoubleClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onDrag`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event): A [`DragEvent` handler](#dragevent-handler) function. Fires while the user is dragging something.
-* `onDragCapture`: A version of `onDrag` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragEnd`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the user stops dragging something.
-* `onDragEndCapture`: A version of `onDragEnd` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragEnter`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragenter_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the dragged content enters a valid drop target.
-* `onDragEnterCapture`: A version of `onDragEnter` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragOver`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragover_event): A [`DragEvent` handler](#dragevent-handler) function. Fires on a valid drop target while the dragged content is dragged over it. You must call `e.preventDefault()` here to allow dropping.
-* `onDragOverCapture`: A version of `onDragOver` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDragStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragstart_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when the user starts dragging an element.
-* `onDragStartCapture`: A version of `onDragStart` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): A [`DragEvent` handler](#dragevent-handler) function. Fires when something is dropped on a valid drop target.
-* `onDropCapture`: A version of `onDrop` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
+* [`onDrag`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কিছু ড্র্যাগ করার সময় ফায়ার হয়।
+* `onDragCapture`: `onDrag`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragEnd`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কিছু ড্র্যাগ করা বন্ধ করলে ফায়ার হয়।
+* `onDragEndCapture`: `onDragEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragEnter`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragenter_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ড্র্যাগ করা কনটেন্ট কোনো বৈধ ড্রপ টার্গেটে প্রবেশ করলে ফায়ার হয়।
+* `onDragEnterCapture`: `onDragEnter`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragOver`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragover_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ড্র্যাগ করা কনটেন্ট কোনো বৈধ ড্রপ টার্গেটের ওপর দিয়ে যাওয়ার সময় ফায়ার হয়। ড্রপ করার অনুমতি দিতে এখানে আপনাকে অবশ্যই `e.preventDefault()` কল করতে হবে।
+* `onDragOverCapture`: `onDragOver`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDragStart`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragstart_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। ব্যবহারকারী কোনো এলিমেন্ট ড্র্যাগ করা শুরু করলে ফায়ার হয়।
+* `onDragStartCapture`: `onDragStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। কোনো বৈধ ড্রপ টার্গেটে কিছু ড্রপ করা হলে ফায়ার হয়।
+* `onDropCapture`: `onDrop`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * `onFocus`: A [`FocusEvent` handler](#focusevent-handler) function. Fires when an element receives focus. Unlike the built-in browser [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) event, in React the `onFocus` event bubbles.
 * `onFocusCapture`: A version of `onFocus` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): A [`PointerEvent` handler](#pointerevent-handler) function. Fires when an element programmatically captures a pointer.
