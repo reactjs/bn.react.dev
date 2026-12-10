@@ -4,9 +4,9 @@ title: forwardRef
 
 <Deprecated>
 
-In React 19, `forwardRef` is no longer necessary. Pass `ref` as a prop instead.
+React 19-এ `forwardRef` আর দরকার নেই। এর বদলে `ref` প্রপ হিসেবে পাঠান।
 
-`forwardRef` will be deprecated in a future release. Learn more [here](/blog/2024/04/25/react-19#ref-as-a-prop).
+ভবিষ্যতের কোনো রিলিজে `forwardRef` ডিপ্রিকেট করা হবে। [বিস্তারিত পড়ুন](/blog/2024/04/25/react-19#ref-as-a-prop)।
 
 </Deprecated>
 

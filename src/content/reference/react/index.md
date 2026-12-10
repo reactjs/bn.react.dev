@@ -18,7 +18,7 @@ Programmatic React ফিচারঃ
 
 ## React DOM {/*react-dom*/}
 
-React DOM contains features that are only supported for web applications (which run in the browser DOM environment). This section is broken into the following:
+React DOM-এ এমন ফিচার আছে, যা শুধু ওয়েব অ্যাপে কাজ করে (যেগুলো ব্রাউজারের DOM এনভায়রনমেন্টে চলে)। এই সেকশনটি নিচের ভাগগুলোতে সাজানো হয়েছে:
 
 * [Hooks](/reference/react-dom/hooks) - ওয়েব এপ্লিকেশনের জন্য hooks যা ব্রাউজারের DOM এনভায়রনমেন্টে চলে।
 * [Components](/reference/react-dom/components) - React ব্রাউজারের সকল বিল্ট-ইন HTML এবং SVG কম্পোনেন্ট সাপোর্ট করে।
@@ -29,25 +29,25 @@ React DOM contains features that are only supported for web applications (which 
 
 ## React Compiler {/*react-compiler*/}
 
-The React Compiler is a build-time optimization tool that automatically memoizes your React components and values:
+React Compiler হলো বিল্ডের সময় কাজ করা একটি অপ্টিমাইজেশন টুল, যা আপনার React কম্পোনেন্ট এবং ভ্যালু স্বয়ংক্রিয়ভাবে memoize করে:
 
-* [Configuration](/reference/react-compiler/configuration) - Configuration options for React Compiler.
-* [Directives](/reference/react-compiler/directives) - Function-level directives to control compilation.
-* [Compiling Libraries](/reference/react-compiler/compiling-libraries) - Guide for shipping pre-compiled library code.
+* [কনফিগারেশন](/reference/react-compiler/configuration) - React Compiler-এর কনফিগারেশন অপশন।
+* [ডিরেক্টিভ](/reference/react-compiler/directives) - ফাংশন স্তরে কম্পাইলেশন নিয়ন্ত্রণের ডিরেক্টিভ।
+* [লাইব্রেরি কম্পাইল করা](/reference/react-compiler/compiling-libraries) - আগেই কম্পাইল করা লাইব্রেরি কোড প্রকাশের গাইড।
 
 ## ESLint Plugin React Hooks {/*eslint-plugin-react-hooks*/}
 
-The [ESLint plugin for React Hooks](/reference/eslint-plugin-react-hooks) helps enforce the Rules of React:
+[React Hooks-এর ESLint প্লাগইন](/reference/eslint-plugin-react-hooks) React-এর নিয়মগুলো মেনে চলতে সাহায্য করে:
 
-* [Lints](/reference/eslint-plugin-react-hooks) - Detailed documentation for each lint with examples.
+* [লিন্ট নিয়ম](/reference/eslint-plugin-react-hooks) - প্রতিটি লিন্ট নিয়মের বিস্তারিত ডকুমেন্টেশন ও উদাহরণ।
 
-## Rules of React {/*rules-of-react*/}
+## React-এর নিয়ম {/*rules-of-react*/}
 
-React has idioms — or rules — for how to express patterns in a way that is easy to understand and yields high-quality applications:
+React-এর কিছু নিজস্ব রীতি বা নিয়ম আছে। এগুলো মেনে প্যাটার্ন লিখলে কোড সহজে বোঝা যায় এবং ভালো মানের অ্যাপ তৈরি হয়:
 
-* [Components and Hooks must be pure](/reference/rules/components-and-hooks-must-be-pure) – Purity makes your code easier to understand, debug, and allows React to automatically optimize your components and hooks correctly.
-* [React calls Components and Hooks](/reference/rules/react-calls-components-and-hooks) – React is responsible for rendering components and hooks when necessary to optimize the user experience.
-* [Rules of Hooks](/reference/rules/rules-of-hooks) – Hooks are defined using JavaScript functions, but they represent a special type of reusable UI logic with restrictions on where they can be called.
+* [কম্পোনেন্ট ও হুক পিওর হতে হবে](/reference/rules/components-and-hooks-must-be-pure) – পিওর কোড বোঝা ও ডিবাগ করা সহজ। এতে React আপনার কম্পোনেন্ট ও হুককে স্বয়ংক্রিয়ভাবে সঠিক উপায়ে অপ্টিমাইজ করতে পারে।
+* [React কম্পোনেন্ট ও হুক কল করে](/reference/rules/react-calls-components-and-hooks) – ব্যবহারকারীর অভিজ্ঞতা উন্নত করতে প্রয়োজনমতো কম্পোনেন্ট ও হুক রেন্ডার করার দায়িত্ব React-এর।
+* [হুকের নিয়ম](/reference/rules/rules-of-hooks) – হুক JavaScript ফাংশন দিয়ে লেখা হয়, কিন্তু এগুলো বিশেষ ধরনের পুনর্ব্যবহারযোগ্য UI লজিক। তাই কোথায় এগুলো কল করা যাবে, তার কিছু সীমা আছে।
 
-## Legacy APIs {/*legacy-apis*/}
+## লিগ্যাসি API {/*legacy-apis*/}
 * [Legacy APIs](/reference/react/legacy) - React প্যাকেজ থেকে এক্সপোর্ট করা হয়েছে এমন, কিন্তু নতুন কোডে ব্যবহারে নিরুৎসাহিত করা হবে।

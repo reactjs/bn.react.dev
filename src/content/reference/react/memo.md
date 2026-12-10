@@ -14,7 +14,7 @@ const MemoizedComponent = memo(SomeComponent, arePropsEqual?)
 
 <Note>
 
-[React Compiler](/learn/react-compiler) automatically applies the equivalent of `memo` to all components, reducing the need for manual memoization. You can use the compiler to handle component memoization automatically.
+[React Compiler](/learn/react-compiler) সব কম্পোনেন্টে স্বয়ংক্রিয়ভাবে `memo`-এর সমতুল্য অপ্টিমাইজেশন প্রয়োগ করে। এতে নিজ হাতে memoization করার প্রয়োজন কমে। কম্পোনেন্টগুলো স্বয়ংক্রিয়ভাবে memoize করতে কম্পাইলার ব্যবহার করতে পারেন।
 
 </Note>
 

@@ -14,7 +14,7 @@ const cachedValue = useMemo(calculateValue, dependencies)
 
 <Note>
 
-[React Compiler](/learn/react-compiler) automatically memoizes values and functions, reducing the need for manual `useMemo` calls. You can use the compiler to handle memoization automatically.
+[React Compiler](/learn/react-compiler) স্বয়ংক্রিয়ভাবে ভ্যালু এবং ফাংশন memoize করে। এতে নিজ হাতে `useMemo` কল করার প্রয়োজন কমে। স্বয়ংক্রিয়ভাবে memoization করতে কম্পাইলার ব্যবহার করতে পারেন।
 
 </Note>
 

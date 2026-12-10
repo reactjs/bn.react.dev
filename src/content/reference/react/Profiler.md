@@ -89,8 +89,8 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 
 `<Profiler>` আপনাকে প্রোগ্রামেটিকালি পরিমাপ জানতে সাহায্য করে। আপনি যদি interactive প্রোফাইলার চান, তাহলে [React ডেভেলপার টুলসের](/learn/react-developer-tools) Profiler ট্যাবটা ব্যবহার করে দেখতে পারেন। এটা ব্রাউজার এক্সটেনশন হিসেবে কাছাকাছি রকম কাজ করে।
 
-Components wrapped in `<Profiler>` will also be marked in the [Component tracks](/reference/dev-tools/react-performance-tracks#components) of React Performance tracks even in profiling builds.
-In development builds, all components are marked in the Components track regardless of whether they're wrapped in `<Profiler>`.
+প্রোফাইলিং বিল্ডেও `<Profiler>` দিয়ে মোড়ানো কম্পোনেন্টগুলো React Performance tracks-এর [কম্পোনেন্ট ট্র্যাকে](/reference/dev-tools/react-performance-tracks#components) চিহ্নিত হবে।
+ডেভেলপমেন্ট বিল্ডে সব কম্পোনেন্টই কম্পোনেন্ট ট্র্যাকে চিহ্নিত হয়, সেগুলোকে `<Profiler>` দিয়ে মোড়ানো হোক বা না হোক।
 
 </Note>
 

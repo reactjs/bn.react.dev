@@ -307,14 +307,14 @@ export async function updateQuantity(newQuantity) {
 
 </Sandpack>
 
-This is a basic example to demonstrate how Actions work, but this example does not handle requests completing out of order. When updating the quantity multiple times, it's possible for the previous requests to finish after later requests causing the quantity to update out of order. This is a known limitation that we will fix in the future (see [Troubleshooting](#my-state-updates-in-transitions-are-out-of-order) below).
+এই প্রাথমিক উদাহরণটি দেখায়, অ্যাকশন কীভাবে কাজ করে। তবে রিকোয়েস্টগুলো পাঠানোর ক্রমে শেষ না হলে কী হবে, উদাহরণটি তা সামলায় না। পরিমাণ একাধিকবার আপডেট করলে আগের রিকোয়েস্ট পরের রিকোয়েস্টের পরে শেষ হতে পারে। তখন পরিমাণ ভুল ক্রমে আপডেট হতে পারে। এই সীমাবদ্ধতাটি আমরা জানি এবং ভবিষ্যতে ঠিক করব (নিচের [সমস্যা সমাধান](#my-state-updates-in-transitions-are-out-of-order) অংশটি দেখুন)।
 
-For common use cases, React provides built-in abstractions such as:
+সাধারণ ব্যবহারের ক্ষেত্রে React কিছু বিল্ট-ইন ব্যবস্থা দেয়, যেমন:
 - [`useActionState`](/reference/react/useActionState)
-- [`<form>` actions](/reference/react-dom/components/form)
-- [Server Functions](/reference/rsc/server-functions)
+- [`<form>` অ্যাকশন](/reference/react-dom/components/form)
+- [সার্ভার ফাংশন](/reference/rsc/server-functions)
 
-These solutions handle request ordering for you. When using Transitions to build your own custom hooks or libraries that manage async state transitions, you have greater control over the request ordering, but you must handle it yourself.
+এই ব্যবস্থাগুলো আপনার হয়ে রিকোয়েস্টের ক্রম সামলায়। ট্রানজিশন ব্যবহার করে অ্যাসিঙ্ক্রোনাস স্টেট ট্রানজিশন পরিচালনার জন্য নিজের কাস্টম হুক বা লাইব্রেরি বানালে রিকোয়েস্টের ক্রমের ওপর আপনার নিয়ন্ত্রণ বেশি থাকে, তবে সেটি নিজেকেই সামলাতে হয়।
 
 <Solution />
 
@@ -449,7 +449,7 @@ export async function updateQuantity(newQuantity) {
 
 </Sandpack>
 
-A common solution to this problem is to prevent the user from making changes while the quantity is updating:
+এই সমস্যার একটি প্রচলিত সমাধান হলো পরিমাণ আপডেট চলাকালে ব্যবহারকারীকে নতুন পরিবর্তন করতে না দেওয়া:
 
 <Sandpack>
 
@@ -575,7 +575,7 @@ export async function updateQuantity(newQuantity) {
 
 </Sandpack>
 
-This solution makes the app feel slow, because the user must wait each time they update the quantity. It's possible to add more complex handling manually to allow the user to interact with the UI while the quantity is updating, but Actions handle this case with a straight-forward built-in API.
+এই সমাধানে অ্যাপটি ধীর মনে হয়, কারণ পরিমাণ আপডেট করার সময় ব্যবহারকারীকে প্রতিবার অপেক্ষা করতে হয়। পরিমাণ আপডেট চলাকালেও ব্যবহারকারী যাতে UI ব্যবহার করতে পারেন, তার জন্য নিজে আরও জটিল লজিক লিখতে পারেন। অ্যাকশন একটি সহজ বিল্ট-ইন API দিয়েই এই পরিস্থিতি সামলায়।
 
 <Solution />
 
@@ -587,7 +587,7 @@ This solution makes the app feel slow, because the user must wait each time they
 
 আপনি একটি কম্পোনেন্ট থেকে একটি `action` prop expose করতে পারেন যাতে একটি parent একটি Action কল করতে পারে।
 
-For example, this `TabButton` component wraps its `onClick` logic in an `action` prop:
+যেমন, এই `TabButton` কম্পোনেন্টটি তার `onClick`-এর লজিক একটি `action` প্রপে মুড়ে রাখে:
 
 ```js {8-12}
 export default function TabButton({ action, children, isActive }) {
@@ -748,9 +748,9 @@ b { display: inline-block; margin-right: 10px; }
 
 <Note>
 
-When exposing an `action` prop from a component, you should `await` it inside the transition.
+কম্পোনেন্ট থেকে একটি `action` প্রপ প্রকাশ করলে ট্রানজিশনের ভেতরে সেটিতে `await` ব্যবহার করুন।
 
-This allows the `action` callback to be either synchronous or asynchronous without requiring an additional `startTransition` to wrap the `await` in the action.
+এতে `action` কলব্যাকটি সিঙ্ক্রোনাস বা অ্যাসিঙ্ক্রোনাস, দুই ধরনেরই হতে পারে। অ্যাকশনের ভেতরে যে `await` আছে, সেটিকে আরেকটি `startTransition` দিয়ে মোড়ানোর দরকার হয় না।
 
 </Note>
 
@@ -1734,7 +1734,7 @@ startTransition(async () => {
 });
 ```
 
-This is a JavaScript limitation due to React losing the scope of the async context. In the future, when [AsyncContext](https://github.com/tc39/proposal-async-context) is available, this limitation will be removed.
+এটি JavaScript-এর একটি সীমাবদ্ধতা, কারণ এতে অ্যাসিঙ্ক্রোনাস কনটেক্সটের স্কোপ React-এর কাছে আর থাকে না। ভবিষ্যতে [AsyncContext](https://github.com/tc39/proposal-async-context) পাওয়া গেলে এই সীমাবদ্ধতা দূর হবে।
 
 ---
 
@@ -1779,13 +1779,13 @@ function setState() {
 }
 ```
 
-### My state updates in Transitions are out of order {/*my-state-updates-in-transitions-are-out-of-order*/}
+### ট্রানজিশনে আমার স্টেট আপডেটগুলো ভুল ক্রমে হচ্ছে {/*my-state-updates-in-transitions-are-out-of-order*/}
 
-If you `await` inside `startTransition`, you might see the updates happen out of order.
+`startTransition`-এর ভেতরে `await` ব্যবহার করলে আপডেটগুলো ভুল ক্রমে হতে পারে।
 
-In this example, the `updateQuantity` function simulates a request to the server to update the item's quantity in the cart. This function *artificially returns every other request after the previous* to simulate race conditions for network requests.
+এই উদাহরণে `updateQuantity` ফাংশনটি কার্টের কোনো আইটেমের পরিমাণ আপডেট করতে সার্ভারে রিকোয়েস্ট পাঠানোর অনুকরণ করে। নেটওয়ার্ক রিকোয়েস্টের race condition দেখাতে ফাংশনটি *ইচ্ছা করে প্রতি দুইটির মধ্যে একটি রিকোয়েস্টে দেরি করে, যাতে সেটির ফল পরের রিকোয়েস্টের পরে আসে*।
 
-Try updating the quantity once, then update it quickly multiple times. You might see the incorrect total:
+একবার পরিমাণ আপডেট করুন। এরপর দ্রুত কয়েকবার আপডেট করুন। দেখবেন, মোট পরিমাণ ভুল দেখাতে পারে:
 
 <Sandpack>
 
@@ -1953,12 +1953,12 @@ export async function updateQuantity(newName) {
 </Sandpack>
 
 
-When clicking multiple times, it's possible for previous requests to finish after later requests. When this happens, React currently has no way to know the intended order. This is because the updates are scheduled asynchronously, and React loses context of the order across the async boundary.
+একাধিকবার ক্লিক করলে আগের রিকোয়েস্ট পরের রিকোয়েস্টের পরে শেষ হতে পারে। এমন হলে React বর্তমানে বুঝতে পারে না, কোন ক্রমে আপডেটগুলো হওয়ার কথা ছিল। কারণ আপডেটগুলো অ্যাসিঙ্ক্রোনাসভাবে শিডিউল হয় এবং সেই সীমানা পেরোলে React ক্রমের তথ্য হারিয়ে ফেলে।
 
-This is expected, because Actions within a Transition do not guarantee execution order. For common use cases, React provides higher-level abstractions like [`useActionState`](/reference/react/useActionState) and [`<form>` actions](/reference/react-dom/components/form) that handle ordering for you. For advanced use cases, you'll need to implement your own queuing and abort logic to handle this.
+এটাই স্বাভাবিক, কারণ একটি ট্রানজিশনের ভেতরের অ্যাকশনগুলো কোন ক্রমে চলবে, তার নিশ্চয়তা নেই। সাধারণ ক্ষেত্রে React [`useActionState`](/reference/react/useActionState) ও [`<form>` অ্যাকশন](/reference/react-dom/components/form)-এর মতো উচ্চ স্তরের API দেয়, যেগুলো আপনার হয়ে ক্রম সামলায়। আরও জটিল ক্ষেত্রে নিজের কিউ ও রিকোয়েস্ট বাতিল করার (abort) লজিক লিখতে হবে।
 
 
-Example of `useActionState` handling execution order:
+এক্সিকিউশনের ক্রম সামলাতে `useActionState` ব্যবহারের উদাহরণ:
 
 <Sandpack>
 

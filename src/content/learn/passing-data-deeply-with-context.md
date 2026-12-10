@@ -1020,9 +1020,9 @@ li {
 
 <Solution>
 
-Remove `imageSize` prop from all the components.
+সব কম্পোনেন্ট থেকে `imageSize` প্রপটি সরিয়ে ফেলুন।
 
-Create and export `ImageSizeContext` from `Context.js`. Then wrap the List into `<ImageSizeContext value={imageSize}>` to pass the value down, and `useContext(ImageSizeContext)` to read it in the `PlaceImage`:
+`Context.js`-এ `ImageSizeContext` তৈরি করে এক্সপোর্ট করুন। তারপর ভ্যালুটি নিচে পাঠাতে List-কে `<ImageSizeContext value={imageSize}>` দিয়ে মুড়ে দিন, আর `PlaceImage`-এ `useContext(ImageSizeContext)` দিয়ে সেই ভ্যালু পড়ুন:
 
 <Sandpack>
 

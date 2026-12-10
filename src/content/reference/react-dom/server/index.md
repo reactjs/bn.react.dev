@@ -10,8 +10,6 @@ title: Server React DOM API
 
 ## Web Stream এর জন্য Server APIs {/*server-apis-for-web-streams*/}
 
-[Web Stream](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) সহ এনভায়রনমেন্ট গুলোতে (যার মধ্যে রয়েছে ব্রাউজার, Deno এবং কিছু আধুনিক Edge runtime) কেবল এই মেথডগুলো পাওয়া যাবেঃ
-
 এই মেথডগুলো শুধু [Web Streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) সমর্থন করে এমন পরিবেশে পাওয়া যায়। এর মধ্যে ব্রাউজার, Deno এবং কিছু আধুনিক edge runtime রয়েছে:
 
 * [`renderToReadableStream`](/reference/react-dom/server/renderToReadableStream) একটি React ট্রিকে [Readable Web Stream](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)-এ রেন্ডার করে।
@@ -20,7 +18,7 @@ title: Server React DOM API
 
 <Note>
 
-Node.js also includes these methods for compatibility, but they are not recommended due to worse performance. Use the [dedicated Node.js APIs](#server-apis-for-nodejs-streams) instead.
+সামঞ্জস্য বজায় রাখতে Node.js-এও এই মেথডগুলো আছে। তবে এগুলোর পারফরম্যান্স কম, তাই এর বদলে [Node.js-এর জন্য নির্দিষ্ট API](#server-apis-for-nodejs-streams) ব্যবহার করুন।
 
 </Note>
 ---
@@ -34,7 +32,7 @@ Node.js also includes these methods for compatibility, but they are not recommen
 
 ---
 
-## Legacy Server APIs for non-streaming environments {/*legacy-server-apis-for-non-streaming-environments*/}
+## স্ট্রিমিং সমর্থন করে না এমন পরিবেশের জন্য পুরোনো সার্ভার API {/*legacy-server-apis-for-non-streaming-environments*/}
 
 এই মেথডগুলো সেই সব এনভায়রনমেন্টে ব্যবহার করা যাবে যেগুলো stream সাপোর্ট করে নাঃ
 
