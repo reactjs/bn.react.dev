@@ -142,7 +142,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onTouchEndCapture`: `onTouchEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onTouchMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchmove_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট সরানো হলে ফায়ার হয়।
 * `onTouchMoveCapture`: `onTouchMove`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট স্পর্শ করা হলে ফায়ার হয়।
+* [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): একটি [`TouchEvent` হ্যান্ডলার](#touchevent-handler) ফাংশন। এক বা একাধিক টাচ পয়েন্ট স্ক্রিনে রাখা হলে ফায়ার হয়।
 * `onTouchStartCapture`: `onTouchStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): একটি [`TransitionEvent` হ্যান্ডলার](#transitionevent-handler) ফাংশন। কোনো CSS ট্রানজিশন সম্পন্ন হলে ফায়ার হয়।
 * `onTransitionEndCapture`: `onTransitionEnd`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
