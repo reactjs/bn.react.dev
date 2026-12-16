@@ -36,7 +36,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 * `suppressHydrationWarning`: একটি বুলিয়ান। আপনি যদি [সার্ভার রেন্ডারিং](/reference/react-dom/server) ব্যবহার করেন, তাহলে সার্ভার ও ক্লায়েন্ট ভিন্ন কনটেন্ট রেন্ডার করলে সাধারণত একটি সতর্কবার্তা দেখা যায়। কিছু বিরল ক্ষেত্রে (যেমন টাইমস্ট্যাম্প), হুবহু মিল নিশ্চিত করা খুব কঠিন বা অসম্ভব হয়। `suppressHydrationWarning` `true` সেট করলে React ওই এলিমেন্টের অ্যাট্রিবিউট ও কনটেন্টের অমিল নিয়ে সতর্কবার্তা দেবে না। এটি কেবল এক লেভেল গভীরে কাজ করে এবং জরুরি বিকল্প (escape hatch) হিসেবে ব্যবহারের জন্য তৈরি। এর অতিরিক্ত ব্যবহার করবেন না। [হাইড্রেশন এরর দমন করা সম্পর্কে পড়ুন।](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
 
-* `style`: CSS স্টাইলসহ একটি অবজেক্ট, উদাহরণস্বরূপ `{ fontWeight: 'bold', margin: 20 }`। DOM-এর [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) প্রপার্টির মতোই CSS প্রপার্টির নামগুলো `camelCase`-এ লিখতে হয়, যেমন `font-weight`-এর জায়গায় `fontWeight`। ভ্যালু হিসেবে আপনি স্ট্রিং বা সংখ্যা পাস করতে পারেন। আপনি যদি `width: 100`-এর মতো সংখ্যা পাস করেন, তাহলে [এককবিহীন প্রপার্টি](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) না হলে React স্বয়ংক্রিয়ভাবে ভ্যালুটির শেষে `px` (পিক্সেল) যোগ করে দেয়। আগে থেকে স্টাইলের মান জানা না থাকলে শুধু সেই ডায়নামিক স্টাইলগুলোর জন্যই `style` ব্যবহার করার পরামর্শ দেওয়া হয়। অন্য ক্ষেত্রে `className` দিয়ে সাধারণ CSS ক্লাস প্রয়োগ করা বেশি কার্যকর। [`className` এবং `style` সম্পর্কে আরও পড়ুন।](#applying-css-styles)
+* `style`: CSS স্টাইলসহ একটি অবজেক্ট, উদাহরণস্বরূপ `{ fontWeight: 'bold', margin: 20 }`। DOM-এর [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) প্রপার্টির মতোই CSS প্রপার্টির নামগুলো `camelCase`-এ লিখতে হয়, যেমন `font-weight`-এর জায়গায় `fontWeight`। ভ্যালু হিসেবে আপনি স্ট্রিং বা সংখ্যা পাস করতে পারেন। আপনি যদি `width: 100`-এর মতো সংখ্যা পাস করেন, তাহলে [এককবিহীন প্রপার্টি](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) না হলে React স্বয়ংক্রিয়ভাবে ভ্যালুটির শেষে `px` (পিক্সেল) যোগ করে দেয়। আগে থেকে স্টাইলের ভ্যালু জানা না থাকলে শুধু সেই ডায়নামিক স্টাইলগুলোর জন্যই `style` ব্যবহার করার পরামর্শ দেওয়া হয়। অন্য ক্ষেত্রে `className` দিয়ে সাধারণ CSS ক্লাস প্রয়োগ করা বেশি কার্যকর। [`className` এবং `style` সম্পর্কে আরও পড়ুন।](#applying-css-styles)
 
 সকল বিল্ট-ইন কম্পোনেন্ট এই স্ট্যান্ডার্ড DOM প্রপগুলোও সাপোর্ট করে:
 
@@ -66,7 +66,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onAuxClickCapture`: `onAuxClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * `onBeforeInput`: একটি [`InputEvent` হ্যান্ডলার](#inputevent-handler) ফাংশন। কোনো এডিটযোগ্য এলিমেন্টের ভ্যালু পরিবর্তন হওয়ার আগে ফায়ার হয়। React এখনো নেটিভ [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) ইভেন্ট ব্যবহার করে *না*, বরং অন্যান্য ইভেন্ট ব্যবহার করে এটি পলিফিল করার চেষ্টা করে।
 * `onBeforeInputCapture`: `onBeforeInput`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* `onBlur`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস হারালে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) ইভেন্টের চেয়ে ভিন্নভাবে, React-এ `onBlur` ইভেন্ট বাবল করে।
+* `onBlur`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস হারালে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) ইভেন্টের মতো নয়, React-এ `onBlur` ইভেন্ট বাবল করে।
 * `onBlurCapture`: `onBlur`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event): একটি [`MouseEvent` হ্যান্ডলার](#mouseevent-handler) ফাংশন। পয়েন্টিং ডিভাইসের প্রাইমারি বাটনে ক্লিক করা হলে ফায়ার হয়।
 * `onClickCapture`: `onClick`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
@@ -96,7 +96,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * `onDragStartCapture`: `onDragStart`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onDrop`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event): একটি [`DragEvent` হ্যান্ডলার](#dragevent-handler) ফাংশন। কোনো বৈধ ড্রপ টার্গেটে কিছু ড্রপ করা হলে ফায়ার হয়।
 * `onDropCapture`: `onDrop`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* `onFocus`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস পেলে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) ইভেন্টের চেয়ে ভিন্নভাবে, React-এ `onFocus` ইভেন্ট বাবল করে।
+* `onFocus`: একটি [`FocusEvent` হ্যান্ডলার](#focusevent-handler) ফাংশন। কোনো এলিমেন্ট ফোকাস পেলে ফায়ার হয়। বিল্ট-ইন ব্রাউজার [`focus`](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event) ইভেন্টের মতো নয়, React-এ `onFocus` ইভেন্ট বাবল করে।
 * `onFocusCapture`: `onFocus`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onGotPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/gotpointercapture_event): একটি [`PointerEvent` হ্যান্ডলার](#pointerevent-handler) ফাংশন। কোনো এলিমেন্ট প্রোগ্রাম্যাটিকভাবে পয়েন্টার ক্যাপচার করলে ফায়ার হয়।
 * `onGotPointerCaptureCapture`: `onGotPointerCapture`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
@@ -151,7 +151,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। সহায়ক প্রযুক্তির (assistive technologies) জন্য এলিমেন্টের রোল স্পষ্টভাবে নির্ধারণ করে।
 * [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): একটি স্ট্রিং। Shadow DOM ব্যবহারের সময় স্লটের নাম নির্ধারণ করে। React-এ এর সমতুল্য প্যাটার্ন সাধারণত প্রপ হিসেবে JSX পাস করে করা হয়, যেমন `<Layout left={<Sidebar />} right={<Content />} />`।
 * [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): একটি বুলিয়ান অথবা `null`। স্পষ্টভাবে `true` বা `false` সেট করা হলে বানান পরীক্ষা চালু বা বন্ধ করে।
-* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): একটি সংখ্যা। Tab বাটনের ডিফল্ট আচরণ ওভাররাইড করে। [`-1` এবং `0` ছাড়া অন্য মান ব্যবহার এড়িয়ে চলুন।](https://www.tpgi.com/using-the-tabindex-attribute/)
+* [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): একটি সংখ্যা। Tab বাটনের ডিফল্ট আচরণ ওভাররাইড করে। [`-1` এবং `0` ছাড়া অন্য ভ্যালু ব্যবহার এড়িয়ে চলুন।](https://www.tpgi.com/using-the-tabindex-attribute/)
 * [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): একটি স্ট্রিং। এলিমেন্টের জন্য টুলটিপ টেক্সট নির্ধারণ করে।
 * [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): `'yes'` অথবা `'no'`। `'no'` পাস করলে এলিমেন্টের কনটেন্ট অনুবাদ হওয়া থেকে বাদ থাকে।
 
@@ -164,26 +164,26 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 * [`onSubmit`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ফর্ম সাবমিট হলে ফায়ার হয়।
 * `onSubmitCapture`: `onSubmit`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-এই ইভেন্টগুলো কেবল [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
+এই ইভেন্টগুলো কেবল [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের মতো নয়, React-এ এগুলো বাবল করে:
 
 * [`onCancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডায়ালগ বন্ধ করার চেষ্টা করলে ফায়ার হয়।
 * `onCancelCapture`: `onCancel`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onClose`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো ডায়ালগ বন্ধ হয়ে গেলে ফায়ার হয়।
 * `onCloseCapture`: `onClose`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-এই ইভেন্টগুলো কেবল [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
+এই ইভেন্টগুলো কেবল [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের মতো নয়, React-এ এগুলো বাবল করে:
 
 * [`onToggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। ব্যবহারকারী ডিটেইলস টগল করলে ফায়ার হয়।
 * `onToggleCapture`: `onToggle`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-এই ইভেন্টগুলো [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe), [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object), [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/embed), [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link), এবং [SVG `<image>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/SVG_Image_Tag) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
+এই ইভেন্টগুলো [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img), [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe), [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object), [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/embed), [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link), এবং [SVG `<image>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/SVG_Image_Tag) এলিমেন্টের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের মতো নয়, React-এ এগুলো বাবল করে:
 
 * `onLoad`: একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড হয়ে গেলে ফায়ার হয়।
 * `onLoadCapture`: `onLoad`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onError`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। রিসোর্স লোড করা না গেলে ফায়ার হয়।
 * `onErrorCapture`: `onError`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 
-এই ইভেন্টগুলো [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) এবং [`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)-এর মতো রিসোর্সের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের চেয়ে ভিন্নভাবে, React-এ এগুলো বাবল করে:
+এই ইভেন্টগুলো [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) এবং [`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)-এর মতো রিসোর্সের জন্য ফায়ার হয়। ব্রাউজার ইভেন্টের মতো নয়, React-এ এগুলো বাবল করে:
 
 * [`onAbort`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/abort_event): একটি [`Event` হ্যান্ডলার](#event-handler) ফাংশন। কোনো এরর ছাড়াই রিসোর্স পুরোপুরি লোড না হলে ফায়ার হয়।
 * `onAbortCapture`: `onAbort`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
@@ -331,7 +331,7 @@ React ইভেন্ট অবজেক্টগুলো স্ট্যান
 
 #### সতর্কতা {/*react-event-object-caveats*/}
 
-* `currentTarget`, `eventPhase`, `target`, এবং `type`-এর মানগুলো আপনার React কোডের প্রত্যাশিত মানই প্রতিফলিত করে। ভেতরে React ইভেন্ট হ্যান্ডলারগুলো রুটে যুক্ত করে, তবে তা React ইভেন্ট অবজেক্টে প্রতিফলিত হয় না। উদাহরণস্বরূপ, `e.currentTarget` এবং অন্তর্নিহিত `e.nativeEvent.currentTarget` এক নাও হতে পারে। পলিফিল করা ইভেন্টের ক্ষেত্রে `e.type` (React ইভেন্ট টাইপ) অন্তর্নিহিত `e.nativeEvent.type` থেকে ভিন্ন হতে পারে।
+* `currentTarget`, `eventPhase`, `target`, এবং `type`-এর ভ্যালুগুলো আপনার React কোডের প্রত্যাশিত ভ্যালুই প্রতিফলিত করে। ভেতরে React ইভেন্ট হ্যান্ডলারগুলো রুটে যুক্ত করে, তবে তা React ইভেন্ট অবজেক্টে প্রতিফলিত হয় না। উদাহরণস্বরূপ, `e.currentTarget` এবং অন্তর্নিহিত `e.nativeEvent.currentTarget` এক নাও হতে পারে। পলিফিল করা ইভেন্টের ক্ষেত্রে `e.type` (React ইভেন্ট টাইপ) অন্তর্নিহিত `e.nativeEvent.type` থেকে ভিন্ন হতে পারে।
 
 ---
 
@@ -773,7 +773,7 @@ React-এ আপনি [`className`](https://developer.mozilla.org/en-US/docs/We
 
 আপনি কীভাবে CSS ফাইল যোগ করবেন তা React নির্ধারণ করে দেয় না। সবচেয়ে সহজ উপায়ে আপনি আপনার HTML-এ একটি [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) ট্যাগ যোগ করবেন। কোনো বিল্ড টুল বা ফ্রেমওয়ার্ক ব্যবহার করলে আপনার প্রজেক্টে কীভাবে CSS ফাইল যোগ করবেন তা জানতে সেটির ডকুমেন্টেশন দেখুন।
 
-কখনো কখনো স্টাইলের মানগুলো ডেটার ওপর নির্ভর করে। ডায়নামিকভাবে কিছু স্টাইল পাস করতে `style` অ্যাট্রিবিউট ব্যবহার করুন:
+কখনো কখনো স্টাইলের ভ্যালুগুলো ডেটার ওপর নির্ভর করে। ডায়নামিকভাবে কিছু স্টাইল পাস করতে `style` অ্যাট্রিবিউট ব্যবহার করুন:
 
 ```js {3-6}
 <img
