@@ -38,7 +38,7 @@ title: "সাধারণ কম্পোনেন্ট (যেমন <div>)"
 
 * `style`: CSS স্টাইলসহ একটি অবজেক্ট, উদাহরণস্বরূপ `{ fontWeight: 'bold', margin: 20 }`। DOM-এর [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) প্রপার্টির মতোই CSS প্রপার্টির নামগুলো `camelCase`-এ লিখতে হয়, যেমন `font-weight`-এর জায়গায় `fontWeight`। ভ্যালু হিসেবে আপনি স্ট্রিং বা সংখ্যা পাস করতে পারেন। আপনি যদি `width: 100`-এর মতো সংখ্যা পাস করেন, তাহলে [এককবিহীন প্রপার্টি](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) না হলে React স্বয়ংক্রিয়ভাবে ভ্যালুটির শেষে `px` (পিক্সেল) যোগ করে দেয়। আগে থেকে স্টাইলের মান জানা না থাকলে শুধু সেই ডায়নামিক স্টাইলগুলোর জন্যই `style` ব্যবহার করার পরামর্শ দেওয়া হয়। অন্য ক্ষেত্রে `className` দিয়ে সাধারণ CSS ক্লাস প্রয়োগ করা বেশি কার্যকর। [`className` এবং `style` সম্পর্কে আরও পড়ুন।](#applying-css-styles)
 
-এই স্ট্যান্ডার্ড DOM প্রপগুলোও সকল বিল্ট-ইন কম্পোনেন্টে সাপোর্ট করে:
+সকল বিল্ট-ইন কম্পোনেন্ট এই স্ট্যান্ডার্ড DOM প্রপগুলোও সাপোর্ট করে:
 
 * [`accessKey`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey): একটি স্ট্রিং। এলিমেন্টের জন্য একটি কীবোর্ড শর্টকাট নির্ধারণ করে। [সাধারণত এটি ব্যবহারের পরামর্শ দেওয়া হয় না।](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey#accessibility_concerns)
 * [`aria-*`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes): ARIA অ্যাট্রিবিউটগুলো আপনাকে এই এলিমেন্টের জন্য অ্যাক্সেসিবিলিটি ট্রির তথ্য নির্ধারণ করতে দেয়। সম্পূর্ণ রেফারেন্সের জন্য [ARIA অ্যাট্রিবিউট](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes) দেখুন। React-এ সকল ARIA অ্যাট্রিবিউটের নাম HTML-এর সাথে হুবহু এক।
