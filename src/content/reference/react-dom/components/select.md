@@ -48,15 +48,15 @@ title: "<select>"
 
 * `defaultValue`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। [প্রাথমিকভাবে নির্বাচিত অপশনটি](#providing-an-initially-selected-option) নির্ধারণ করে।
 
-These `<select>` props are relevant both for uncontrolled and controlled select boxes:
+`<select>`-এর এই প্রপগুলো অনিয়ন্ত্রিত ও নিয়ন্ত্রিত উভয় ধরনের সিলেক্ট বক্সের জন্যই প্রযোজ্য:
 
-* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autocomplete): A string. Specifies one of the possible [autocomplete behaviors.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values)
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autofocus): A boolean. If `true`, React will focus the element on mount.
-* `children`: `<select>` accepts [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option), [`<optgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/optgroup), and [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/datalist) components as children. You can also pass your own components as long as they eventually render one of the allowed components. If you pass your own components that eventually render `<option>` tags, each `<option>` you render must have a `value`.
-* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#disabled): A boolean. If `true`, the select box will not be interactive and will appear dimmed.
-* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#form): A string. Specifies the `id` of the `<form>` this select box belongs to. If omitted, it's the closest parent form.
-* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#multiple): A boolean. If `true`, the browser allows [multiple selection.](#enabling-multiple-selection)
-* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#name): A string. Specifies the name for this select box that's [submitted with the form.](#reading-the-select-box-value-when-submitting-a-form)
+* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autocomplete): একটি স্ট্রিং। সম্ভাব্য [অটোকমপ্লিট আচরণগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) একটি নির্ধারণ করে।
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autofocus): একটি বুলিয়ান। `true` হলে মাউন্ট হওয়ার সময় React এলিমেন্টটিতে ফোকাস করবে।
+* `children`: `<select>` চিলড্রেন হিসেবে [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option), [`<optgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/optgroup), এবং [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/datalist) কম্পোনেন্ট গ্রহণ করে। আপনি নিজের তৈরি কম্পোনেন্টও পাস করতে পারেন, যতক্ষণ না সেগুলো শেষ পর্যন্ত অনুমোদিত কম্পোনেন্টগুলোর কোনো একটি রেন্ডার করে। আপনি যদি এমন নিজস্ব কম্পোনেন্ট পাস করেন যা শেষ পর্যন্ত `<option>` ট্যাগ রেন্ডার করে, তবে রেন্ডার করা প্রতিটি `<option>`-এ অবশ্যই একটি `value` থাকতে হবে।
+* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#disabled): একটি বুলিয়ান। `true` হলে সিলেক্ট বক্সটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
+* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#form): একটি স্ট্রিং। এই সিলেক্ট বক্সটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
+* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#multiple): একটি বুলিয়ান। `true` হলে ব্রাউজার [একাধিক অপশন নির্বাচনের](#enabling-multiple-selection) অনুমতি দেয়।
+* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#name): একটি স্ট্রিং। এই সিলেক্ট বক্সের নাম নির্ধারণ করে যা [ফর্মের সাথে সাবমিট হয়।](#reading-the-select-box-value-when-submitting-a-form)
 * `onChange`: An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Required for [controlled select boxes.](#controlling-a-select-box-with-a-state-variable) Fires immediately when the user picks a different option. Behaves like the browser [`input` event.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event)
 * `onChangeCapture`: A version of `onChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires immediately when the value is changed by the user. For historical reasons, in React it is idiomatic to use `onChange` instead which works similarly.
