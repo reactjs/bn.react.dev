@@ -39,7 +39,7 @@ title: "<input>"
 * [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): একটি বুলিয়ান। চেকবক্স ইনপুট বা রেডিও বাটনের জন্য এটি নির্বাচিত কি না তা নিয়ন্ত্রণ করে।
 * [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য এর টেক্সট নিয়ন্ত্রণ করে। (রেডিও বাটনের ক্ষেত্রে এর ফর্ম ডেটা নির্ধারণ করে।)
 
-এগুলোর যেকোনো একটি পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
+এগুলোর যেকোনো একটি পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও দিতে হবে, যা ওই ভ্যালুটি আপডেট করবে।
 
 `<input>`-এর এই প্রপগুলো কেবল অনিয়ন্ত্রিত (uncontrolled) ইনপুটের জন্য প্রযোজ্য:
 
@@ -68,7 +68,7 @@ title: "<input>"
 * [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#maxlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বোচ্চ দৈর্ঘ্য নির্ধারণ করে।
 * [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#min): একটি সংখ্যা। সংখ্যাসূচক ও তারিখ-সময় (datetime) ইনপুটের সর্বনিম্ন ভ্যালু নির্ধারণ করে।
 * [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বনিম্ন দৈর্ঘ্য নির্ধারণ করে।
-* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): একটি বুলিয়ান। `<type="file"` এবং `type="email"`-এর জন্য একাধিক ভ্যালু অনুমোদিত কি না তা নির্ধারণ করে।
+* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): একটি বুলিয়ান। `type="file"` এবং `type="email"`-এর জন্য একাধিক ভ্যালু অনুমোদিত কি না তা নির্ধারণ করে।
 * [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): একটি স্ট্রিং। এই ইনপুটের নাম নির্ধারণ করে যা [ফর্মের সাথে সাবমিট হয়।](#reading-the-input-values-when-submitting-a-form)
 * `onChange`: একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। [নিয়ন্ত্রিত ইনপুটের](#controlling-an-input-with-a-state-variable) জন্য বাধ্যতামূলক। ব্যবহারকারী ইনপুটের ভ্যালু পরিবর্তন করলেই সাথে সাথে ফায়ার হয় (উদাহরণস্বরূপ, প্রতিটি কী চাপা মাত্রই ফায়ার হয়)। এটি ব্রাউজারের [`input` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) মতো আচরণ করে।
 * `onChangeCapture`: `onChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
@@ -297,7 +297,7 @@ input { margin: 5px; }
 
 <Pitfall>
 
-ডিফল্টভাবে `type` অ্যাট্রিবিউট ছাড়া একটি `<form>`-এর ভেতরের কোনো `<button>` ফর্মটি সাবমিট করে দেয়। এটি অপ্রত্যাশিত হতে পারে! আপনার নিজের কাস্টম `Button` React কম্পোনেন্ট থাকলে (`type` ছাড়া) `<button>`-এর বদলে [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) ব্যবহার করার কথা বিবেচনা করুন। এরপর যে বাটনগুলো আসলেই ফর্ম সাবমিট করার কথা, সেগুলোর জন্য স্পষ্টভাবে `<button type="submit">` ব্যবহার করুন।
+ডিফল্টভাবে `type` অ্যাট্রিবিউট ছাড়া একটি `<form>`-এর ভেতরের কোনো `<button>` ফর্মটি সাবমিট করে দেয়। এটি অপ্রত্যাশিত হতে পারে! আপনার নিজের কাস্টম `Button` React কম্পোনেন্ট থাকলে `type`-বিহীন `<button>`-এর বদলে [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) ব্যবহার করার কথা বিবেচনা করুন। এরপর যে বাটনগুলো আসলেই ফর্ম সাবমিট করার কথা, সেগুলোর জন্য স্পষ্টভাবে `<button type="submit">` ব্যবহার করুন।
 
 </Pitfall>
 
@@ -436,7 +436,7 @@ function App() {
 }
 ```
 
-যেহেতু `<PageContent />` ইনপুটের স্টেটের ওপর নির্ভর করে না, তাই আপনি ইনপুটের স্টেটটিকে তার নিজস্ব কম্পোনেন্টে সরিয়ে নিতে পারেন:
+যেহেতু `<PageContent />` ইনপুটের স্টেটের ওপর নির্ভর করে না, তাই আপনি সেই স্টেটটিকে আলাদা নিজস্ব একটি কম্পোনেন্টে সরিয়ে নিতে পারেন:
 
 ```js {4,10-17}
 function App() {
@@ -495,7 +495,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 <input value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
+ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -539,7 +539,7 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 </Pitfall>
 
-চেকবক্সটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
+চেকবক্সটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -581,7 +581,7 @@ function handleChange(e) {
 }
 ```
 
-এতেও সমস্যা না মিটলে এমন হতে পারে যে প্রতিটি কী চাপায় ইনপুটটি DOM থেকে সরে গিয়ে আবার যুক্ত হচ্ছে। আপনি যদি ভুলবশত প্রতিটি রি-রেন্ডারে [স্টেট রিসেট](/learn/preserving-and-resetting-state) করে ফেলেন, তবে এমনটা ঘটতে পারে—উদাহরণস্বরূপ, ইনপুট বা এর কোনো প্যারেন্ট প্রতিবার ভিন্ন `key` অ্যাট্রিবিউট পেলে, অথবা আপনি যদি কম্পোনেন্টের ভেতরে আরেকটি কম্পোনেন্ট ফাংশন ডিফাইন করেন (যা সাপোর্ট করে না এবং এর ফলে ভেতরের কম্পোনেন্টটি সবসময় আলাদা ট্রি হিসেবে গণ্য হয়)।
+এতেও সমস্যা না মিটলে এমন হতে পারে যে প্রতিটি কী চাপায় ইনপুটটি DOM থেকে সরে গিয়ে আবার যুক্ত হচ্ছে। আপনি যদি ভুলবশত প্রতিটি রি-রেন্ডারে [স্টেট রিসেট](/learn/preserving-and-resetting-state) করে ফেলেন, তবে এমনটা ঘটতে পারে—উদাহরণস্বরূপ, ইনপুট বা এর কোনো প্যারেন্ট প্রতিবার ভিন্ন `key` অ্যাট্রিবিউট পেলে, অথবা আপনি যদি কম্পোনেন্টের ভেতরে আরেকটি কম্পোনেন্ট ফাংশন ডিফাইন করেন (যা React সাপোর্ট করে না এবং এর ফলে ভেতরের কম্পোনেন্টটি সবসময় আলাদা ট্রি হিসেবে গণ্য হয়)।
 
 ---
 
