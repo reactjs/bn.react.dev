@@ -548,11 +548,11 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 ---
 
-### My input caret jumps to the beginning on every keystroke {/*my-input-caret-jumps-to-the-beginning-on-every-keystroke*/}
+### প্রতিটি কী চাপলে আমার ইনপুটের কার্সর শুরুতে চলে যাচ্ছে {/*my-input-caret-jumps-to-the-beginning-on-every-keystroke*/}
 
-If you [control an input,](#controlling-an-input-with-a-state-variable) you must update its state variable to the input's value from the DOM during `onChange`.
+আপনি যদি [একটি ইনপুট নিয়ন্ত্রণ করেন](#controlling-an-input-with-a-state-variable), তবে `onChange` চলাকালে DOM থেকে পাওয়া ইনপুটের ভ্যালু দিয়ে অবশ্যই এর স্টেট ভ্যারিয়েবল আপডেট করতে হবে।
 
-You can't update it to something other than `e.target.value` (or `e.target.checked` for checkboxes):
+`e.target.value` (অথবা চেকবক্সের জন্য `e.target.checked`) ছাড়া অন্য কিছু দিয়ে আপনি এটি আপডেট করতে পারবেন না:
 
 ```js
 function handleChange(e) {
@@ -561,7 +561,7 @@ function handleChange(e) {
 }
 ```
 
-You also can't update it asynchronously:
+আপনি এটি অ্যাসিঙ্ক্রোনাসভাবেও আপডেট করতে পারবেন না:
 
 ```js
 function handleChange(e) {
@@ -572,7 +572,7 @@ function handleChange(e) {
 }
 ```
 
-To fix your code, update it synchronously to `e.target.value`:
+আপনার কোড ঠিক করতে `e.target.value` দিয়ে সিঙ্ক্রোনাসভাবে এটি আপডেট করুন:
 
 ```js
 function handleChange(e) {
@@ -581,17 +581,17 @@ function handleChange(e) {
 }
 ```
 
-If this doesn't fix the problem, it's possible that the input gets removed and re-added from the DOM on every keystroke. This can happen if you're accidentally [resetting state](/learn/preserving-and-resetting-state) on every re-render, for example if the input or one of its parents always receives a different `key` attribute, or if you nest component function definitions (which is not supported and causes the "inner" component to always be considered a different tree).
+এতেও সমস্যা না মিটলে এমন হতে পারে যে প্রতিটি কী চাপায় ইনপুটটি DOM থেকে সরে গিয়ে আবার যুক্ত হচ্ছে। আপনি যদি ভুলবশত প্রতিটি রি-রেন্ডারে [স্টেট রিসেট](/learn/preserving-and-resetting-state) করে ফেলেন, তবে এমনটা ঘটতে পারে—উদাহরণস্বরূপ, ইনপুট বা এর কোনো প্যারেন্ট প্রতিবার ভিন্ন `key` অ্যাট্রিবিউট পেলে, অথবা আপনি যদি কম্পোনেন্টের ভেতরে আরেকটি কম্পোনেন্ট ফাংশন ডিফাইন করেন (যা সাপোর্ট করে না এবং এর ফলে ভেতরের কম্পোনেন্টটি সবসময় আলাদা ট্রি হিসেবে গণ্য হয়)।
 
 ---
 
-### I'm getting an error: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
+### আমি একটি এরর পাচ্ছি: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
 
 
-If you provide a `value` to the component, it must remain a string throughout its lifetime.
+আপনি কম্পোনেন্টে একটি `value` দিলে এর পুরো জীবদ্দশাজুড়ে সেটিকে অবশ্যই স্ট্রিং থাকতে হবে।
 
-You cannot pass `value={undefined}` first and later pass `value="some string"` because React won't know whether you want the component to be uncontrolled or controlled. A controlled component should always receive a string `value`, not `null` or `undefined`.
+আপনি প্রথমে `value={undefined}` এবং পরে `value="some string"` পাস করতে পারবেন না, কারণ React বুঝতে পারবে না আপনি কম্পোনেন্টটিকে অনিয়ন্ত্রিত না কি নিয়ন্ত্রিত রাখতে চান। একটি নিয়ন্ত্রিত কম্পোনেন্টে সবসময় স্ট্রিং `value` দিতে হয়, `null` বা `undefined` নয়।
 
-If your `value` is coming from an API or a state variable, it might be initialized to `null` or `undefined`. In that case, either set it to an empty string (`''`) initially, or pass `value={someValue ?? ''}` to ensure `value` is a string.
+আপনার `value` যদি কোনো API বা স্টেট ভ্যারিয়েবল থেকে আসে, তবে শুরুতে এটি `null` বা `undefined` থাকতে পারে। সেক্ষেত্রে শুরুতে এটিকে ফাঁকা স্ট্রিং (`''`) হিসেবে সেট করুন, অথবা `value` যেন স্ট্রিং হয় তা নিশ্চিত করতে `value={someValue ?? ''}` পাস করুন।
 
-Similarly, if you pass `checked` to a checkbox, ensure it's always a boolean.
+একইভাবে, কোনো চেকবক্সে `checked` পাস করলে নিশ্চিত করুন যে এটি সবসময় একটি বুলিয়ান।
