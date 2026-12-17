@@ -88,14 +88,14 @@ title: "<input>"
 * [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): একটি স্ট্রিং। [ইনপুট টাইপগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) একটি।
 * [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য ইমেজের প্রস্থ নির্ধারণ করে।
 
-#### Caveats {/*caveats*/}
+#### সতর্কতা {/*caveats*/}
 
-- Checkboxes need `checked` (or `defaultChecked`), not `value` (or `defaultValue`).
-- If a text input receives a string `value` prop, it will be [treated as controlled.](#controlling-an-input-with-a-state-variable)
-- If a checkbox or a radio button receives a boolean `checked` prop, it will be [treated as controlled.](#controlling-an-input-with-a-state-variable)
-- An input can't be both controlled and uncontrolled at the same time.
-- An input cannot switch between being controlled or uncontrolled over its lifetime.
-- Every controlled input needs an `onChange` event handler that synchronously updates its backing value.
+- চেকবক্সের জন্য `checked` (অথবা `defaultChecked`) প্রয়োজন, `value` (অথবা `defaultValue`) নয়।
+- কোনো টেক্সট ইনপুটে স্ট্রিং `value` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-an-input-with-a-state-variable)
+- কোনো চেকবক্স বা রেডিও বাটনে বুলিয়ান `checked` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-an-input-with-a-state-variable)
+- একটি ইনপুট একই সাথে নিয়ন্ত্রিত ও অনিয়ন্ত্রিত হতে পারে না।
+- একটি ইনপুট তার জীবদ্দশায় নিয়ন্ত্রিত থেকে অনিয়ন্ত্রিত বা অনিয়ন্ত্রিত থেকে নিয়ন্ত্রিত অবস্থায় বদলাতে পারে না।
+- প্রতিটি নিয়ন্ত্রিত ইনপুটের জন্য একটি `onChange` ইভেন্ট হ্যান্ডলার প্রয়োজন, যা সিঙ্ক্রোনাসভাবে এর মূল ভ্যালুটি আপডেট করে।
 
 ---
 
