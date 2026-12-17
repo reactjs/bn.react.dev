@@ -504,9 +504,9 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 ---
 
-### My checkbox doesn't update when I click on it {/*my-checkbox-doesnt-update-when-i-click-on-it*/}
+### আমি ক্লিক করলে আমার চেকবক্স আপডেট হচ্ছে না {/*my-checkbox-doesnt-update-when-i-click-on-it*/}
 
-If you render a checkbox with `checked` but no `onChange`, you will see an error in the console:
+আপনি যদি `onChange` ছাড়াই `checked` দিয়ে একটি চেকবক্স রেন্ডার করেন, তবে কনসোলে একটি এরর দেখতে পাবেন:
 
 ```js
 // 🔴 Bug: controlled checkbox with no onChange handler
@@ -519,14 +519,14 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 </ConsoleBlock>
 
-As the error message suggests, if you only wanted to [specify the *initial* value,](#providing-an-initial-value-for-an-input) pass `defaultChecked` instead:
+এরর মেসেজটি যেমন বলছে, আপনি যদি শুধু [*প্রাথমিক* ভ্যালু নির্ধারণ করতে চান](#providing-an-initial-value-for-an-input), তবে এর বদলে `defaultChecked` পাস করুন:
 
 ```js
 // ✅ Good: uncontrolled checkbox with an initial value
 <input type="checkbox" defaultChecked={something} />
 ```
 
-If you want [to control this checkbox with a state variable,](#controlling-an-input-with-a-state-variable) specify an `onChange` handler:
+আপনি যদি [একটি স্টেট ভ্যারিয়েবল দিয়ে এই চেকবক্স নিয়ন্ত্রণ করতে চান](#controlling-an-input-with-a-state-variable), তবে একটি `onChange` হ্যান্ডলার দিন:
 
 ```js
 // ✅ Good: controlled checkbox with onChange
@@ -535,11 +535,11 @@ If you want [to control this checkbox with a state variable,](#controlling-an-in
 
 <Pitfall>
 
-You need to read `e.target.checked` rather than `e.target.value` for checkboxes.
+চেকবক্সের জন্য আপনাকে `e.target.value`-এর বদলে `e.target.checked` পড়তে হবে।
 
 </Pitfall>
 
-If the checkbox is intentionally read-only, add a `readOnly` prop to suppress the error:
+চেকবক্সটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
