@@ -99,11 +99,11 @@ title: "<input>"
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Displaying inputs of different types {/*displaying-inputs-of-different-types*/}
+### বিভিন্ন ধরনের ইনপুট দেখানো {/*displaying-inputs-of-different-types*/}
 
-To display an input, render an `<input>` component. By default, it will be a text input. You can pass `type="checkbox"` for a checkbox, `type="radio"` for a radio button, [or one of the other input types.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
+একটি ইনপুট দেখাতে `<input>` কম্পোনেন্ট রেন্ডার করুন। ডিফল্টভাবে এটি একটি টেক্সট ইনপুট হবে। চেকবক্সের জন্য `type="checkbox"`, রেডিও বাটনের জন্য `type="radio"`, [অথবা অন্যান্য ইনপুট টাইপের যেকোনো একটি](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) পাস করতে পারেন।
 
 <Sandpack>
 
@@ -148,11 +148,11 @@ input { margin: 5px; }
 
 ---
 
-### Providing a label for an input {/*providing-a-label-for-an-input*/}
+### ইনপুটের জন্য লেবেল দেওয়া {/*providing-a-label-for-an-input*/}
 
-Typically, you will place every `<input>` inside a [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) tag. This tells the browser that this label is associated with that input. When the user clicks the label, the browser will automatically focus the input. It's also essential for accessibility: a screen reader will announce the label caption when the user focuses the associated input.
+সাধারণত আপনি প্রতিটি `<input>`-কে একটি [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) ট্যাগের ভেতরে রাখবেন। এতে ব্রাউজার বুঝতে পারে যে এই লেবেলটি ওই ইনপুটের সাথে যুক্ত। ব্যবহারকারী লেবেলে ক্লিক করলে ব্রাউজার স্বয়ংক্রিয়ভাবে ইনপুটটিতে ফোকাস করবে। অ্যাক্সেসিবিলিটির জন্যও এটি জরুরি: ব্যবহারকারী সংশ্লিষ্ট ইনপুটে ফোকাস করলে স্ক্রিন রিডার লেবেলের লেখাটি পড়ে শোনাবে।
 
-If you can't nest `<input>` into a `<label>`, associate them by passing the same ID to `<input id>` and [`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) To avoid conflicts between multiple instances of one component, generate such an ID with [`useId`.](/reference/react/useId)
+আপনি যদি `<input>`-কে `<label>`-এর ভেতরে নেস্ট করতে না পারেন, তবে `<input id>` এবং [`<label htmlFor>`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor)-এ একই ID পাস করে সেগুলোকে যুক্ত করুন। একটি কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এমন ID তৈরি করুন।
 
 <Sandpack>
 
@@ -183,9 +183,9 @@ input { margin: 5px; }
 
 ---
 
-### Providing an initial value for an input {/*providing-an-initial-value-for-an-input*/}
+### ইনপুটের জন্য প্রাথমিক ভ্যালু দেওয়া {/*providing-an-initial-value-for-an-input*/}
 
-You can optionally specify the initial value for any input. Pass it as the `defaultValue` string for text inputs. Checkboxes and radio buttons should specify the initial value with the `defaultChecked` boolean instead.
+আপনি চাইলে যেকোনো ইনপুটের জন্য প্রাথমিক ভ্যালু নির্ধারণ করতে পারেন। টেক্সট ইনপুটের জন্য এটি `defaultValue` স্ট্রিং হিসেবে পাস করুন। চেকবক্স এবং রেডিও বাটনের ক্ষেত্রে এর বদলে `defaultChecked` বুলিয়ান দিয়ে প্রাথমিক ভ্যালু নির্ধারণ করা উচিত।
 
 <Sandpack>
 
