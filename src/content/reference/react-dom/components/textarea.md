@@ -4,7 +4,7 @@ title: "<textarea>"
 
 <Intro>
 
-The [built-in browser `<textarea>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) lets you render a multiline text input.
+[বিল্ট-ইন ব্রাউজার `<textarea>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) আপনাকে একাধিক লাইনের টেক্সট ইনপুট রেন্ডার করতে দেয়।
 
 ```js
 <textarea />
@@ -16,31 +16,31 @@ The [built-in browser `<textarea>` component](https://developer.mozilla.org/en-U
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<textarea>` {/*textarea*/}
 
-To display a text area, render the [built-in browser `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) component.
+একটি টেক্সট এরিয়া দেখাতে [বিল্ট-ইন ব্রাউজার `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <textarea name="postContent" />
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<textarea>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<textarea>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-You can [make a text area controlled](#controlling-a-text-area-with-a-state-variable) by passing a `value` prop:
+একটি `value` প্রপ পাস করে আপনি [টেক্সট এরিয়াকে নিয়ন্ত্রিত (controlled) করতে পারেন](#controlling-a-text-area-with-a-state-variable):
 
-* `value`: A string. Controls the text inside the text area.
+* `value`: একটি স্ট্রিং। টেক্সট এরিয়ার ভেতরের টেক্সট নিয়ন্ত্রণ করে।
 
-When you pass `value`, you must also pass an `onChange` handler that updates the passed value.
+`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
 
-If your `<textarea>` is uncontrolled, you may pass the `defaultValue` prop instead:
+আপনার `<textarea>` যদি অনিয়ন্ত্রিত (uncontrolled) হয়, তবে এর বদলে `defaultValue` প্রপ পাস করতে পারেন:
 
-* `defaultValue`: A string. Specifies [the initial value](#providing-an-initial-value-for-a-text-area) for a text area.
+* `defaultValue`: একটি স্ট্রিং। টেক্সট এরিয়ার জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-a-text-area) নির্ধারণ করে।
 
 These `<textarea>` props are relevant both for uncontrolled and controlled text areas:
 
