@@ -416,11 +416,11 @@ p { font-weight: bold; }
 
 ---
 
-### Optimizing re-rendering on every keystroke {/*optimizing-re-rendering-on-every-keystroke*/}
+### প্রতিটি কী চাপায় রি-রেন্ডারিং অপটিমাইজ করা {/*optimizing-re-rendering-on-every-keystroke*/}
 
-When you use a controlled input, you set the state on every keystroke. If the component containing your state re-renders a large tree, this can get slow. There's a few ways you can optimize re-rendering performance.
+নিয়ন্ত্রিত ইনপুট ব্যবহার করলে আপনি প্রতিটি কী চাপায় স্টেট সেট করেন। আপনার স্টেট থাকা কম্পোনেন্টটি যদি বড় কোনো ট্রি রি-রেন্ডার করে, তবে এটি ধীর হয়ে যেতে পারে। রি-রেন্ডারিং পারফরম্যান্স অপটিমাইজ করার কয়েকটি উপায় আছে।
 
-For example, suppose you start with a form that re-renders all page content on every keystroke:
+উদাহরণস্বরূপ, ধরুন আপনি এমন একটি ফর্ম দিয়ে শুরু করলেন যা প্রতিটি কী চাপায় পুরো পেইজের কনটেন্ট রি-রেন্ডার করে:
 
 ```js {5-8}
 function App() {
@@ -436,7 +436,7 @@ function App() {
 }
 ```
 
-Since `<PageContent />` doesn't rely on the input state, you can move the input state into its own component:
+যেহেতু `<PageContent />` ইনপুটের স্টেটের ওপর নির্ভর করে না, তাই আপনি ইনপুটের স্টেটটিকে তার নিজস্ব কম্পোনেন্টে সরিয়ে নিতে পারেন:
 
 ```js {4,10-17}
 function App() {
@@ -458,17 +458,17 @@ function SignupForm() {
 }
 ```
 
-This significantly improves performance because now only `SignupForm` re-renders on every keystroke.
+এতে পারফরম্যান্স উল্লেখযোগ্যভাবে ভালো হয়, কারণ এখন প্রতিটি কী চাপায় কেবল `SignupForm` রি-রেন্ডার হয়।
 
-If there is no way to avoid re-rendering (for example, if `PageContent` depends on the search input's value), [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) lets you keep the controlled input responsive even in the middle of a large re-render.
+রি-রেন্ডারিং এড়ানোর কোনো উপায় না থাকলে (উদাহরণস্বরূপ, `PageContent` যদি সার্চ ইনপুটের ভ্যালুর ওপর নির্ভর করে), বড় রি-রেন্ডারের মাঝখানেও নিয়ন্ত্রিত ইনপুটকে রেসপনসিভ রাখতে [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) সাহায্য করে।
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
+## সমস্যা সমাধান {/*troubleshooting*/}
 
-### My text input doesn't update when I type into it {/*my-text-input-doesnt-update-when-i-type-into-it*/}
+### আমি টাইপ করলে আমার টেক্সট ইনপুট আপডেট হচ্ছে না {/*my-text-input-doesnt-update-when-i-type-into-it*/}
 
-If you render an input with `value` but no `onChange`, you will see an error in the console:
+আপনি যদি `onChange` ছাড়াই `value` দিয়ে একটি ইনপুট রেন্ডার করেন, তবে কনসোলে একটি এরর দেখতে পাবেন:
 
 ```js
 // 🔴 Bug: controlled text input with no onChange handler
@@ -481,21 +481,21 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 </ConsoleBlock>
 
-As the error message suggests, if you only wanted to [specify the *initial* value,](#providing-an-initial-value-for-an-input) pass `defaultValue` instead:
+এরর মেসেজটি যেমন বলছে, আপনি যদি শুধু [*প্রাথমিক* ভ্যালু নির্ধারণ করতে চান](#providing-an-initial-value-for-an-input), তবে এর বদলে `defaultValue` পাস করুন:
 
 ```js
 // ✅ Good: uncontrolled input with an initial value
 <input defaultValue={something} />
 ```
 
-If you want [to control this input with a state variable,](#controlling-an-input-with-a-state-variable) specify an `onChange` handler:
+আপনি যদি [একটি স্টেট ভ্যারিয়েবল দিয়ে এই ইনপুট নিয়ন্ত্রণ করতে চান](#controlling-an-input-with-a-state-variable), তবে একটি `onChange` হ্যান্ডলার দিন:
 
 ```js
 // ✅ Good: controlled input with onChange
 <input value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-If the value is intentionally read-only, add a `readOnly` prop to suppress the error:
+ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
