@@ -78,15 +78,15 @@ title: "<input>"
 * `onInvalidCapture`: `onInvalid`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। `<input>`-এর ভেতরে সিলেকশন পরিবর্তন হলে ফায়ার হয়। React `onSelect` ইভেন্টকে বিস্তৃত করেছে যেন ফাঁকা সিলেকশন এবং এডিটের সময়ও (যা সিলেকশনকে প্রভাবিত করতে পারে) এটি ফায়ার হয়।
 * `onSelectCapture`: `onSelect`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
-* [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#pattern): A string. Specifies the pattern that the `value` must match.
-* [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#placeholder): A string. Displayed in a dimmed color when the input value is empty.
-* [`readOnly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#readonly): A boolean. If `true`, the input is not editable by the user.
-* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#required): A boolean. If `true`, the value must be provided for the form to submit.
-* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#size): A number. Similar to setting width, but the unit depends on the control.
-* [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src): A string. Specifies the image source for a `type="image"` input.
-* [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#step): A positive number or an `'any'` string. Specifies the distance between valid values.
-* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): A string. One of the [input types.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
-* [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width):  A string. Specifies the image width for a `type="image"` input.
+* [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#pattern): একটি স্ট্রিং। `value`-কে অবশ্যই যে প্যাটার্নের সাথে মিলতে হবে তা নির্ধারণ করে।
+* [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#placeholder): একটি স্ট্রিং। ইনপুটের ভ্যালু ফাঁকা থাকলে অনুজ্জ্বল রঙে দেখানো হয়।
+* [`readOnly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#readonly): একটি বুলিয়ান। `true` হলে ব্যবহারকারী ইনপুটটি এডিট করতে পারবেন না।
+* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#required): একটি বুলিয়ান। `true` হলে ফর্ম সাবমিট করার জন্য অবশ্যই একটি ভ্যালু দিতে হবে।
+* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#size): একটি সংখ্যা। প্রস্থ সেট করার মতোই, তবে এককটি কন্ট্রোলের ধরনের ওপর নির্ভর করে।
+* [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য ইমেজের উৎস নির্ধারণ করে।
+* [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#step): একটি ধনাত্মক সংখ্যা অথবা `'any'` স্ট্রিং। বৈধ ভ্যালুগুলোর মধ্যবর্তী ব্যবধান নির্ধারণ করে।
+* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): একটি স্ট্রিং। [ইনপুট টাইপগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) একটি।
+* [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য ইমেজের প্রস্থ নির্ধারণ করে।
 
 #### Caveats {/*caveats*/}
 
