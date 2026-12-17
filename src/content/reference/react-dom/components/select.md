@@ -76,11 +76,11 @@ title: "<select>"
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Displaying a select box with options {/*displaying-a-select-box-with-options*/}
+### অপশনসহ একটি সিলেক্ট বক্স দেখানো {/*displaying-a-select-box-with-options*/}
 
-Render a `<select>` with a list of `<option>` components inside to display a select box. Give each `<option>` a `value` representing the data to be submitted with the form.
+একটি সিলেক্ট বক্স দেখাতে ভেতরে `<option>` কম্পোনেন্টের তালিকা দিয়ে `<select>` রেন্ডার করুন। ফর্মের সাথে সাবমিট হওয়া ডেটা নির্দেশ করতে প্রতিটি `<option>`-এ একটি `value` দিন।
 
 <Sandpack>
 
@@ -107,11 +107,11 @@ select { margin: 5px; }
 
 ---
 
-### Providing a label for a select box {/*providing-a-label-for-a-select-box*/}
+### সিলেক্ট বক্সের জন্য লেবেল দেওয়া {/*providing-a-label-for-a-select-box*/}
 
-Typically, you will place every `<select>` inside a [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) tag. This tells the browser that this label is associated with that select box. When the user clicks the label, the browser will automatically focus the select box. It's also essential for accessibility: a screen reader will announce the label caption when the user focuses the select box.
+সাধারণত আপনি প্রতিটি `<select>`-কে একটি [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) ট্যাগের ভেতরে রাখবেন। এতে ব্রাউজার বুঝতে পারে যে এই লেবেলটি ওই সিলেক্ট বক্সের সাথে যুক্ত। ব্যবহারকারী লেবেলে ক্লিক করলে ব্রাউজার স্বয়ংক্রিয়ভাবে সিলেক্ট বক্সটিতে ফোকাস করবে। অ্যাক্সেসিবিলিটির জন্যও এটি জরুরি: ব্যবহারকারী সিলেক্ট বক্সে ফোকাস করলে স্ক্রিন রিডার লেবেলের লেখাটি পড়ে শোনাবে।
 
-If you can't nest `<select>` into a `<label>`, associate them by passing the same ID to `<select id>` and [`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) To avoid conflicts between multiple instances of one component, generate such an ID with [`useId`.](/reference/react/useId)
+আপনি যদি `<select>`-কে `<label>`-এর ভেতরে নেস্ট করতে না পারেন, তবে `<select id>` এবং [`<label htmlFor>`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor)-এ একই ID পাস করে সেগুলোকে যুক্ত করুন। একটি কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এমন ID তৈরি করুন।
 
 <Sandpack>
 
@@ -153,9 +153,9 @@ select { margin: 5px; }
 
 ---
 
-### Providing an initially selected option {/*providing-an-initially-selected-option*/}
+### প্রাথমিকভাবে নির্বাচিত অপশন নির্ধারণ করা {/*providing-an-initially-selected-option*/}
 
-By default, the browser will select the first `<option>` in the list. To select a different option by default, pass that `<option>`'s `value` as the `defaultValue` to the `<select>` element.
+ডিফল্টভাবে ব্রাউজার তালিকার প্রথম `<option>`-টি নির্বাচন করে। ডিফল্টভাবে ভিন্ন কোনো অপশন নির্বাচন করতে চাইলে সেই `<option>`-এর `value` `<select>` এলিমেন্টে `defaultValue` হিসেবে পাস করুন।
 
 <Sandpack>
 
@@ -182,7 +182,7 @@ select { margin: 5px; }
 
 <Pitfall>
 
-Unlike in HTML, passing a `selected` attribute to an individual `<option>` is not supported.
+HTML-এর মতো নয়, আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
 
