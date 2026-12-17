@@ -42,7 +42,7 @@ title: "<select>"
 
 * `value`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। কোন অপশনটি নির্বাচিত আছে তা নিয়ন্ত্রণ করে। প্রতিটি ভ্যালু স্ট্রিং `<select>`-এর ভেতরে নেস্ট করা কোনো `<option>`-এর `value`-এর সাথে মিলতে হবে।
 
-`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
+`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও দিতে হবে, যা ওই ভ্যালুটি আপডেট করবে।
 
 আপনার `<select>` যদি অনিয়ন্ত্রিত (uncontrolled) হয়, তবে এর বদলে `defaultValue` প্রপ পাস করতে পারেন:
 
@@ -68,7 +68,7 @@ title: "<select>"
 
 #### সতর্কতা {/*caveats*/}
 
-- HTML-এর মতো নয়, `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না। এর বদলে অনিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select defaultValue>`](#providing-an-initially-selected-option) এবং নিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select value>`](#controlling-a-select-box-with-a-state-variable) ব্যবহার করুন।
+- HTML-এর মতো নয়, React `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না। এর বদলে অনিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select defaultValue>`](#providing-an-initially-selected-option) এবং নিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select value>`](#controlling-a-select-box-with-a-state-variable) ব্যবহার করুন।
 - কোনো সিলেক্ট বক্সে `value` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-a-select-box-with-a-state-variable)
 - একটি সিলেক্ট বক্স একই সাথে নিয়ন্ত্রিত ও অনিয়ন্ত্রিত হতে পারে না।
 - একটি সিলেক্ট বক্স তার জীবদ্দশায় নিয়ন্ত্রিত থেকে অনিয়ন্ত্রিত বা অনিয়ন্ত্রিত থেকে নিয়ন্ত্রিত অবস্থায় বদলাতে পারে না।
@@ -182,7 +182,7 @@ select { margin: 5px; }
 
 <Pitfall>
 
-HTML-এর মতো নয়, আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
+HTML-এর মতো নয়, React আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
 
@@ -286,7 +286,7 @@ label { margin-bottom: 20px; }
 
 আপনার `<select>`-এ একটি `name` দিন, যেমন `<select name="selectedFruit" />`। আপনার দেওয়া `name`-টি ফর্ম ডেটায় কী (key) হিসেবে ব্যবহৃত হবে, উদাহরণস্বরূপ `{ selectedFruit: "orange" }`।
 
-আপনি `<select multiple={true}>` ব্যবহার করলে ফর্ম থেকে পড়া [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData)-এ প্রতিটি নির্বাচিত ভ্যালু আলাদা name-value জোড়া হিসেবে থাকবে। উপরের উদাহরণের কনসোল লগগুলো ভালোভাবে লক্ষ করুন।
+আপনি `<select multiple={true}>` ব্যবহার করলে ফর্ম থেকে পড়া [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData)-এ প্রতিটি নির্বাচিত ভ্যালু আলাদা নাম-ভ্যালু (name-value) জোড়া হিসেবে থাকবে। উপরের উদাহরণের কনসোল লগগুলো ভালোভাবে লক্ষ করুন।
 
 </Note>
 
@@ -379,6 +379,6 @@ select { margin-bottom: 10px; display: block; }
 
 **আপনি যদি `onChange` ছাড়া `value` পাস করেন, তবে কোনো অপশন নির্বাচন করা অসম্ভব হয়ে পড়বে।** কোনো `value` পাস করে যখন আপনি সিলেক্ট বক্স নিয়ন্ত্রণ করেন, তখন আপনি এটিকে সবসময় ওই ভ্যালু ধরে রাখতে *বাধ্য* করেন। তাই আপনি যদি কোনো স্টেট ভ্যারিয়েবলকে `value` হিসেবে পাস করেন কিন্তু `onChange` ইভেন্ট হ্যান্ডলারের ভেতরে সিঙ্ক্রোনাসভাবে সেই স্টেট ভ্যারিয়েবল আপডেট করতে ভুলে যান, তবে প্রতিটি পরিবর্তনের পর React সিলেক্ট বক্সটিকে আপনার নির্ধারিত `value`-এ ফিরিয়ে দেবে।
 
-HTML-এর মতো নয়, আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
+HTML-এর মতো নয়, React আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>

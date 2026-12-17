@@ -36,7 +36,7 @@ title: "<textarea>"
 
 * `value`: একটি স্ট্রিং। টেক্সট এরিয়ার ভেতরের টেক্সট নিয়ন্ত্রণ করে।
 
-`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
+`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও দিতে হবে, যা ওই ভ্যালুটি আপডেট করবে।
 
 আপনার `<textarea>` যদি অনিয়ন্ত্রিত (uncontrolled) হয়, তবে এর বদলে `defaultValue` প্রপ পাস করতে পারেন:
 
@@ -177,7 +177,7 @@ label, textarea { display: block; }
 
 <Pitfall>
 
-HTML-এর মতো নয়, `<textarea>Some content</textarea>`-এর মতো প্রাথমিক টেক্সট পাস করা সাপোর্ট করে না।
+HTML-এর মতো নয়, React `<textarea>Some content</textarea>`-এর মতো প্রাথমিক টেক্সট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
 
@@ -367,7 +367,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 <textarea value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
+ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled text area without on change
