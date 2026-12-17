@@ -77,11 +77,11 @@ title: "<textarea>"
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Displaying a text area {/*displaying-a-text-area*/}
+### একটি টেক্সট এরিয়া দেখানো {/*displaying-a-text-area*/}
 
-Render `<textarea>` to display a text area. You can specify its default size with the [`rows`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#rows) and [`cols`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#cols) attributes, but by default the user will be able to resize it. To disable resizing, you can specify `resize: none` in the CSS.
+একটি টেক্সট এরিয়া দেখাতে `<textarea>` রেন্ডার করুন। আপনি [`rows`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#rows) এবং [`cols`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#cols) অ্যাট্রিবিউট দিয়ে এর ডিফল্ট আকার নির্ধারণ করতে পারেন, তবে ডিফল্টভাবে ব্যবহারকারী এর আকার পরিবর্তন করতে পারবেন। রিসাইজ করা বন্ধ করতে চাইলে CSS-এ `resize: none` নির্ধারণ করতে পারেন।
 
 <Sandpack>
 
@@ -107,11 +107,11 @@ label, textarea { display: block; }
 
 ---
 
-### Providing a label for a text area {/*providing-a-label-for-a-text-area*/}
+### টেক্সট এরিয়ার জন্য লেবেল দেওয়া {/*providing-a-label-for-a-text-area*/}
 
-Typically, you will place every `<textarea>` inside a [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) tag. This tells the browser that this label is associated with that text area. When the user clicks the label, the browser will focus the text area. It's also essential for accessibility: a screen reader will announce the label caption when the user focuses the text area.
+সাধারণত আপনি প্রতিটি `<textarea>`-কে একটি [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) ট্যাগের ভেতরে রাখবেন। এতে ব্রাউজার বুঝতে পারে যে এই লেবেলটি ওই টেক্সট এরিয়ার সাথে যুক্ত। ব্যবহারকারী লেবেলে ক্লিক করলে ব্রাউজার টেক্সট এরিয়াটিতে ফোকাস করবে। অ্যাক্সেসিবিলিটির জন্যও এটি জরুরি: ব্যবহারকারী টেক্সট এরিয়ায় ফোকাস করলে স্ক্রিন রিডার লেবেলের লেখাটি পড়ে শোনাবে।
 
-If you can't nest `<textarea>` into a `<label>`, associate them by passing the same ID to `<textarea id>` and [`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) To avoid conflicts between instances of one component, generate such an ID with [`useId`.](/reference/react/useId)
+আপনি যদি `<textarea>`-কে `<label>`-এর ভেতরে নেস্ট করতে না পারেন, তবে `<textarea id>` এবং [`<label htmlFor>`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor)-এ একই ID পাস করে সেগুলোকে যুক্ত করুন। একটি কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এমন ID তৈরি করুন।
 
 <Sandpack>
 
@@ -144,9 +144,9 @@ input { margin: 5px; }
 
 ---
 
-### Providing an initial value for a text area {/*providing-an-initial-value-for-a-text-area*/}
+### টেক্সট এরিয়ার জন্য প্রাথমিক ভ্যালু দেওয়া {/*providing-an-initial-value-for-a-text-area*/}
 
-You can optionally specify the initial value for the text area. Pass it as the `defaultValue` string.
+আপনি চাইলে টেক্সট এরিয়ার জন্য প্রাথমিক ভ্যালু নির্ধারণ করতে পারেন। এটি `defaultValue` স্ট্রিং হিসেবে পাস করুন।
 
 <Sandpack>
 
@@ -177,7 +177,7 @@ label, textarea { display: block; }
 
 <Pitfall>
 
-Unlike in HTML, passing initial text like `<textarea>Some content</textarea>` is not supported.
+HTML-এর মতো নয়, `<textarea>Some content</textarea>`-এর মতো প্রাথমিক টেক্সট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
 
