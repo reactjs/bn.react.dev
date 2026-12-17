@@ -39,13 +39,13 @@ title: "<progress>"
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Controlling a progress indicator {/*controlling-a-progress-indicator*/}
+### একটি প্রগ্রেস ইন্ডিকেটর নিয়ন্ত্রণ করা {/*controlling-a-progress-indicator*/}
 
-To display a progress indicator, render a `<progress>` component. You can pass a number `value` between `0` and the `max` value you specify. If you don't pass a `max` value, it will assumed to be `1` by default.
+একটি প্রগ্রেস ইন্ডিকেটর দেখাতে `<progress>` কম্পোনেন্ট রেন্ডার করুন। আপনি `0` এবং আপনার নির্ধারিত `max` ভ্যালুর মধ্যে যেকোনো সংখ্যা `value` হিসেবে পাস করতে পারেন। কোনো `max` ভ্যালু পাস না করলে এটি ডিফল্টভাবে `1` ধরে নেওয়া হয়।
 
-If the operation is not ongoing, pass `value={null}` to put the progress indicator into an indeterminate state.
+কাজটি যদি চলমান না থাকে, তবে প্রগ্রেস ইন্ডিকেটরকে অনির্দিষ্ট অবস্থায় রাখতে `value={null}` পাস করুন।
 
 <Sandpack>
 
