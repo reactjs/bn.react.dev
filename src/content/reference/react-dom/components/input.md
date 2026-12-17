@@ -4,7 +4,7 @@ title: "<input>"
 
 <Intro>
 
-The [built-in browser `<input>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) lets you render different kinds of form inputs.
+[বিল্ট-ইন ব্রাউজার `<input>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) আপনাকে বিভিন্ন ধরনের ফর্ম ইনপুট রেন্ডার করতে দেয়।
 
 ```js
 <input />
@@ -16,94 +16,94 @@ The [built-in browser `<input>` component](https://developer.mozilla.org/en-US/d
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<input>` {/*input*/}
 
-To display an input, render the [built-in browser `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) component.
+একটি ইনপুট দেখাতে [বিল্ট-ইন ব্রাউজার `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <input name="myInput" />
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<input>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<input>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string or function. Overrides the parent `<form action>` for `type="submit"` and `type="image"`. When a URL is passed to `action` the form will behave like a standard HTML form. When a function is passed to `formAction` the function will handle the form submission. See [`<form action>`](/reference/react-dom/components/form#props).
+- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): একটি স্ট্রিং অথবা ফাংশন। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form action>`-কে ওভাররাইড করে। `action`-এ কোনো URL পাস করলে ফর্মটি স্ট্যান্ডার্ড HTML ফর্মের মতো আচরণ করবে। `formAction`-এ কোনো ফাংশন পাস করলে সেই ফাংশনটি ফর্ম সাবমিশন হ্যান্ডেল করবে। [`<form action>`](/reference/react-dom/components/form#props) দেখুন।
 
-You can [make an input controlled](#controlling-an-input-with-a-state-variable) by passing one of these props:
+নিচের প্রপগুলোর যেকোনো একটি পাস করে আপনি [একটি ইনপুটকে নিয়ন্ত্রিত (controlled) করতে পারেন](#controlling-an-input-with-a-state-variable):
 
-* [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): A boolean. For a checkbox input or a radio button, controls whether it is selected.
-* [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): A string. For a text input, controls its text. (For a radio button, specifies its form data.)
+* [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): একটি বুলিয়ান। চেকবক্স ইনপুট বা রেডিও বাটনের জন্য এটি নির্বাচিত কি না তা নিয়ন্ত্রণ করে।
+* [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য এর টেক্সট নিয়ন্ত্রণ করে। (রেডিও বাটনের ক্ষেত্রে এর ফর্ম ডেটা নির্ধারণ করে।)
 
-When you pass either of them, you must also pass an `onChange` handler that updates the passed value.
+এগুলোর যেকোনো একটি পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও দিতে হবে, যা ওই ভ্যালুটি আপডেট করবে।
 
-These `<input>` props are only relevant for uncontrolled inputs:
+`<input>`-এর এই প্রপগুলো কেবল অনিয়ন্ত্রিত (uncontrolled) ইনপুটের জন্য প্রযোজ্য:
 
-* [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): A boolean. Specifies [the initial value](#providing-an-initial-value-for-an-input) for `type="checkbox"` and `type="radio"` inputs.
-* [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): A string. Specifies [the initial value](#providing-an-initial-value-for-an-input) for a text input.
+* [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): একটি বুলিয়ান। `type="checkbox"` এবং `type="radio"` ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
+* [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
 
-These `<input>` props are relevant both for uncontrolled and controlled inputs:
+`<input>`-এর এই প্রপগুলো অনিয়ন্ত্রিত ও নিয়ন্ত্রিত উভয় ধরনের ইনপুটের জন্যই প্রযোজ্য:
 
-* [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept): A string. Specifies which filetypes are accepted by a `type="file"` input.
-* [`alt`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#alt): A string. Specifies the alternative image text for a `type="image"` input.
-* [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): A string. Specifies the media (microphone, video, or camera) captured by a `type="file"` input.
-* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): A string. Specifies one of the possible [autocomplete behaviors.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values)
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): A boolean. If `true`, React will focus the element on mount.
-* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): A string. Specifies the form field name for the element's directionality.
-* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): A boolean. If `true`, the input will not be interactive and will appear dimmed.
-* `children`: `<input>` does not accept children.
-* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): A string. Specifies the `id` of the `<form>` this input belongs to. If omitted, it's the closest parent form.
-* [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string. Overrides the parent `<form action>` for `type="submit"` and `type="image"`.
-* [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): A string. Overrides the parent `<form enctype>` for `type="submit"` and `type="image"`.
-* [`formMethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formmethod): A string. Overrides the parent `<form method>` for `type="submit"` and `type="image"`.
-* [`formNoValidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formnovalidate): A string. Overrides the parent `<form noValidate>` for `type="submit"` and `type="image"`.
-* [`formTarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formtarget): A string. Overrides the parent `<form target>` for `type="submit"` and `type="image"`.
-* [`height`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#height): A string. Specifies the image height for `type="image"`.
-* [`list`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#list): A string. Specifies the `id` of the `<datalist>` with the autocomplete options.
-* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#max): A number. Specifies the maximum value of numerical and datetime inputs.
-* [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#maxlength): A number. Specifies the maximum length of text and other inputs.
-* [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#min): A number. Specifies the minimum value of numerical and datetime inputs.
-* [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): A number. Specifies the minimum length of text and other inputs.
-* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): A boolean. Specifies whether multiple values are allowed for `<type="file"` and `type="email"`.
-* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): A string. Specifies the name for this input that's [submitted with the form.](#reading-the-input-values-when-submitting-a-form)
-* `onChange`: An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Required for [controlled inputs.](#controlling-an-input-with-a-state-variable) Fires immediately when the input's value is changed by the user (for example, it fires on every keystroke). Behaves like the browser [`input` event.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event)
-* `onChangeCapture`: A version of `onChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires immediately when the value is changed by the user. For historical reasons, in React it is idiomatic to use `onChange` instead which works similarly.
-* `onInputCapture`: A version of `onInput` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires if an input fails validation on form submit. Unlike the built-in `invalid` event, the React `onInvalid` event bubbles.
-* `onInvalidCapture`: A version of `onInvalid` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires after the selection inside the `<input>` changes. React extends the `onSelect` event to also fire for empty selection and on edits (which may affect the selection).
-* `onSelectCapture`: A version of `onSelect` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#pattern): A string. Specifies the pattern that the `value` must match.
-* [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#placeholder): A string. Displayed in a dimmed color when the input value is empty.
-* [`readOnly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#readonly): A boolean. If `true`, the input is not editable by the user.
-* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#required): A boolean. If `true`, the value must be provided for the form to submit.
-* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#size): A number. Similar to setting width, but the unit depends on the control.
-* [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src): A string. Specifies the image source for a `type="image"` input.
-* [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#step): A positive number or an `'any'` string. Specifies the distance between valid values.
-* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): A string. One of the [input types.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
-* [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width):  A string. Specifies the image width for a `type="image"` input.
+* [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept): একটি স্ট্রিং। `type="file"` ইনপুট কোন ধরনের ফাইল গ্রহণ করবে তা নির্ধারণ করে।
+* [`alt`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#alt): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য বিকল্প ইমেজ টেক্সট নির্ধারণ করে।
+* [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): একটি স্ট্রিং। `type="file"` ইনপুট কোন মিডিয়া (মাইক্রোফোন, ভিডিও বা ক্যামেরা) ক্যাপচার করবে তা নির্ধারণ করে।
+* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): একটি স্ট্রিং। সম্ভাব্য [অটোকমপ্লিট আচরণগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) একটি নির্ধারণ করে।
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): একটি বুলিয়ান। `true` হলে মাউন্ট হওয়ার সময় React এলিমেন্টটিতে ফোকাস করবে।
+* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): একটি স্ট্রিং। এলিমেন্টের টেক্সটের দিকনির্দেশনার (directionality) জন্য ফর্ম ফিল্ডের নাম নির্ধারণ করে।
+* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): একটি বুলিয়ান। `true` হলে ইনপুটটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
+* `children`: `<input>` চিলড্রেন গ্রহণ করে না।
+* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): একটি স্ট্রিং। এই ইনপুটটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
+* [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form action>`-কে ওভাররাইড করে।
+* [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form enctype>`-কে ওভাররাইড করে।
+* [`formMethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formmethod): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form method>`-কে ওভাররাইড করে।
+* [`formNoValidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formnovalidate): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form noValidate>`-কে ওভাররাইড করে।
+* [`formTarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formtarget): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form target>`-কে ওভাররাইড করে।
+* [`height`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#height): একটি স্ট্রিং। `type="image"`-এর জন্য ইমেজের উচ্চতা নির্ধারণ করে।
+* [`list`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#list): একটি স্ট্রিং। অটোকমপ্লিট অপশনসহ `<datalist>`-এর `id` নির্ধারণ করে।
+* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#max): একটি সংখ্যা। সংখ্যাসূচক ও তারিখ-সময় (datetime) ইনপুটের সর্বোচ্চ ভ্যালু নির্ধারণ করে।
+* [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#maxlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বোচ্চ দৈর্ঘ্য নির্ধারণ করে।
+* [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#min): একটি সংখ্যা। সংখ্যাসূচক ও তারিখ-সময় (datetime) ইনপুটের সর্বনিম্ন ভ্যালু নির্ধারণ করে।
+* [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বনিম্ন দৈর্ঘ্য নির্ধারণ করে।
+* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): একটি বুলিয়ান। `type="file"` এবং `type="email"`-এর জন্য একাধিক ভ্যালু অনুমোদিত কি না তা নির্ধারণ করে।
+* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): একটি স্ট্রিং। এই ইনপুটের নাম নির্ধারণ করে যা [ফর্মের সাথে সাবমিট হয়।](#reading-the-input-values-when-submitting-a-form)
+* `onChange`: একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। [নিয়ন্ত্রিত ইনপুটের](#controlling-an-input-with-a-state-variable) জন্য বাধ্যতামূলক। ব্যবহারকারী ইনপুটের ভ্যালু পরিবর্তন করলেই সাথে সাথে ফায়ার হয় (উদাহরণস্বরূপ, প্রতিটি কী চাপা মাত্রই ফায়ার হয়)। এটি ব্রাউজারের [`input` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) মতো আচরণ করে।
+* `onChangeCapture`: `onChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। ব্যবহারকারী ভ্যালু পরিবর্তন করলেই সাথে সাথে ফায়ার হয়। ঐতিহাসিক কারণে React-এ এর বদলে `onChange` ব্যবহার করাই প্রচলিত, যা একইভাবে কাজ করে।
+* `onInputCapture`: `onInput`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। ফর্ম সাবমিটের সময় ইনপুট ভ্যালিডেশনে ব্যর্থ হলে ফায়ার হয়। বিল্ট-ইন `invalid` ইভেন্টের মতো নয়, React-এর `onInvalid` ইভেন্ট বাবল করে।
+* `onInvalidCapture`: `onInvalid`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। `<input>`-এর ভেতরে সিলেকশন পরিবর্তন হলে ফায়ার হয়। React `onSelect` ইভেন্টকে বিস্তৃত করেছে যেন ফাঁকা সিলেকশন এবং এডিটের সময়ও (যা সিলেকশনকে প্রভাবিত করতে পারে) এটি ফায়ার হয়।
+* `onSelectCapture`: `onSelect`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#pattern): একটি স্ট্রিং। `value`-কে অবশ্যই যে প্যাটার্নের সাথে মিলতে হবে তা নির্ধারণ করে।
+* [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#placeholder): একটি স্ট্রিং। ইনপুটের ভ্যালু ফাঁকা থাকলে অনুজ্জ্বল রঙে দেখানো হয়।
+* [`readOnly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#readonly): একটি বুলিয়ান। `true` হলে ব্যবহারকারী ইনপুটটি এডিট করতে পারবেন না।
+* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#required): একটি বুলিয়ান। `true` হলে ফর্ম সাবমিট করার জন্য অবশ্যই একটি ভ্যালু দিতে হবে।
+* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#size): একটি সংখ্যা। প্রস্থ সেট করার মতোই, তবে এককটি কন্ট্রোলের ধরনের ওপর নির্ভর করে।
+* [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য ইমেজের উৎস নির্ধারণ করে।
+* [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#step): একটি ধনাত্মক সংখ্যা অথবা `'any'` স্ট্রিং। বৈধ ভ্যালুগুলোর মধ্যবর্তী ব্যবধান নির্ধারণ করে।
+* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): একটি স্ট্রিং। [ইনপুট টাইপগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) একটি।
+* [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য ইমেজের প্রস্থ নির্ধারণ করে।
 
-#### Caveats {/*caveats*/}
+#### সতর্কতা {/*caveats*/}
 
-- Checkboxes need `checked` (or `defaultChecked`), not `value` (or `defaultValue`).
-- If a text input receives a string `value` prop, it will be [treated as controlled.](#controlling-an-input-with-a-state-variable)
-- If a checkbox or a radio button receives a boolean `checked` prop, it will be [treated as controlled.](#controlling-an-input-with-a-state-variable)
-- An input can't be both controlled and uncontrolled at the same time.
-- An input cannot switch between being controlled or uncontrolled over its lifetime.
-- Every controlled input needs an `onChange` event handler that synchronously updates its backing value.
+- চেকবক্সের জন্য `checked` (অথবা `defaultChecked`) প্রয়োজন, `value` (অথবা `defaultValue`) নয়।
+- কোনো টেক্সট ইনপুটে স্ট্রিং `value` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-an-input-with-a-state-variable)
+- কোনো চেকবক্স বা রেডিও বাটনে বুলিয়ান `checked` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-an-input-with-a-state-variable)
+- একটি ইনপুট একই সাথে নিয়ন্ত্রিত ও অনিয়ন্ত্রিত হতে পারে না।
+- একটি ইনপুট তার জীবদ্দশায় নিয়ন্ত্রিত থেকে অনিয়ন্ত্রিত বা অনিয়ন্ত্রিত থেকে নিয়ন্ত্রিত অবস্থায় বদলাতে পারে না।
+- প্রতিটি নিয়ন্ত্রিত ইনপুটের জন্য একটি `onChange` ইভেন্ট হ্যান্ডলার প্রয়োজন, যা সিঙ্ক্রোনাসভাবে এর মূল ভ্যালুটি আপডেট করে।
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Displaying inputs of different types {/*displaying-inputs-of-different-types*/}
+### বিভিন্ন ধরনের ইনপুট দেখানো {/*displaying-inputs-of-different-types*/}
 
-To display an input, render an `<input>` component. By default, it will be a text input. You can pass `type="checkbox"` for a checkbox, `type="radio"` for a radio button, [or one of the other input types.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
+একটি ইনপুট দেখাতে `<input>` কম্পোনেন্ট রেন্ডার করুন। ডিফল্টভাবে এটি একটি টেক্সট ইনপুট হবে। চেকবক্সের জন্য `type="checkbox"`, রেডিও বাটনের জন্য `type="radio"`, [অথবা অন্যান্য ইনপুট টাইপের যেকোনো একটি](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) পাস করতে পারেন।
 
 <Sandpack>
 
@@ -148,11 +148,11 @@ input { margin: 5px; }
 
 ---
 
-### Providing a label for an input {/*providing-a-label-for-an-input*/}
+### ইনপুটের জন্য লেবেল দেওয়া {/*providing-a-label-for-an-input*/}
 
-Typically, you will place every `<input>` inside a [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) tag. This tells the browser that this label is associated with that input. When the user clicks the label, the browser will automatically focus the input. It's also essential for accessibility: a screen reader will announce the label caption when the user focuses the associated input.
+সাধারণত আপনি প্রতিটি `<input>`-কে একটি [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) ট্যাগের ভেতরে রাখবেন। এতে ব্রাউজার বুঝতে পারে যে এই লেবেলটি ওই ইনপুটের সাথে যুক্ত। ব্যবহারকারী লেবেলে ক্লিক করলে ব্রাউজার স্বয়ংক্রিয়ভাবে ইনপুটটিতে ফোকাস করবে। অ্যাক্সেসিবিলিটির জন্যও এটি জরুরি: ব্যবহারকারী সংশ্লিষ্ট ইনপুটে ফোকাস করলে স্ক্রিন রিডার লেবেলের লেখাটি পড়ে শোনাবে।
 
-If you can't nest `<input>` into a `<label>`, associate them by passing the same ID to `<input id>` and [`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) To avoid conflicts between multiple instances of one component, generate such an ID with [`useId`.](/reference/react/useId)
+আপনি যদি `<input>`-কে `<label>`-এর ভেতরে নেস্ট করতে না পারেন, তবে `<input id>` এবং [`<label htmlFor>`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor)-এ একই ID পাস করে সেগুলোকে যুক্ত করুন। একটি কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এমন ID তৈরি করুন।
 
 <Sandpack>
 
@@ -183,9 +183,9 @@ input { margin: 5px; }
 
 ---
 
-### Providing an initial value for an input {/*providing-an-initial-value-for-an-input*/}
+### ইনপুটের জন্য প্রাথমিক ভ্যালু দেওয়া {/*providing-an-initial-value-for-an-input*/}
 
-You can optionally specify the initial value for any input. Pass it as the `defaultValue` string for text inputs. Checkboxes and radio buttons should specify the initial value with the `defaultChecked` boolean instead.
+আপনি চাইলে যেকোনো ইনপুটের জন্য প্রাথমিক ভ্যালু নির্ধারণ করতে পারেন। টেক্সট ইনপুটের জন্য এটি `defaultValue` স্ট্রিং হিসেবে পাস করুন। চেকবক্স এবং রেডিও বাটনের ক্ষেত্রে এর বদলে `defaultChecked` বুলিয়ান দিয়ে প্রাথমিক ভ্যালু নির্ধারণ করা উচিত।
 
 <Sandpack>
 
@@ -235,9 +235,9 @@ input { margin: 5px; }
 
 ---
 
-### Reading the input values when submitting a form {/*reading-the-input-values-when-submitting-a-form*/}
+### ফর্ম সাবমিটের সময় ইনপুটের ভ্যালু পড়া {/*reading-the-input-values-when-submitting-a-form*/}
 
-Add a [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) around your inputs with a [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) inside. It will call your `<form onSubmit>` event handler. By default, the browser will send the form data to the current URL and refresh the page. You can override that behavior by calling `e.preventDefault()`. Read the form data with [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData).
+আপনার ইনপুটগুলোর চারপাশে একটি [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) যোগ করুন এবং এর ভেতরে একটি [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) রাখুন। এটি আপনার `<form onSubmit>` ইভেন্ট হ্যান্ডলার কল করবে। ডিফল্টভাবে ব্রাউজার ফর্মের ডেটা বর্তমান URL-এ পাঠিয়ে পেইজটি রিফ্রেশ করে। আপনি `e.preventDefault()` কল করে সেই আচরণ বদলাতে পারেন। [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) দিয়ে ফর্মের ডেটা পড়ুন।
 <Sandpack>
 
 ```js
@@ -291,23 +291,23 @@ input { margin: 5px; }
 
 <Note>
 
-Give a `name` to every `<input>`, for example `<input name="firstName" defaultValue="Taylor" />`. The `name` you specified will be used as a key in the form data, for example `{ firstName: "Taylor" }`.
+প্রতিটি `<input>`-এ একটি `name` দিন, যেমন `<input name="firstName" defaultValue="Taylor" />`। আপনার দেওয়া `name`-টি ফর্ম ডেটায় কী (key) হিসেবে ব্যবহৃত হবে, উদাহরণস্বরূপ `{ firstName: "Taylor" }`।
 
 </Note>
 
 <Pitfall>
 
-By default, a `<button>` inside a `<form>` without a `type` attribute will submit it. This can be surprising! If you have your own custom `Button` React component, consider using [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) instead of `<button>` (with no type). Then, to be explicit, use `<button type="submit">` for buttons that *are* supposed to submit the form.
+ডিফল্টভাবে `type` অ্যাট্রিবিউট ছাড়া একটি `<form>`-এর ভেতরের কোনো `<button>` ফর্মটি সাবমিট করে দেয়। এটি অপ্রত্যাশিত হতে পারে! আপনার নিজের কাস্টম `Button` React কম্পোনেন্ট থাকলে `type`-বিহীন `<button>`-এর বদলে [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) ব্যবহার করার কথা বিবেচনা করুন। এরপর যে বাটনগুলো আসলেই ফর্ম সাবমিট করার কথা, সেগুলোর জন্য স্পষ্টভাবে `<button type="submit">` ব্যবহার করুন।
 
 </Pitfall>
 
 ---
 
-### Controlling an input with a state variable {/*controlling-an-input-with-a-state-variable*/}
+### একটি স্টেট ভ্যারিয়েবল দিয়ে ইনপুট নিয়ন্ত্রণ করা {/*controlling-an-input-with-a-state-variable*/}
 
-An input like `<input />` is *uncontrolled.* Even if you [pass an initial value](#providing-an-initial-value-for-an-input) like `<input defaultValue="Initial text" />`, your JSX only specifies the initial value. It does not control what the value should be right now.
+`<input />`-এর মতো একটি ইনপুট *অনিয়ন্ত্রিত (uncontrolled)*। আপনি `<input defaultValue="Initial text" />`-এর মতো [প্রাথমিক ভ্যালু পাস করলেও](#providing-an-initial-value-for-an-input), আপনার JSX কেবল শুরুর ভ্যালুটি নির্ধারণ করে। এই মুহূর্তে ভ্যালু কী হবে তা এটি নিয়ন্ত্রণ করে না।
 
-**To render a _controlled_ input, pass the `value` prop to it (or `checked` for checkboxes and radios).** React will force the input to always have the `value` you passed. Usually, you would do this by declaring a [state variable:](/reference/react/useState)
+**একটি _নিয়ন্ত্রিত (controlled)_ ইনপুট রেন্ডার করতে এতে `value` প্রপ পাস করুন (অথবা চেকবক্স ও রেডিওর জন্য `checked`)।** React ইনপুটটিকে সবসময় আপনার পাস করা `value` ধরে রাখতে বাধ্য করবে। সাধারণত একটি [স্টেট ভ্যারিয়েবল](/reference/react/useState) ডিক্লেয়ার করে আপনি এটি করবেন:
 
 ```js {2,6,7}
 function Form() {
@@ -322,7 +322,7 @@ function Form() {
 }
 ```
 
-A controlled input makes sense if you needed state anyway--for example, to re-render your UI on every edit:
+আপনার যদি এমনিতেই স্টেট প্রয়োজন হয়—উদাহরণস্বরূপ, প্রতিটি এডিটে আপনার UI রি-রেন্ডার করার জন্য—তবে নিয়ন্ত্রিত ইনপুট ব্যবহার করা যুক্তিসংগত:
 
 ```js {2,9}
 function Form() {
@@ -337,7 +337,7 @@ function Form() {
       ...
 ```
 
-It's also useful if you want to offer multiple ways to adjust the input state (for example, by clicking a button):
+আপনি যদি ইনপুটের স্টেট বদলানোর একাধিক উপায় দিতে চান (যেমন একটি বাটনে ক্লিক করে), তবে এটি তখনও কাজে আসে:
 
 ```js {3-4,10-11,14}
 function Form() {
@@ -358,7 +358,7 @@ function Form() {
         </button>
 ```
 
-The `value` you pass to controlled components should not be `undefined` or `null`. If you need the initial value to be empty (such as with the `firstName` field below), initialize your state variable to an empty string (`''`).
+নিয়ন্ত্রিত কম্পোনেন্টে আপনার পাস করা `value` যেন `undefined` বা `null` না হয়। প্রাথমিক ভ্যালু ফাঁকা রাখতে চাইলে (যেমন নিচের `firstName` ফিল্ডে), আপনার স্টেট ভ্যারিয়েবলটি ফাঁকা স্ট্রিং (`''`) দিয়ে শুরু করুন।
 
 <Sandpack>
 
@@ -410,17 +410,17 @@ p { font-weight: bold; }
 
 <Pitfall>
 
-**If you pass `value` without `onChange`, it will be impossible to type into the input.** When you control an input by passing some `value` to it, you *force* it to always have the value you passed. So if you pass a state variable as a `value` but forget to update that state variable synchronously during the `onChange` event handler, React will revert the input after every keystroke back to the `value` that you specified.
+**আপনি যদি `onChange` ছাড়া `value` পাস করেন, তবে ইনপুটে টাইপ করা অসম্ভব হয়ে পড়বে।** কোনো `value` পাস করে যখন আপনি ইনপুট নিয়ন্ত্রণ করেন, তখন আপনি এটিকে সবসময় ওই ভ্যালু ধরে রাখতে *বাধ্য* করেন। তাই আপনি যদি কোনো স্টেট ভ্যারিয়েবলকে `value` হিসেবে পাস করেন কিন্তু `onChange` ইভেন্ট হ্যান্ডলারের ভেতরে সিঙ্ক্রোনাসভাবে সেই স্টেট ভ্যারিয়েবল আপডেট করতে ভুলে যান, তবে প্রতিটি কী চাপার পর React ইনপুটটিকে আপনার নির্ধারিত `value`-এ ফিরিয়ে দেবে।
 
 </Pitfall>
 
 ---
 
-### Optimizing re-rendering on every keystroke {/*optimizing-re-rendering-on-every-keystroke*/}
+### প্রতিটি কী চাপায় রি-রেন্ডারিং অপটিমাইজ করা {/*optimizing-re-rendering-on-every-keystroke*/}
 
-When you use a controlled input, you set the state on every keystroke. If the component containing your state re-renders a large tree, this can get slow. There's a few ways you can optimize re-rendering performance.
+নিয়ন্ত্রিত ইনপুট ব্যবহার করলে আপনি প্রতিটি কী চাপায় স্টেট সেট করেন। আপনার স্টেট থাকা কম্পোনেন্টটি যদি বড় কোনো ট্রি রি-রেন্ডার করে, তবে এটি ধীর হয়ে যেতে পারে। রি-রেন্ডারিং পারফরম্যান্স অপটিমাইজ করার কয়েকটি উপায় আছে।
 
-For example, suppose you start with a form that re-renders all page content on every keystroke:
+উদাহরণস্বরূপ, ধরুন আপনি এমন একটি ফর্ম দিয়ে শুরু করলেন যা প্রতিটি কী চাপায় পুরো পেইজের কনটেন্ট রি-রেন্ডার করে:
 
 ```js {5-8}
 function App() {
@@ -436,7 +436,7 @@ function App() {
 }
 ```
 
-Since `<PageContent />` doesn't rely on the input state, you can move the input state into its own component:
+যেহেতু `<PageContent />` ইনপুটের স্টেটের ওপর নির্ভর করে না, তাই আপনি সেই স্টেটটিকে আলাদা নিজস্ব একটি কম্পোনেন্টে সরিয়ে নিতে পারেন:
 
 ```js {4,10-17}
 function App() {
@@ -458,17 +458,17 @@ function SignupForm() {
 }
 ```
 
-This significantly improves performance because now only `SignupForm` re-renders on every keystroke.
+এতে পারফরম্যান্স উল্লেখযোগ্যভাবে ভালো হয়, কারণ এখন প্রতিটি কী চাপায় কেবল `SignupForm` রি-রেন্ডার হয়।
 
-If there is no way to avoid re-rendering (for example, if `PageContent` depends on the search input's value), [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) lets you keep the controlled input responsive even in the middle of a large re-render.
+রি-রেন্ডারিং এড়ানোর কোনো উপায় না থাকলে (উদাহরণস্বরূপ, `PageContent` যদি সার্চ ইনপুটের ভ্যালুর ওপর নির্ভর করে), বড় রি-রেন্ডারের মাঝখানেও নিয়ন্ত্রিত ইনপুটকে রেসপনসিভ রাখতে [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) সাহায্য করে।
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
+## সমস্যা সমাধান {/*troubleshooting*/}
 
-### My text input doesn't update when I type into it {/*my-text-input-doesnt-update-when-i-type-into-it*/}
+### আমি টাইপ করলে আমার টেক্সট ইনপুট আপডেট হচ্ছে না {/*my-text-input-doesnt-update-when-i-type-into-it*/}
 
-If you render an input with `value` but no `onChange`, you will see an error in the console:
+আপনি যদি `onChange` ছাড়াই `value` দিয়ে একটি ইনপুট রেন্ডার করেন, তবে কনসোলে একটি এরর দেখতে পাবেন:
 
 ```js
 // 🔴 Bug: controlled text input with no onChange handler
@@ -481,21 +481,21 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 </ConsoleBlock>
 
-As the error message suggests, if you only wanted to [specify the *initial* value,](#providing-an-initial-value-for-an-input) pass `defaultValue` instead:
+এরর মেসেজটি যেমন বলছে, আপনি যদি শুধু [*প্রাথমিক* ভ্যালু নির্ধারণ করতে চান](#providing-an-initial-value-for-an-input), তবে এর বদলে `defaultValue` পাস করুন:
 
 ```js
 // ✅ Good: uncontrolled input with an initial value
 <input defaultValue={something} />
 ```
 
-If you want [to control this input with a state variable,](#controlling-an-input-with-a-state-variable) specify an `onChange` handler:
+আপনি যদি [একটি স্টেট ভ্যারিয়েবল দিয়ে এই ইনপুট নিয়ন্ত্রণ করতে চান](#controlling-an-input-with-a-state-variable), তবে একটি `onChange` হ্যান্ডলার দিন:
 
 ```js
 // ✅ Good: controlled input with onChange
 <input value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-If the value is intentionally read-only, add a `readOnly` prop to suppress the error:
+ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -504,9 +504,9 @@ If the value is intentionally read-only, add a `readOnly` prop to suppress the e
 
 ---
 
-### My checkbox doesn't update when I click on it {/*my-checkbox-doesnt-update-when-i-click-on-it*/}
+### আমি ক্লিক করলে আমার চেকবক্স আপডেট হচ্ছে না {/*my-checkbox-doesnt-update-when-i-click-on-it*/}
 
-If you render a checkbox with `checked` but no `onChange`, you will see an error in the console:
+আপনি যদি `onChange` ছাড়াই `checked` দিয়ে একটি চেকবক্স রেন্ডার করেন, তবে কনসোলে একটি এরর দেখতে পাবেন:
 
 ```js
 // 🔴 Bug: controlled checkbox with no onChange handler
@@ -519,14 +519,14 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 </ConsoleBlock>
 
-As the error message suggests, if you only wanted to [specify the *initial* value,](#providing-an-initial-value-for-an-input) pass `defaultChecked` instead:
+এরর মেসেজটি যেমন বলছে, আপনি যদি শুধু [*প্রাথমিক* ভ্যালু নির্ধারণ করতে চান](#providing-an-initial-value-for-an-input), তবে এর বদলে `defaultChecked` পাস করুন:
 
 ```js
 // ✅ Good: uncontrolled checkbox with an initial value
 <input type="checkbox" defaultChecked={something} />
 ```
 
-If you want [to control this checkbox with a state variable,](#controlling-an-input-with-a-state-variable) specify an `onChange` handler:
+আপনি যদি [একটি স্টেট ভ্যারিয়েবল দিয়ে এই চেকবক্স নিয়ন্ত্রণ করতে চান](#controlling-an-input-with-a-state-variable), তবে একটি `onChange` হ্যান্ডলার দিন:
 
 ```js
 // ✅ Good: controlled checkbox with onChange
@@ -535,11 +535,11 @@ If you want [to control this checkbox with a state variable,](#controlling-an-in
 
 <Pitfall>
 
-You need to read `e.target.checked` rather than `e.target.value` for checkboxes.
+চেকবক্সের জন্য আপনাকে `e.target.value`-এর বদলে `e.target.checked` পড়তে হবে।
 
 </Pitfall>
 
-If the checkbox is intentionally read-only, add a `readOnly` prop to suppress the error:
+চেকবক্সটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -548,11 +548,11 @@ If the checkbox is intentionally read-only, add a `readOnly` prop to suppress th
 
 ---
 
-### My input caret jumps to the beginning on every keystroke {/*my-input-caret-jumps-to-the-beginning-on-every-keystroke*/}
+### প্রতিটি কী চাপলে আমার ইনপুটের কার্সর শুরুতে চলে যাচ্ছে {/*my-input-caret-jumps-to-the-beginning-on-every-keystroke*/}
 
-If you [control an input,](#controlling-an-input-with-a-state-variable) you must update its state variable to the input's value from the DOM during `onChange`.
+আপনি যদি [একটি ইনপুট নিয়ন্ত্রণ করেন](#controlling-an-input-with-a-state-variable), তবে `onChange` চলাকালে DOM থেকে পাওয়া ইনপুটের ভ্যালু দিয়ে অবশ্যই এর স্টেট ভ্যারিয়েবল আপডেট করতে হবে।
 
-You can't update it to something other than `e.target.value` (or `e.target.checked` for checkboxes):
+`e.target.value` (অথবা চেকবক্সের জন্য `e.target.checked`) ছাড়া অন্য কিছু দিয়ে আপনি এটি আপডেট করতে পারবেন না:
 
 ```js
 function handleChange(e) {
@@ -561,7 +561,7 @@ function handleChange(e) {
 }
 ```
 
-You also can't update it asynchronously:
+আপনি এটি অ্যাসিঙ্ক্রোনাসভাবেও আপডেট করতে পারবেন না:
 
 ```js
 function handleChange(e) {
@@ -572,7 +572,7 @@ function handleChange(e) {
 }
 ```
 
-To fix your code, update it synchronously to `e.target.value`:
+আপনার কোড ঠিক করতে `e.target.value` দিয়ে সিঙ্ক্রোনাসভাবে এটি আপডেট করুন:
 
 ```js
 function handleChange(e) {
@@ -581,17 +581,17 @@ function handleChange(e) {
 }
 ```
 
-If this doesn't fix the problem, it's possible that the input gets removed and re-added from the DOM on every keystroke. This can happen if you're accidentally [resetting state](/learn/preserving-and-resetting-state) on every re-render, for example if the input or one of its parents always receives a different `key` attribute, or if you nest component function definitions (which is not supported and causes the "inner" component to always be considered a different tree).
+এতেও সমস্যা না মিটলে এমন হতে পারে যে প্রতিটি কী চাপায় ইনপুটটি DOM থেকে সরে গিয়ে আবার যুক্ত হচ্ছে। আপনি যদি ভুলবশত প্রতিটি রি-রেন্ডারে [স্টেট রিসেট](/learn/preserving-and-resetting-state) করে ফেলেন, তবে এমনটা ঘটতে পারে—উদাহরণস্বরূপ, ইনপুট বা এর কোনো প্যারেন্ট প্রতিবার ভিন্ন `key` অ্যাট্রিবিউট পেলে, অথবা আপনি যদি কম্পোনেন্টের ভেতরে আরেকটি কম্পোনেন্ট ফাংশন ডিফাইন করেন (যা React সাপোর্ট করে না এবং এর ফলে ভেতরের কম্পোনেন্টটি সবসময় আলাদা ট্রি হিসেবে গণ্য হয়)।
 
 ---
 
-### I'm getting an error: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
+### আমি একটি এরর পাচ্ছি: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
 
 
-If you provide a `value` to the component, it must remain a string throughout its lifetime.
+আপনি কম্পোনেন্টে একটি `value` দিলে এর পুরো জীবদ্দশাজুড়ে সেটিকে অবশ্যই স্ট্রিং থাকতে হবে।
 
-You cannot pass `value={undefined}` first and later pass `value="some string"` because React won't know whether you want the component to be uncontrolled or controlled. A controlled component should always receive a string `value`, not `null` or `undefined`.
+আপনি প্রথমে `value={undefined}` এবং পরে `value="some string"` পাস করতে পারবেন না, কারণ React বুঝতে পারবে না আপনি কম্পোনেন্টটিকে অনিয়ন্ত্রিত না কি নিয়ন্ত্রিত রাখতে চান। একটি নিয়ন্ত্রিত কম্পোনেন্টে সবসময় স্ট্রিং `value` দিতে হয়, `null` বা `undefined` নয়।
 
-If your `value` is coming from an API or a state variable, it might be initialized to `null` or `undefined`. In that case, either set it to an empty string (`''`) initially, or pass `value={someValue ?? ''}` to ensure `value` is a string.
+আপনার `value` যদি কোনো API বা স্টেট ভ্যারিয়েবল থেকে আসে, তবে শুরুতে এটি `null` বা `undefined` থাকতে পারে। সেক্ষেত্রে শুরুতে এটিকে ফাঁকা স্ট্রিং (`''`) হিসেবে সেট করুন, অথবা `value` যেন স্ট্রিং হয় তা নিশ্চিত করতে `value={someValue ?? ''}` পাস করুন।
 
-Similarly, if you pass `checked` to a checkbox, ensure it's always a boolean.
+একইভাবে, কোনো চেকবক্সে `checked` পাস করলে নিশ্চিত করুন যে এটি সবসময় একটি বুলিয়ান।

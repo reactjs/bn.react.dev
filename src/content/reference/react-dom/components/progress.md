@@ -4,7 +4,7 @@ title: "<progress>"
 
 <Intro>
 
-The [built-in browser `<progress>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress) lets you render a progress indicator.
+[বিল্ট-ইন ব্রাউজার `<progress>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress) আপনাকে একটি প্রগ্রেস ইন্ডিকেটর রেন্ডার করতে দেয়।
 
 ```js
 <progress value={0.5} />
@@ -16,36 +16,36 @@ The [built-in browser `<progress>` component](https://developer.mozilla.org/en-U
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<progress>` {/*progress*/}
 
-To display a progress indicator, render the [built-in browser `<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress) component.
+একটি প্রগ্রেস ইন্ডিকেটর দেখাতে [বিল্ট-ইন ব্রাউজার `<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <progress value={0.5} />
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<progress>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<progress>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-Additionally, `<progress>` supports these props:
+অতিরিক্তভাবে, `<progress>` এই প্রপগুলো সাপোর্ট করে:
 
-* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress#max): A number. Specifies the maximum `value`. Defaults to `1`.
-* [`value`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress#value): A number between `0` and `max`, or `null` for indeterminate progress. Specifies how much was done.
+* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress#max): একটি সংখ্যা। সর্বোচ্চ `value` নির্ধারণ করে। ডিফল্টভাবে এর ভ্যালু `1`।
+* [`value`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress#value): `0` থেকে `max`-এর মধ্যে একটি সংখ্যা, অথবা অনির্দিষ্ট (indeterminate) প্রগ্রেসের জন্য `null`। কতটুকু কাজ সম্পন্ন হয়েছে তা নির্দেশ করে।
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Controlling a progress indicator {/*controlling-a-progress-indicator*/}
+### একটি প্রগ্রেস ইন্ডিকেটর নিয়ন্ত্রণ করা {/*controlling-a-progress-indicator*/}
 
-To display a progress indicator, render a `<progress>` component. You can pass a number `value` between `0` and the `max` value you specify. If you don't pass a `max` value, it will assumed to be `1` by default.
+একটি প্রগ্রেস ইন্ডিকেটর দেখাতে `<progress>` কম্পোনেন্ট রেন্ডার করুন। আপনি `0` এবং আপনার নির্ধারিত `max` ভ্যালুর মধ্যে যেকোনো সংখ্যা `value` হিসেবে পাস করতে পারেন। কোনো `max` ভ্যালু পাস না করলে এটি ডিফল্টভাবে `1` ধরে নেওয়া হয়।
 
-If the operation is not ongoing, pass `value={null}` to put the progress indicator into an indeterminate state.
+কাজটি যদি চলমান না থাকে, তবে প্রগ্রেস ইন্ডিকেটরকে অনির্দিষ্ট অবস্থায় রাখতে `value={null}` পাস করুন।
 
 <Sandpack>
 
