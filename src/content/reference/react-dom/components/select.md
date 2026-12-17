@@ -4,7 +4,7 @@ title: "<select>"
 
 <Intro>
 
-The [built-in browser `<select>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) lets you render a select box with options.
+[বিল্ট-ইন ব্রাউজার `<select>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) আপনাকে অপশনসহ একটি সিলেক্ট বক্স রেন্ডার করতে দেয়।
 
 ```js
 <select>
@@ -19,11 +19,11 @@ The [built-in browser `<select>` component](https://developer.mozilla.org/en-US/
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<select>` {/*select*/}
 
-To display a select box, render the [built-in browser `<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) component.
+একটি সিলেক্ট বক্স দেখাতে [বিল্ট-ইন ব্রাউজার `<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <select>
@@ -32,21 +32,21 @@ To display a select box, render the [built-in browser `<select>`](https://develo
 </select>
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<select>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<select>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-You can [make a select box controlled](#controlling-a-select-box-with-a-state-variable) by passing a `value` prop:
+একটি `value` প্রপ পাস করে আপনি [সিলেক্ট বক্সকে নিয়ন্ত্রিত (controlled) করতে পারেন](#controlling-a-select-box-with-a-state-variable):
 
-* `value`: A string (or an array of strings for [`multiple={true}`](#enabling-multiple-selection)). Controls which option is selected. Every value string match the `value` of some `<option>` nested inside the `<select>`.
+* `value`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। কোন অপশনটি নির্বাচিত আছে তা নিয়ন্ত্রণ করে। প্রতিটি ভ্যালু স্ট্রিং `<select>`-এর ভেতরে নেস্ট করা কোনো `<option>`-এর `value`-এর সাথে মিলতে হবে।
 
-When you pass `value`, you must also pass an `onChange` handler that updates the passed value.
+`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
 
-If your `<select>` is uncontrolled, you may pass the `defaultValue` prop instead:
+আপনার `<select>` যদি অনিয়ন্ত্রিত (uncontrolled) হয়, তবে এর বদলে `defaultValue` প্রপ পাস করতে পারেন:
 
-* `defaultValue`: A string (or an array of strings for [`multiple={true}`](#enabling-multiple-selection)). Specifies [the initially selected option.](#providing-an-initially-selected-option)
+* `defaultValue`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। [প্রাথমিকভাবে নির্বাচিত অপশনটি](#providing-an-initially-selected-option) নির্ধারণ করে।
 
 These `<select>` props are relevant both for uncontrolled and controlled select boxes:
 
