@@ -336,11 +336,11 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
+## সমস্যা সমাধান {/*troubleshooting*/}
 
-### My text area doesn't update when I type into it {/*my-text-area-doesnt-update-when-i-type-into-it*/}
+### আমি টাইপ করলে আমার টেক্সট এরিয়া আপডেট হচ্ছে না {/*my-text-area-doesnt-update-when-i-type-into-it*/}
 
-If you render a text area with `value` but no `onChange`, you will see an error in the console:
+আপনি যদি `onChange` ছাড়াই `value` দিয়ে একটি টেক্সট এরিয়া রেন্ডার করেন, তবে কনসোলে একটি এরর দেখতে পাবেন:
 
 ```js
 // 🔴 Bug: controlled text area with no onChange handler
@@ -353,21 +353,21 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 </ConsoleBlock>
 
-As the error message suggests, if you only wanted to [specify the *initial* value,](#providing-an-initial-value-for-a-text-area) pass `defaultValue` instead:
+এরর মেসেজটি যেমন বলছে, আপনি যদি শুধু [*প্রাথমিক* ভ্যালু নির্ধারণ করতে চান](#providing-an-initial-value-for-a-text-area), তবে এর বদলে `defaultValue` পাস করুন:
 
 ```js
 // ✅ Good: uncontrolled text area with an initial value
 <textarea defaultValue={something} />
 ```
 
-If you want [to control this text area with a state variable,](#controlling-a-text-area-with-a-state-variable) specify an `onChange` handler:
+আপনি যদি [একটি স্টেট ভ্যারিয়েবল দিয়ে এই টেক্সট এরিয়া নিয়ন্ত্রণ করতে চান](#controlling-a-text-area-with-a-state-variable), তবে একটি `onChange` হ্যান্ডলার দিন:
 
 ```js
 // ✅ Good: controlled text area with onChange
 <textarea value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-If the value is intentionally read-only, add a `readOnly` prop to suppress the error:
+ভ্যালুটি যদি ইচ্ছাকৃতভাবে শুধু পড়ার জন্য (read-only) হয়ে থাকে, তবে এররটি বন্ধ করতে একটি `readOnly` প্রপ যোগ করুন:
 
 ```js
 // ✅ Good: readonly controlled text area without on change
