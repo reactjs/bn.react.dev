@@ -57,19 +57,19 @@ title: "<input>"
 * [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): একটি বুলিয়ান। `true` হলে ইনপুটটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
 * `children`: `<input>` চিলড্রেন গ্রহণ করে না।
 * [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): একটি স্ট্রিং। এই ইনপুটটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
-* [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string. Overrides the parent `<form action>` for `type="submit"` and `type="image"`.
-* [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): A string. Overrides the parent `<form enctype>` for `type="submit"` and `type="image"`.
-* [`formMethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formmethod): A string. Overrides the parent `<form method>` for `type="submit"` and `type="image"`.
-* [`formNoValidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formnovalidate): A string. Overrides the parent `<form noValidate>` for `type="submit"` and `type="image"`.
-* [`formTarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formtarget): A string. Overrides the parent `<form target>` for `type="submit"` and `type="image"`.
-* [`height`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#height): A string. Specifies the image height for `type="image"`.
-* [`list`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#list): A string. Specifies the `id` of the `<datalist>` with the autocomplete options.
-* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#max): A number. Specifies the maximum value of numerical and datetime inputs.
-* [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#maxlength): A number. Specifies the maximum length of text and other inputs.
-* [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#min): A number. Specifies the minimum value of numerical and datetime inputs.
-* [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): A number. Specifies the minimum length of text and other inputs.
-* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): A boolean. Specifies whether multiple values are allowed for `<type="file"` and `type="email"`.
-* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): A string. Specifies the name for this input that's [submitted with the form.](#reading-the-input-values-when-submitting-a-form)
+* [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form action>`-কে ওভাররাইড করে।
+* [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form enctype>`-কে ওভাররাইড করে।
+* [`formMethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formmethod): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form method>`-কে ওভাররাইড করে।
+* [`formNoValidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formnovalidate): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form noValidate>`-কে ওভাররাইড করে।
+* [`formTarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formtarget): একটি স্ট্রিং। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form target>`-কে ওভাররাইড করে।
+* [`height`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#height): একটি স্ট্রিং। `type="image"`-এর জন্য ইমেজের উচ্চতা নির্ধারণ করে।
+* [`list`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#list): একটি স্ট্রিং। অটোকমপ্লিট অপশনসহ `<datalist>`-এর `id` নির্ধারণ করে।
+* [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#max): একটি সংখ্যা। সংখ্যাসূচক ও তারিখ-সময় (datetime) ইনপুটের সর্বোচ্চ ভ্যালু নির্ধারণ করে।
+* [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#maxlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বোচ্চ দৈর্ঘ্য নির্ধারণ করে।
+* [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#min): একটি সংখ্যা। সংখ্যাসূচক ও তারিখ-সময় (datetime) ইনপুটের সর্বনিম্ন ভ্যালু নির্ধারণ করে।
+* [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): একটি সংখ্যা। টেক্সট ও অন্যান্য ইনপুটের সর্বনিম্ন দৈর্ঘ্য নির্ধারণ করে।
+* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): একটি বুলিয়ান। `<type="file"` এবং `type="email"`-এর জন্য একাধিক ভ্যালু অনুমোদিত কি না তা নির্ধারণ করে।
+* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): একটি স্ট্রিং। এই ইনপুটের নাম নির্ধারণ করে যা [ফর্মের সাথে সাবমিট হয়।](#reading-the-input-values-when-submitting-a-form)
 * `onChange`: An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Required for [controlled inputs.](#controlling-an-input-with-a-state-variable) Fires immediately when the input's value is changed by the user (for example, it fires on every keystroke). Behaves like the browser [`input` event.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event)
 * `onChangeCapture`: A version of `onChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
 * [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires immediately when the value is changed by the user. For historical reasons, in React it is idiomatic to use `onChange` instead which works similarly.
