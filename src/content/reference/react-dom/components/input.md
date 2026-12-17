@@ -4,7 +4,7 @@ title: "<input>"
 
 <Intro>
 
-The [built-in browser `<input>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) lets you render different kinds of form inputs.
+[বিল্ট-ইন ব্রাউজার `<input>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) আপনাকে বিভিন্ন ধরনের ফর্ম ইনপুট রেন্ডার করতে দেয়।
 
 ```js
 <input />
@@ -16,35 +16,35 @@ The [built-in browser `<input>` component](https://developer.mozilla.org/en-US/d
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<input>` {/*input*/}
 
-To display an input, render the [built-in browser `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) component.
+একটি ইনপুট দেখাতে [বিল্ট-ইন ব্রাউজার `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <input name="myInput" />
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<input>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<input>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string or function. Overrides the parent `<form action>` for `type="submit"` and `type="image"`. When a URL is passed to `action` the form will behave like a standard HTML form. When a function is passed to `formAction` the function will handle the form submission. See [`<form action>`](/reference/react-dom/components/form#props).
+- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): একটি স্ট্রিং অথবা ফাংশন। `type="submit"` এবং `type="image"`-এর জন্য প্যারেন্ট `<form action>`-কে ওভাররাইড করে। `action`-এ কোনো URL পাস করলে ফর্মটি স্ট্যান্ডার্ড HTML ফর্মের মতো আচরণ করবে। `formAction`-এ কোনো ফাংশন পাস করলে সেই ফাংশনটি ফর্ম সাবমিশন হ্যান্ডেল করবে। [`<form action>`](/reference/react-dom/components/form#props) দেখুন।
 
-You can [make an input controlled](#controlling-an-input-with-a-state-variable) by passing one of these props:
+নিচের প্রপগুলোর যেকোনো একটি পাস করে আপনি [একটি ইনপুটকে নিয়ন্ত্রিত (controlled) করতে পারেন](#controlling-an-input-with-a-state-variable):
 
-* [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): A boolean. For a checkbox input or a radio button, controls whether it is selected.
-* [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): A string. For a text input, controls its text. (For a radio button, specifies its form data.)
+* [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): একটি বুলিয়ান। চেকবক্স ইনপুট বা রেডিও বাটনের জন্য এটি নির্বাচিত কি না তা নিয়ন্ত্রণ করে।
+* [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য এর টেক্সট নিয়ন্ত্রণ করে। (রেডিও বাটনের ক্ষেত্রে এর ফর্ম ডেটা নির্ধারণ করে।)
 
-When you pass either of them, you must also pass an `onChange` handler that updates the passed value.
+এগুলোর যেকোনো একটি পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও পাস করতে হবে, যা পাস করা ভ্যালুটি আপডেট করবে।
 
-These `<input>` props are only relevant for uncontrolled inputs:
+`<input>`-এর এই প্রপগুলো কেবল অনিয়ন্ত্রিত (uncontrolled) ইনপুটের জন্য প্রযোজ্য:
 
-* [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): A boolean. Specifies [the initial value](#providing-an-initial-value-for-an-input) for `type="checkbox"` and `type="radio"` inputs.
-* [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): A string. Specifies [the initial value](#providing-an-initial-value-for-an-input) for a text input.
+* [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): একটি বুলিয়ান। `type="checkbox"` এবং `type="radio"` ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
+* [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
 
 These `<input>` props are relevant both for uncontrolled and controlled inputs:
 
