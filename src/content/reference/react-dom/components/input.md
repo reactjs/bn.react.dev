@@ -46,17 +46,17 @@ title: "<input>"
 * [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): একটি বুলিয়ান। `type="checkbox"` এবং `type="radio"` ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
 * [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): একটি স্ট্রিং। টেক্সট ইনপুটের জন্য [প্রাথমিক ভ্যালু](#providing-an-initial-value-for-an-input) নির্ধারণ করে।
 
-These `<input>` props are relevant both for uncontrolled and controlled inputs:
+`<input>`-এর এই প্রপগুলো অনিয়ন্ত্রিত ও নিয়ন্ত্রিত উভয় ধরনের ইনপুটের জন্যই প্রযোজ্য:
 
-* [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept): A string. Specifies which filetypes are accepted by a `type="file"` input.
-* [`alt`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#alt): A string. Specifies the alternative image text for a `type="image"` input.
-* [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): A string. Specifies the media (microphone, video, or camera) captured by a `type="file"` input.
-* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): A string. Specifies one of the possible [autocomplete behaviors.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values)
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): A boolean. If `true`, React will focus the element on mount.
-* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): A string. Specifies the form field name for the element's directionality.
-* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): A boolean. If `true`, the input will not be interactive and will appear dimmed.
-* `children`: `<input>` does not accept children.
-* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): A string. Specifies the `id` of the `<form>` this input belongs to. If omitted, it's the closest parent form.
+* [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept): একটি স্ট্রিং। `type="file"` ইনপুট কোন ধরনের ফাইল গ্রহণ করবে তা নির্ধারণ করে।
+* [`alt`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#alt): একটি স্ট্রিং। `type="image"` ইনপুটের জন্য বিকল্প ইমেজ টেক্সট নির্ধারণ করে।
+* [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): একটি স্ট্রিং। `type="file"` ইনপুট কোন মিডিয়া (মাইক্রোফোন, ভিডিও বা ক্যামেরা) ক্যাপচার করবে তা নির্ধারণ করে।
+* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): একটি স্ট্রিং। সম্ভাব্য [অটোকমপ্লিট আচরণগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) একটি নির্ধারণ করে।
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): একটি বুলিয়ান। `true` হলে মাউন্ট হওয়ার সময় React এলিমেন্টটিতে ফোকাস করবে।
+* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): একটি স্ট্রিং। এলিমেন্টের টেক্সটের দিকনির্দেশনার (directionality) জন্য ফর্ম ফিল্ডের নাম নির্ধারণ করে।
+* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): একটি বুলিয়ান। `true` হলে ইনপুটটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
+* `children`: `<input>` চিলড্রেন গ্রহণ করে না।
+* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): একটি স্ট্রিং। এই ইনপুটটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
 * [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string. Overrides the parent `<form action>` for `type="submit"` and `type="image"`.
 * [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): A string. Overrides the parent `<form enctype>` for `type="submit"` and `type="image"`.
 * [`formMethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formmethod): A string. Overrides the parent `<form method>` for `type="submit"` and `type="image"`.
