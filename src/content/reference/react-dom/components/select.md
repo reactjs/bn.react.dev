@@ -298,11 +298,11 @@ label { margin-bottom: 20px; }
 
 ---
 
-### Controlling a select box with a state variable {/*controlling-a-select-box-with-a-state-variable*/}
+### একটি স্টেট ভ্যারিয়েবল দিয়ে সিলেক্ট বক্স নিয়ন্ত্রণ করা {/*controlling-a-select-box-with-a-state-variable*/}
 
-A select box like `<select />` is *uncontrolled.* Even if you [pass an initially selected value](#providing-an-initially-selected-option) like `<select defaultValue="orange" />`, your JSX only specifies the initial value, not the value right now.
+`<select />`-এর মতো একটি সিলেক্ট বক্স *অনিয়ন্ত্রিত (uncontrolled)*। আপনি `<select defaultValue="orange" />`-এর মতো [প্রাথমিকভাবে নির্বাচিত ভ্যালু পাস করলেও](#providing-an-initially-selected-option), আপনার JSX কেবল শুরুর ভ্যালুটি নির্ধারণ করে, এই মুহূর্তের ভ্যালু নয়।
 
-**To render a _controlled_ select box, pass the `value` prop to it.** React will force the select box to always have the `value` you passed. Typically, you will control a select box by declaring a [state variable:](/reference/react/useState)
+**একটি _নিয়ন্ত্রিত (controlled)_ সিলেক্ট বক্স রেন্ডার করতে এতে `value` প্রপ পাস করুন।** React সিলেক্ট বক্সটিকে সবসময় আপনার পাস করা `value` ধরে রাখতে বাধ্য করবে। সাধারণত একটি [স্টেট ভ্যারিয়েবল](/reference/react/useState) ডিক্লেয়ার করে আপনি সিলেক্ট বক্স নিয়ন্ত্রণ করবেন:
 
 ```js {2,6,7}
 function FruitPicker() {
@@ -321,7 +321,7 @@ function FruitPicker() {
 }
 ```
 
-This is useful if you want to re-render some part of the UI in response to every selection.
+প্রতিটি নির্বাচনের প্রতিক্রিয়ায় UI-এর কোনো অংশ রি-রেন্ডার করতে চাইলে এটি কাজে আসে।
 
 <Sandpack>
 
@@ -377,8 +377,8 @@ select { margin-bottom: 10px; display: block; }
 
 <Pitfall>
 
-**If you pass `value` without `onChange`, it will be impossible to select an option.** When you control a select box by passing some `value` to it, you *force* it to always have the value you passed. So if you pass a state variable as a `value` but forget to update that state variable synchronously during the `onChange` event handler, React will revert the select box after every keystroke back to the `value` that you specified.
+**আপনি যদি `onChange` ছাড়া `value` পাস করেন, তবে কোনো অপশন নির্বাচন করা অসম্ভব হয়ে পড়বে।** কোনো `value` পাস করে যখন আপনি সিলেক্ট বক্স নিয়ন্ত্রণ করেন, তখন আপনি এটিকে সবসময় ওই ভ্যালু ধরে রাখতে *বাধ্য* করেন। তাই আপনি যদি কোনো স্টেট ভ্যারিয়েবলকে `value` হিসেবে পাস করেন কিন্তু `onChange` ইভেন্ট হ্যান্ডলারের ভেতরে সিঙ্ক্রোনাসভাবে সেই স্টেট ভ্যারিয়েবল আপডেট করতে ভুলে যান, তবে প্রতিটি পরিবর্তনের পর React সিলেক্ট বক্সটিকে আপনার নির্ধারিত `value`-এ ফিরিয়ে দেবে।
 
-Unlike in HTML, passing a `selected` attribute to an individual `<option>` is not supported.
+HTML-এর মতো নয়, আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
