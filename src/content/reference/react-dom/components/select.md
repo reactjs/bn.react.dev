@@ -188,9 +188,9 @@ HTML-এর মতো নয়, আলাদা কোনো `<option>`-এ `selec
 
 ---
 
-### Enabling multiple selection {/*enabling-multiple-selection*/}
+### একাধিক অপশন নির্বাচন চালু করা {/*enabling-multiple-selection*/}
 
-Pass `multiple={true}` to the `<select>` to let the user select multiple options. In that case, if you also specify `defaultValue` to choose the initially selected options, it must be an array.
+ব্যবহারকারীকে একাধিক অপশন নির্বাচনের সুযোগ দিতে `<select>`-এ `multiple={true}` পাস করুন। সেক্ষেত্রে প্রাথমিকভাবে নির্বাচিত অপশনগুলো ঠিক করতে আপনি যদি `defaultValue` উল্লেখ করেন, তবে সেটি অবশ্যই একটি অ্যারে হতে হবে।
 
 <Sandpack>
 
@@ -221,9 +221,9 @@ select { display: block; margin-top: 10px; width: 200px; }
 
 ---
 
-### Reading the select box value when submitting a form {/*reading-the-select-box-value-when-submitting-a-form*/}
+### ফর্ম সাবমিটের সময় সিলেক্ট বক্সের ভ্যালু পড়া {/*reading-the-select-box-value-when-submitting-a-form*/}
 
-Add a [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) around your select box with a [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) inside. It will call your `<form onSubmit>` event handler. By default, the browser will send the form data to the current URL and refresh the page. You can override that behavior by calling `e.preventDefault()`. Read the form data with [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData).
+আপনার সিলেক্ট বক্সের চারপাশে একটি [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) যোগ করুন এবং এর ভেতরে একটি [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) রাখুন। এটি আপনার `<form onSubmit>` ইভেন্ট হ্যান্ডলার কল করবে। ডিফল্টভাবে ব্রাউজার ফর্মের ডেটা বর্তমান URL-এ পাঠিয়ে পেইজটি রিফ্রেশ করে। আপনি `e.preventDefault()` কল করে সেই আচরণ বদলাতে পারেন। [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) দিয়ে ফর্মের ডেটা পড়ুন।
 <Sandpack>
 
 ```js
@@ -284,15 +284,15 @@ label { margin-bottom: 20px; }
 
 <Note>
 
-Give a `name` to your `<select>`, for example `<select name="selectedFruit" />`. The `name` you specified will be used as a key in the form data, for example `{ selectedFruit: "orange" }`.
+আপনার `<select>`-এ একটি `name` দিন, যেমন `<select name="selectedFruit" />`। আপনার দেওয়া `name`-টি ফর্ম ডেটায় কী (key) হিসেবে ব্যবহৃত হবে, উদাহরণস্বরূপ `{ selectedFruit: "orange" }`।
 
-If you use `<select multiple={true}>`, the [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) you'll read from the form will include each selected value as a separate name-value pair. Look closely at the console logs in the example above.
+আপনি `<select multiple={true}>` ব্যবহার করলে ফর্ম থেকে পড়া [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData)-এ প্রতিটি নির্বাচিত ভ্যালু আলাদা name-value জোড়া হিসেবে থাকবে। উপরের উদাহরণের কনসোল লগগুলো ভালোভাবে লক্ষ করুন।
 
 </Note>
 
 <Pitfall>
 
-By default, *any* `<button>` inside a `<form>` will submit it. This can be surprising! If you have your own custom `Button` React component, consider returning [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) instead of `<button>`. Then, to be explicit, use `<button type="submit">` for buttons that *are* supposed to submit the form.
+ডিফল্টভাবে একটি `<form>`-এর ভেতরের *যেকোনো* `<button>` ফর্মটি সাবমিট করে দেয়। এটি অপ্রত্যাশিত হতে পারে! আপনার নিজের কাস্টম `Button` React কম্পোনেন্ট থাকলে `<button>`-এর বদলে [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) রিটার্ন করার কথা বিবেচনা করুন। এরপর যে বাটনগুলো আসলেই ফর্ম সাবমিট করার কথা, সেগুলোর জন্য স্পষ্টভাবে `<button type="submit">` ব্যবহার করুন।
 
 </Pitfall>
 
