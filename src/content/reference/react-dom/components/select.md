@@ -64,7 +64,7 @@ title: "<select>"
 * [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। ফর্ম সাবমিটের সময় ইনপুট ভ্যালিডেশনে ব্যর্থ হলে ফায়ার হয়। বিল্ট-ইন `invalid` ইভেন্টের মতো নয়, React-এর `onInvalid` ইভেন্ট বাবল করে।
 * `onInvalidCapture`: `onInvalid`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
 * [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#required): একটি বুলিয়ান। `true` হলে ফর্ম সাবমিট করার জন্য অবশ্যই একটি ভ্যালু দিতে হবে।
-* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#size): একটি সংখ্যা। `multiple={true}` সিলেক্টের ক্ষেত্রে প্রাথমিকভাবে কতটি আইটেম দৃশ্যমান থাকবে তা নির্ধারণ করে।
+* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#size): একটি সংখ্যা। `multiple={true}` সিলেক্টের ক্ষেত্রে প্রাথমিকভাবে কতটি আইটেম দৃশ্যমান রাখা পছন্দনীয় তা নির্ধারণ করে।
 
 #### সতর্কতা {/*caveats*/}
 
