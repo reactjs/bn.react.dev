@@ -16,9 +16,9 @@ title: একটি React অ্যাপ তৈরি করা
 
 <Note>
 
-#### Full-stack framework এর জন্য সার্ভার লাগে না। {/*react-frameworks-do-not-require-a-server*/}
+#### Full-stack framework-এর জন্য সার্ভার লাগে না। {/*react-frameworks-do-not-require-a-server*/}
 
-এই পৃষ্ঠার সব framework ই client-side rendering ([CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR)), single-page অ্যাপ ([SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA)) এবং static-site generation ([SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG)) support করে। সার্ভার ছাড়াই এই অ্যাপগুলো [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN) বা static hosting service এ deploy করা যায়। এছাড়াও, এই framework গুলো দিয়ে আপনি চাইলে নির্দিষ্ট route অনুযায়ী server-side rendering যোগ করতে পারবেন, যখন আপনার কাজের জন্য সেটা যুক্তিযুক্ত হবে।
+এই পৃষ্ঠার সব framework-ই client-side rendering ([CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR)), single-page অ্যাপ ([SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA)) এবং static-site generation ([SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG)) support করে। সার্ভার ছাড়াই এই অ্যাপগুলো [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN) বা static hosting service-এ deploy করা যায়। এছাড়াও, এই framework-গুলো দিয়ে আপনি চাইলে নির্দিষ্ট route অনুযায়ী server-side rendering যোগ করতে পারবেন, যখন আপনার কাজের জন্য সেটা যুক্তিযুক্ত হবে।
 
 এর মানে হলো, আপনি একটি ক্লায়েন্ট-অনলি (client-only) অ্যাপ দিয়ে শুরু করতে পারবেন, আর পরে প্রয়োজন বদলে গেলে পুরো অ্যাপ আবার না লিখেই নির্দিষ্ট route-এ সার্ভারের ফিচার চালু করে নিতে পারবেন। আপনার framework-এ rendering strategy কনফিগার করার পদ্ধতি জানতে এর ডকুমেন্টেশন দেখুন।
 
@@ -26,13 +26,13 @@ title: একটি React অ্যাপ তৈরি করা
 
 ### Next.js (App Router) {/*nextjs-app-router*/}
 
-**[Next.js এর App Router](https://nextjs.org/docs) একটি React framework, যা full-stack React অ্যাপ বানানোর জন্য React এর architecture এর পুরোপুরি সুবিধা নেয়।**
+**[Next.js-এর App Router](https://nextjs.org/docs) একটি React framework, যা full-stack React অ্যাপ বানানোর জন্য React-এর architecture-এর পুরোপুরি সুবিধা নেয়।**
 
 <TerminalBlock>
 npx create-next-app@latest
 </TerminalBlock>
 
-Next.js এর রক্ষণাবেক্ষণ করে [Vercel](https://vercel.com/)। আপনি Node.js বা Docker container support করে এমন যেকোনো hosting provider এ, অথবা নিজের সার্ভারেও [একটি Next.js অ্যাপ deploy করতে পারেন](https://nextjs.org/docs/app/building-your-application/deploying)। Next.js [static export](https://nextjs.org/docs/app/building-your-application/deploying/static-exports) ও support করে, যার জন্য সার্ভার লাগে না।
+Next.js-এর রক্ষণাবেক্ষণ করে [Vercel](https://vercel.com/)। আপনি Node.js বা Docker container support করে এমন যেকোনো hosting provider-এ, অথবা নিজের সার্ভারেও [একটি Next.js অ্যাপ deploy করতে পারেন](https://nextjs.org/docs/app/building-your-application/deploying)। Next.js [static export](https://nextjs.org/docs/app/building-your-application/deploying/static-exports)-ও support করে, যার জন্য সার্ভার লাগে না।
 
 ### React Router (v7) {/*react-router-v7*/}
 
@@ -44,17 +44,17 @@ Next.js এর রক্ষণাবেক্ষণ করে [Vercel](https://v
 npx create-react-router@latest
 </TerminalBlock>
 
-React Router এর রক্ষণাবেক্ষণ করে [Shopify](https://www.shopify.com)।
+React Router-এর রক্ষণাবেক্ষণ করে [Shopify](https://www.shopify.com)।
 
 ### Expo (native অ্যাপের জন্য) {/*expo*/}
 
-**[Expo](https://expo.dev/) একটি React framework, যা দিয়ে সত্যিকারের native UI সহ universal Android, iOS ও ওয়েব অ্যাপ তৈরি করা যায়।** এটি [React Native](https://reactnative.dev/) এর জন্য একটি SDK দেয়, যা native অংশগুলো ব্যবহার করা সহজ করে তোলে। নতুন একটি Expo প্রজেক্ট তৈরি করতে এই কমান্ডটি চালান:
+**[Expo](https://expo.dev/) একটি React framework, যা দিয়ে সত্যিকারের native UI সহ universal Android, iOS ও ওয়েব অ্যাপ তৈরি করা যায়।** এটি [React Native](https://reactnative.dev/)-এর জন্য একটি SDK দেয়, যা native অংশগুলো ব্যবহার করা সহজ করে তোলে। নতুন একটি Expo প্রজেক্ট তৈরি করতে এই কমান্ডটি চালান:
 
 <TerminalBlock>
 npx create-expo-app@latest
 </TerminalBlock>
 
-আপনি যদি Expo তে নতুন হন, তাহলে [Expo টিউটোরিয়ালটি](https://docs.expo.dev/tutorial/introduction/) দেখে নিন।
+আপনি যদি Expo-তে নতুন হন, তাহলে [Expo টিউটোরিয়ালটি](https://docs.expo.dev/tutorial/introduction/) দেখে নিন।
 
 Expo-এর রক্ষণাবেক্ষণ করে [Expo (কোম্পানিটি)](https://expo.dev/about)। Expo দিয়ে বিনামূল্যেই অ্যাপ বানানো যায়, আর কোনো বাধা ছাড়াই আপনি Google ও Apple-এর app store-এ অ্যাপ জমা দিতে পারবেন। এছাড়াও Expo ঐচ্ছিক (opt-in) পেইড ক্লাউড সার্ভিসও দেয়।
 
@@ -63,21 +63,21 @@ Expo-এর রক্ষণাবেক্ষণ করে [Expo (কোম্�
 
 আমাদের full-stack React ভাবনার দিকে এগিয়ে যাচ্ছে এমন আরও কিছু নতুন framework রয়েছে:
 
-- [TanStack Start (Beta)](https://tanstack.com/start/): TanStack Start হলো TanStack Router দিয়ে চালিত একটি full-stack React framework। এটি Nitro ও Vite এর মতো tool ব্যবহার করে full-document SSR, streaming, server function, bundling সহ আরও অনেক কিছু দেয়।
+- [TanStack Start (Beta)](https://tanstack.com/start/): TanStack Start হলো TanStack Router দিয়ে চালিত একটি full-stack React framework। এটি Nitro ও Vite-এর মতো tool ব্যবহার করে full-document SSR, streaming, server function, bundling সহ আরও অনেক কিছু দেয়।
 - [RedwoodSDK](https://rwsdk.com/): Redwood হলো অনেক pre-installed package ও configuration সহ একটি full-stack React framework, যা full-stack ওয়েব অ্যাপ্লিকেশন বানানো সহজ করে তোলে।
 
 <DeepDive>
 
 #### React টিমের full-stack architecture ভাবনায় কোন ফিচারগুলো রয়েছে? {/*which-features-make-up-the-react-teams-full-stack-architecture-vision*/}
 
-Next.js এর App Router bundler অফিসিয়াল [React Server Components specification](https://github.com/reactjs/rfcs/blob/main/text/0188-server-components.md) পুরোপুরি বাস্তবায়ন করে। এর ফলে আপনি একটি React tree এর মধ্যেই build-time, server-only ও interactive কম্পোনেন্ট মেশাতে পারবেন।
+Next.js-এর App Router bundler অফিসিয়াল [React Server Components specification](https://github.com/reactjs/rfcs/blob/main/text/0188-server-components.md) পুরোপুরি বাস্তবায়ন করে। এর ফলে আপনি একটি React tree-এর মধ্যেই build-time, server-only ও interactive কম্পোনেন্ট মেশাতে পারবেন।
 
 উদাহরণস্বরূপ, আপনি একটি server-only React কম্পোনেন্টকে `async` ফাংশন হিসেবে লিখতে পারবেন, যা ডেটাবেস বা কোনো ফাইল থেকে ডেটা পড়ে। তারপর সেই ডেটা আপনার interactive কম্পোনেন্টগুলোতে পাঠিয়ে দিতে পারবেন:
 
 ```js
-// এই কম্পোনেন্টটি শুধু সার্ভারেই চলে (অথবা build এর সময়)।
+// এই কম্পোনেন্টটি শুধু সার্ভারেই চলে (অথবা build-এর সময়)।
 async function Talks({ confId }) {
-  // 1. আপনি সার্ভারে আছেন, তাই আপনার data layer এর সাথে কথা বলতে পারবেন। API endpoint এর দরকার নেই।
+  // 1. আপনি সার্ভারে আছেন, তাই আপনার data layer-এর সাথে কথা বলতে পারবেন। API endpoint-এর দরকার নেই।
   const talks = await db.Talks.findAll({ confId });
 
   // 2. যেকোনো পরিমাণ rendering logic যোগ করুন। এতে আপনার JavaScript bundle বড় হবে না।
@@ -88,7 +88,7 @@ async function Talks({ confId }) {
 }
 ```
 
-Next.js এর App Router [Suspense দিয়ে data fetching](/blog/2022/03/29/react-v18#suspense-in-data-frameworks) ও যুক্ত করে। এর ফলে আপনি আপনার UI এর বিভিন্ন অংশের জন্য সরাসরি React tree এর মধ্যেই loading state (যেমন একটি skeleton placeholder) নির্দিষ্ট করে দিতে পারবেন:
+Next.js-এর App Router [Suspense দিয়ে data fetching](/blog/2022/03/29/react-v18#suspense-in-data-frameworks)-ও যুক্ত করে। এর ফলে আপনি আপনার UI-এর বিভিন্ন অংশের জন্য সরাসরি React tree-এর মধ্যেই loading state (যেমন একটি skeleton placeholder) নির্দিষ্ট করে দিতে পারবেন:
 
 ```js
 <Suspense fallback={<TalksLoading />}>
