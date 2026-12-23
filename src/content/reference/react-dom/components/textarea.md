@@ -376,7 +376,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 ---
 
-### প্রতিটি কী চাপলে আমার টেক্সট এরিয়ার কার্সর শুরুতে চলে যাচ্ছে {/*my-text-area-caret-jumps-to-the-beginning-on-every-keystroke*/}
+### প্রতিবার কী চাপলে আমার টেক্সট এরিয়ার কার্সর শুরুতে চলে যাচ্ছে {/*my-text-area-caret-jumps-to-the-beginning-on-every-keystroke*/}
 
 আপনি যদি [একটি টেক্সট এরিয়া নিয়ন্ত্রণ করেন](#controlling-a-text-area-with-a-state-variable), তবে `onChange` চলাকালে DOM থেকে পাওয়া টেক্সট এরিয়ার ভ্যালু দিয়ে অবশ্যই এর স্টেট ভ্যারিয়েবল আপডেট করতে হবে।
 
