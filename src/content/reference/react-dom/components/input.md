@@ -53,7 +53,7 @@ title: "<input>"
 * [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): একটি স্ট্রিং। `type="file"` ইনপুট কোন মিডিয়া (মাইক্রোফোন, ভিডিও বা ক্যামেরা) ক্যাপচার করবে তা নির্ধারণ করে।
 * [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): একটি স্ট্রিং। সম্ভাব্য [অটোকমপ্লিট আচরণগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) একটি নির্ধারণ করে।
 * [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): একটি বুলিয়ান। `true` হলে মাউন্ট হওয়ার সময় React এলিমেন্টটিতে ফোকাস করবে।
-* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): একটি স্ট্রিং। এলিমেন্টের টেক্সটের দিকনির্দেশনার (directionality) জন্য ফর্ম ফিল্ডের নাম নির্ধারণ করে।
+* [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): একটি স্ট্রিং। এলিমেন্টের টেক্সটের দিকের (directionality) জন্য ফর্ম ফিল্ডের নাম নির্ধারণ করে।
 * [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): একটি বুলিয়ান। `true` হলে ইনপুটটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
 * `children`: `<input>` চিলড্রেন গ্রহণ করে না।
 * [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): একটি স্ট্রিং। এই ইনপুটটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
