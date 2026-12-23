@@ -8,11 +8,11 @@ title: একটি React অ্যাপ তৈরি করা
 
 </Intro>
 
-আপনার অ্যাপের এমন কিছু সীমাবদ্ধতা থাকতে পারে যেগুলো বিদ্যমান framework গুলো ভালোভাবে সামলাতে পারে না, আপনি নিজের framework নিজেই বানাতে পছন্দ করতে পারেন, অথবা শুধু একটি React অ্যাপের মূল বিষয়গুলো শিখতে চাইতে পারেন — সেক্ষেত্রে আপনি [শুরু থেকে একটি React অ্যাপ তৈরি করতে পারেন](/learn/build-a-react-app-from-scratch)।
+আপনার অ্যাপে যদি এমন কিছু সীমাবদ্ধতা থাকে যেগুলো বিদ্যমান framework-গুলো ভালোভাবে সামলাতে পারে না, কিংবা আপনি যদি নিজের framework নিজেই বানাতে চান, অথবা শুধু একটি React অ্যাপের মূল বিষয়গুলো শিখতে চান, তাহলে আপনি [শুরু থেকে একটি React অ্যাপ তৈরি করতে পারেন](/learn/build-a-react-app-from-scratch)।
 
 ## Full-stack framework {/*full-stack-frameworks*/}
 
-এই recommended framework গুলো production এ আপনার অ্যাপ deploy ও scale করার জন্য প্রয়োজনীয় সব ফিচারই support করে। এগুলোতে React এর সর্বশেষ ফিচারগুলো যুক্ত আছে এবং এরা React এর architecture এর সুবিধা নেয়।
+এই সুপারিশকৃত framework-গুলো production-এ আপনার অ্যাপ deploy ও scale করার জন্য প্রয়োজনীয় সব ফিচারই সাপোর্ট করে। এগুলোতে React-এর সর্বশেষ ফিচারগুলো যুক্ত আছে এবং এগুলো React-এর architecture-এর সুবিধা নেয়।
 
 <Note>
 
@@ -20,7 +20,7 @@ title: একটি React অ্যাপ তৈরি করা
 
 এই পৃষ্ঠার সব framework ই client-side rendering ([CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR)), single-page অ্যাপ ([SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA)) এবং static-site generation ([SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG)) support করে। সার্ভার ছাড়াই এই অ্যাপগুলো [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN) বা static hosting service এ deploy করা যায়। এছাড়াও, এই framework গুলো দিয়ে আপনি চাইলে নির্দিষ্ট route অনুযায়ী server-side rendering যোগ করতে পারবেন, যখন আপনার কাজের জন্য সেটা যুক্তিযুক্ত হবে।
 
-এর মানে হলো, আপনি শুধু client দিয়েই অ্যাপ শুরু করতে পারবেন, আর পরে প্রয়োজন বদলে গেলে পুরো অ্যাপ আবার না লিখেই নির্দিষ্ট route এ সার্ভারের ফিচার চালু করে নিতে পারবেন। Rendering strategy configure করার জন্য আপনার framework এর ডকুমেন্টেশন দেখুন।
+এর মানে হলো, আপনি একটি ক্লায়েন্ট-অনলি (client-only) অ্যাপ দিয়ে শুরু করতে পারবেন, আর পরে প্রয়োজন বদলে গেলে পুরো অ্যাপ আবার না লিখেই নির্দিষ্ট route-এ সার্ভারের ফিচার চালু করে নিতে পারবেন। আপনার framework-এ rendering strategy কনফিগার করার পদ্ধতি জানতে এর ডকুমেন্টেশন দেখুন।
 
 </Note>
 
@@ -36,7 +36,7 @@ Next.js এর রক্ষণাবেক্ষণ করে [Vercel](https://v
 
 ### React Router (v7) {/*react-router-v7*/}
 
-**[React Router](https://reactrouter.com/start/framework/installation) হলো React এর সবচেয়ে জনপ্রিয় routing library, আর Vite এর সাথে মিলিয়ে এটি দিয়ে একটি full-stack React framework তৈরি করা যায়**। এটি standard Web API গুলোর উপর জোর দেয় এবং বিভিন্ন JavaScript runtime ও platform এর জন্য [deploy করার জন্য তৈরি বেশ কিছু template](https://github.com/remix-run/react-router-templates) দেয়।
+**[React Router](https://reactrouter.com/start/framework/installation) হলো React-এর সবচেয়ে জনপ্রিয় routing library, আর Vite-এর সাথে মিলিয়ে এটি দিয়ে একটি full-stack React framework তৈরি করা যায়**। এটি স্ট্যান্ডার্ড Web API-গুলোর উপর জোর দেয় এবং বিভিন্ন জাভাস্ক্রিপ্ট runtime ও platform-এর জন্য [সরাসরি deploy করার উপযোগী বেশ কিছু template](https://github.com/remix-run/react-router-templates) দেয়।
 
 নতুন একটি React Router framework প্রজেক্ট তৈরি করতে এই কমান্ডটি চালান:
 
@@ -56,7 +56,7 @@ npx create-expo-app@latest
 
 আপনি যদি Expo তে নতুন হন, তাহলে [Expo টিউটোরিয়ালটি](https://docs.expo.dev/tutorial/introduction/) দেখে নিন।
 
-Expo এর রক্ষণাবেক্ষণ করে [Expo (কোম্পানিটি)](https://expo.dev/about)। Expo দিয়ে অ্যাপ বানানো ফ্রি, আর কোনো বাধা ছাড়াই আপনি Google ও Apple এর app store এ অ্যাপ জমা দিতে পারবেন। এছাড়াও Expo চাইলে নেওয়া যায় এমন paid cloud service ও দেয়।
+Expo-এর রক্ষণাবেক্ষণ করে [Expo (কোম্পানিটি)](https://expo.dev/about)। Expo দিয়ে বিনামূল্যেই অ্যাপ বানানো যায়, আর কোনো বাধা ছাড়াই আপনি Google ও Apple-এর app store-এ অ্যাপ জমা দিতে পারবেন। এছাড়াও Expo ঐচ্ছিক (opt-in) পেইড ক্লাউড সার্ভিসও দেয়।
 
 
 ## অন্যান্য framework {/*other-frameworks*/}
@@ -72,7 +72,7 @@ Expo এর রক্ষণাবেক্ষণ করে [Expo (কোম্�
 
 Next.js এর App Router bundler অফিসিয়াল [React Server Components specification](https://github.com/reactjs/rfcs/blob/main/text/0188-server-components.md) পুরোপুরি বাস্তবায়ন করে। এর ফলে আপনি একটি React tree এর মধ্যেই build-time, server-only ও interactive কম্পোনেন্ট মেশাতে পারবেন।
 
-উদাহরণস্বরূপ, আপনি একটি server-only React কম্পোনেন্টকে `async` function হিসেবে লিখতে পারবেন, যা database থেকে বা কোনো ফাইল থেকে পড়ে। তারপর সেই ডেটা আপনার interactive কম্পোনেন্টগুলোতে পাঠিয়ে দিতে পারবেন:
+উদাহরণস্বরূপ, আপনি একটি server-only React কম্পোনেন্টকে `async` ফাংশন হিসেবে লিখতে পারবেন, যা ডেটাবেস বা কোনো ফাইল থেকে ডেটা পড়ে। তারপর সেই ডেটা আপনার interactive কম্পোনেন্টগুলোতে পাঠিয়ে দিতে পারবেন:
 
 ```js
 // এই কম্পোনেন্টটি শুধু সার্ভারেই চলে (অথবা build এর সময়)।
@@ -96,18 +96,18 @@ Next.js এর App Router [Suspense দিয়ে data fetching](/blog/2022/03
 </Suspense>
 ```
 
-Server Components ও Suspense হলো React এর ফিচার, Next.js এর ফিচার নয়। তবে, framework পর্যায়ে এগুলো গ্রহণ করতে হলে সবার সম্মতি ও বেশ খানিকটা বাস্তবায়নের কাজ লাগে। এই মুহূর্তে Next.js এর App Router ই সবচেয়ে সম্পূর্ণ বাস্তবায়ন। React টিম bundler developer দের সাথে কাজ করছে, যাতে পরের প্রজন্মের framework গুলোতে এই ফিচারগুলো বাস্তবায়ন করা সহজ হয়।
+Server Components ও Suspense হলো React-এর ফিচার, Next.js-এর ফিচার নয়। তবে, framework পর্যায়ে এগুলো গ্রহণ করতে হলে সংশ্লিষ্ট framework নির্মাতাদের সমর্থন ও উল্লেখযোগ্য পরিমাণ বাস্তবায়নের কাজ লাগে। এই মুহূর্তে Next.js-এর App Router-ই সবচেয়ে সম্পূর্ণ বাস্তবায়ন। React টিম bundler ডেভেলপারদের সাথে কাজ করছে, যাতে পরবর্তী প্রজন্মের framework-গুলোতে এই ফিচারগুলো বাস্তবায়ন করা সহজ হয়।
 
 </DeepDive>
 
 ## শুরু থেকে তৈরি করুন {/*start-from-scratch*/}
 
-আপনার অ্যাপের এমন কিছু সীমাবদ্ধতা থাকতে পারে যেগুলো বিদ্যমান framework গুলো ভালোভাবে সামলাতে পারে না, আপনি নিজের framework নিজেই বানাতে পছন্দ করতে পারেন, অথবা শুধু একটি React অ্যাপের মূল বিষয়গুলো শিখতে চাইতে পারেন — শুরু থেকে একটি React প্রজেক্ট শুরু করার জন্য আরও কিছু বিকল্প রয়েছে।
+আপনার অ্যাপে যদি এমন কিছু সীমাবদ্ধতা থাকে যেগুলো বিদ্যমান framework-গুলো ভালোভাবে সামলাতে পারে না, কিংবা আপনি যদি নিজের framework নিজেই বানাতে চান, অথবা শুধু একটি React অ্যাপের মূল বিষয়গুলো শিখতে চান, তাহলে শুরু থেকে একটি React প্রজেক্ট তৈরি করার জন্য আরও কিছু বিকল্প রয়েছে।
 
-শুরু থেকে তৈরি করলে আপনি বেশি স্বাধীনতা পাবেন, তবে routing, data fetching ও অন্যান্য সাধারণ কাজের জন্য কোন tool ব্যবহার করবেন, সেই সিদ্ধান্তগুলো আপনাকেই নিতে হবে। এটা অনেকটা বিদ্যমান একটি framework ব্যবহার না করে নিজের framework নিজে বানানোর মতোই। [আমরা যেসব framework এর পরামর্শ দিই](#full-stack-frameworks), সেগুলোতে এই সমস্যাগুলোর সমাধান আগে থেকেই তৈরি থাকে।
+শুরু থেকে তৈরি করলে আপনি বেশি স্বাধীনতা পাবেন, তবে routing, data fetching ও অন্যান্য সাধারণ কাজের জন্য কোন টুল ব্যবহার করবেন, সেই সিদ্ধান্তগুলো আপনাকেই নিতে হবে। এটা অনেকটা বিদ্যমান একটি framework ব্যবহার না করে নিজের framework নিজে বানানোর মতোই। [আমরা যেসব framework-এর পরামর্শ দিই](#full-stack-frameworks), সেগুলোতে এই সমস্যাগুলোর বিল্ট-ইন সমাধান থাকে।
 
-আপনি যদি নিজের সমাধান নিজেই বানাতে চান, তাহলে [Vite](https://vite.dev/), [Parcel](https://parceljs.org/) বা [RSbuild](https://rsbuild.dev/) এর মতো একটি build tool দিয়ে নতুন React প্রজেক্ট সেট আপ করার নির্দেশনার জন্য আমাদের [শুরু থেকে একটি React অ্যাপ তৈরি করার](/learn/build-a-react-app-from-scratch) গাইডটি দেখুন।
+আপনি যদি নিজের সমাধান নিজেই বানাতে চান, তাহলে [Vite](https://vite.dev/), [Parcel](https://parceljs.org/) বা [RSbuild](https://rsbuild.dev/)-এর মতো একটি build tool দিয়ে নতুন React প্রজেক্ট সেটআপ করার নির্দেশনার জন্য আমাদের [শুরু থেকে একটি React অ্যাপ তৈরি করার](/learn/build-a-react-app-from-scratch) গাইডটি দেখুন।
 
 -----
 
-_আপনি যদি একজন framework লেখক হন এবং এই পৃষ্ঠায় আপনার framework টি যুক্ত করতে আগ্রহী হন, তাহলে [আমাদের জানান](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+)._
+_আপনি যদি কোনো framework-এর নির্মাতা হন এবং এই পৃষ্ঠায় আপনার framework-টি যুক্ত করতে আগ্রহী হন, তাহলে [আমাদের জানান](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+)।_
