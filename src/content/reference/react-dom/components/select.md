@@ -4,7 +4,7 @@ title: "<select>"
 
 <Intro>
 
-The [built-in browser `<select>` component](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) lets you render a select box with options.
+[বিল্ট-ইন ব্রাউজার `<select>` কম্পোনেন্ট](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) আপনাকে অপশনসহ একটি সিলেক্ট বক্স রেন্ডার করতে দেয়।
 
 ```js
 <select>
@@ -19,11 +19,11 @@ The [built-in browser `<select>` component](https://developer.mozilla.org/en-US/
 
 ---
 
-## Reference {/*reference*/}
+## রেফারেন্স {/*reference*/}
 
 ### `<select>` {/*select*/}
 
-To display a select box, render the [built-in browser `<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) component.
+একটি সিলেক্ট বক্স দেখাতে [বিল্ট-ইন ব্রাউজার `<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) কম্পোনেন্ট রেন্ডার করুন।
 
 ```js
 <select>
@@ -32,55 +32,55 @@ To display a select box, render the [built-in browser `<select>`](https://develo
 </select>
 ```
 
-[See more examples below.](#usage)
+[নিচে আরও উদাহরণ দেখুন।](#usage)
 
-#### Props {/*props*/}
+#### প্রপস {/*props*/}
 
-`<select>` supports all [common element props.](/reference/react-dom/components/common#common-props)
+`<select>` সকল [সাধারণ এলিমেন্ট প্রপ](/reference/react-dom/components/common#common-props) সাপোর্ট করে।
 
-You can [make a select box controlled](#controlling-a-select-box-with-a-state-variable) by passing a `value` prop:
+একটি `value` প্রপ পাস করে আপনি [সিলেক্ট বক্সকে নিয়ন্ত্রিত (controlled) করতে পারেন](#controlling-a-select-box-with-a-state-variable):
 
-* `value`: A string (or an array of strings for [`multiple={true}`](#enabling-multiple-selection)). Controls which option is selected. Every value string match the `value` of some `<option>` nested inside the `<select>`.
+* `value`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। কোন অপশনটি নির্বাচিত আছে তা নিয়ন্ত্রণ করে। প্রতিটি ভ্যালু স্ট্রিং `<select>`-এর ভেতরে নেস্ট করা কোনো `<option>`-এর `value`-এর সাথে মিলতে হবে।
 
-When you pass `value`, you must also pass an `onChange` handler that updates the passed value.
+`value` পাস করলে আপনাকে অবশ্যই একটি `onChange` হ্যান্ডলারও দিতে হবে, যা ওই ভ্যালুটি আপডেট করবে।
 
-If your `<select>` is uncontrolled, you may pass the `defaultValue` prop instead:
+আপনার `<select>` যদি অনিয়ন্ত্রিত (uncontrolled) হয়, তবে এর বদলে `defaultValue` প্রপ পাস করতে পারেন:
 
-* `defaultValue`: A string (or an array of strings for [`multiple={true}`](#enabling-multiple-selection)). Specifies [the initially selected option.](#providing-an-initially-selected-option)
+* `defaultValue`: একটি স্ট্রিং (অথবা [`multiple={true}`](#enabling-multiple-selection)-এর জন্য স্ট্রিংয়ের অ্যারে)। [প্রাথমিকভাবে নির্বাচিত অপশনটি](#providing-an-initially-selected-option) নির্ধারণ করে।
 
-These `<select>` props are relevant both for uncontrolled and controlled select boxes:
+`<select>`-এর এই প্রপগুলো অনিয়ন্ত্রিত ও নিয়ন্ত্রিত উভয় ধরনের সিলেক্ট বক্সের জন্যই প্রযোজ্য:
 
-* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autocomplete): A string. Specifies one of the possible [autocomplete behaviors.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values)
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autofocus): A boolean. If `true`, React will focus the element on mount.
-* `children`: `<select>` accepts [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option), [`<optgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/optgroup), and [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/datalist) components as children. You can also pass your own components as long as they eventually render one of the allowed components. If you pass your own components that eventually render `<option>` tags, each `<option>` you render must have a `value`.
-* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#disabled): A boolean. If `true`, the select box will not be interactive and will appear dimmed.
-* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#form): A string. Specifies the `id` of the `<form>` this select box belongs to. If omitted, it's the closest parent form.
-* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#multiple): A boolean. If `true`, the browser allows [multiple selection.](#enabling-multiple-selection)
-* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#name): A string. Specifies the name for this select box that's [submitted with the form.](#reading-the-select-box-value-when-submitting-a-form)
-* `onChange`: An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Required for [controlled select boxes.](#controlling-a-select-box-with-a-state-variable) Fires immediately when the user picks a different option. Behaves like the browser [`input` event.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event)
-* `onChangeCapture`: A version of `onChange` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires immediately when the value is changed by the user. For historical reasons, in React it is idiomatic to use `onChange` instead which works similarly.
-* `onInputCapture`: A version of `onInput` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): An [`Event` handler](/reference/react-dom/components/common#event-handler) function. Fires if an input fails validation on form submit. Unlike the built-in `invalid` event, the React `onInvalid` event bubbles.
-* `onInvalidCapture`: A version of `onInvalid` that fires in the [capture phase.](/learn/responding-to-events#capture-phase-events)
-* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#required): A boolean. If `true`, the value must be provided for the form to submit.
-* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#size): A number. For `multiple={true}` selects, specifies the preferred number of initially visible items.
+* [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autocomplete): একটি স্ট্রিং। সম্ভাব্য [অটোকমপ্লিট আচরণগুলোর](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) একটি নির্ধারণ করে।
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autofocus): একটি বুলিয়ান। `true` হলে মাউন্ট হওয়ার সময় React এলিমেন্টটিতে ফোকাস করবে।
+* `children`: `<select>` চিলড্রেন হিসেবে [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option), [`<optgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/optgroup), এবং [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/datalist) কম্পোনেন্ট গ্রহণ করে। আপনি নিজের তৈরি কম্পোনেন্টও পাস করতে পারেন, যদি সেগুলো শেষ পর্যন্ত অনুমোদিত কম্পোনেন্টগুলোর কোনো একটি রেন্ডার করে। আপনি যদি এমন নিজস্ব কম্পোনেন্ট পাস করেন যা শেষ পর্যন্ত `<option>` ট্যাগ রেন্ডার করে, তবে রেন্ডার করা প্রতিটি `<option>`-এ অবশ্যই একটি `value` থাকতে হবে।
+* [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#disabled): একটি বুলিয়ান। `true` হলে সিলেক্ট বক্সটি ইন্টারঅ্যাক্টিভ থাকবে না এবং অনুজ্জ্বল দেখাবে।
+* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#form): একটি স্ট্রিং। এই সিলেক্ট বক্সটি যে `<form>`-এর অংশ, তার `id` নির্ধারণ করে। উল্লেখ না থাকলে এটি নিকটতম প্যারেন্ট ফর্মকে নির্দেশ করে।
+* [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#multiple): একটি বুলিয়ান। `true` হলে ব্রাউজার [একাধিক অপশন নির্বাচনের](#enabling-multiple-selection) অনুমতি দেয়।
+* [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#name): একটি স্ট্রিং। এই সিলেক্ট বক্সের নাম নির্ধারণ করে যা [ফর্মের সাথে সাবমিট হয়।](#reading-the-select-box-value-when-submitting-a-form)
+* `onChange`: একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। [নিয়ন্ত্রিত সিলেক্ট বক্সের](#controlling-a-select-box-with-a-state-variable) জন্য বাধ্যতামূলক। ব্যবহারকারী ভিন্ন কোনো অপশন বেছে নিলেই সাথে সাথে ফায়ার হয়। এটি ব্রাউজারের [`input` ইভেন্টের](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) মতো আচরণ করে।
+* `onChangeCapture`: `onChange`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। ব্যবহারকারী ভ্যালু পরিবর্তন করলেই সাথে সাথে ফায়ার হয়। ঐতিহাসিক কারণে React-এ এর বদলে `onChange` ব্যবহার করাই প্রচলিত, যা একইভাবে কাজ করে।
+* `onInputCapture`: `onInput`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): একটি [`Event` হ্যান্ডলার](/reference/react-dom/components/common#event-handler) ফাংশন। ফর্ম সাবমিটের সময় ইনপুট ভ্যালিডেশনে ব্যর্থ হলে ফায়ার হয়। বিল্ট-ইন `invalid` ইভেন্টের মতো নয়, React-এর `onInvalid` ইভেন্ট বাবল করে।
+* `onInvalidCapture`: `onInvalid`-এর একটি ভার্সন যা [ক্যাপচার ফেজে](/learn/responding-to-events#capture-phase-events) ফায়ার হয়।
+* [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#required): একটি বুলিয়ান। `true` হলে ফর্ম সাবমিট করার জন্য অবশ্যই একটি ভ্যালু দিতে হবে।
+* [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#size): একটি সংখ্যা। `multiple={true}` সিলেক্টের ক্ষেত্রে প্রাথমিকভাবে কতটি আইটেম দৃশ্যমান রাখা পছন্দনীয় তা নির্ধারণ করে।
 
-#### Caveats {/*caveats*/}
+#### সতর্কতা {/*caveats*/}
 
-- Unlike in HTML, passing a `selected` attribute to `<option>` is not supported. Instead, use [`<select defaultValue>`](#providing-an-initially-selected-option) for uncontrolled select boxes and [`<select value>`](#controlling-a-select-box-with-a-state-variable) for controlled select boxes.
-- If a select box receives a `value` prop, it will be [treated as controlled.](#controlling-a-select-box-with-a-state-variable)
-- A select box can't be both controlled and uncontrolled at the same time.
-- A select box cannot switch between being controlled or uncontrolled over its lifetime.
-- Every controlled select box needs an `onChange` event handler that synchronously updates its backing value.
+- HTML-এর মতো নয়, React `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না। এর বদলে অনিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select defaultValue>`](#providing-an-initially-selected-option) এবং নিয়ন্ত্রিত সিলেক্ট বক্সের জন্য [`<select value>`](#controlling-a-select-box-with-a-state-variable) ব্যবহার করুন।
+- কোনো সিলেক্ট বক্সে `value` প্রপ পাস করা হলে সেটিকে [নিয়ন্ত্রিত হিসেবে গণ্য করা হবে।](#controlling-a-select-box-with-a-state-variable)
+- একটি সিলেক্ট বক্স একই সাথে নিয়ন্ত্রিত ও অনিয়ন্ত্রিত হতে পারে না।
+- একটি সিলেক্ট বক্স তার জীবদ্দশায় নিয়ন্ত্রিত থেকে অনিয়ন্ত্রিত বা অনিয়ন্ত্রিত থেকে নিয়ন্ত্রিত অবস্থায় বদলাতে পারে না।
+- প্রতিটি নিয়ন্ত্রিত সিলেক্ট বক্সের জন্য একটি `onChange` ইভেন্ট হ্যান্ডলার প্রয়োজন, যা সিঙ্ক্রোনাসভাবে এর মূল ভ্যালুটি আপডেট করে।
 
 ---
 
-## Usage {/*usage*/}
+## ব্যবহার {/*usage*/}
 
-### Displaying a select box with options {/*displaying-a-select-box-with-options*/}
+### অপশনসহ একটি সিলেক্ট বক্স দেখানো {/*displaying-a-select-box-with-options*/}
 
-Render a `<select>` with a list of `<option>` components inside to display a select box. Give each `<option>` a `value` representing the data to be submitted with the form.
+একটি সিলেক্ট বক্স দেখাতে ভেতরে `<option>` কম্পোনেন্টের তালিকা দিয়ে `<select>` রেন্ডার করুন। ফর্মের সাথে সাবমিট হওয়া ডেটা নির্দেশ করতে প্রতিটি `<option>`-এ একটি `value` দিন।
 
 <Sandpack>
 
@@ -107,11 +107,11 @@ select { margin: 5px; }
 
 ---
 
-### Providing a label for a select box {/*providing-a-label-for-a-select-box*/}
+### সিলেক্ট বক্সের জন্য লেবেল দেওয়া {/*providing-a-label-for-a-select-box*/}
 
-Typically, you will place every `<select>` inside a [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) tag. This tells the browser that this label is associated with that select box. When the user clicks the label, the browser will automatically focus the select box. It's also essential for accessibility: a screen reader will announce the label caption when the user focuses the select box.
+সাধারণত আপনি প্রতিটি `<select>`-কে একটি [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) ট্যাগের ভেতরে রাখবেন। এতে ব্রাউজার বুঝতে পারে যে এই লেবেলটি ওই সিলেক্ট বক্সের সাথে যুক্ত। ব্যবহারকারী লেবেলে ক্লিক করলে ব্রাউজার স্বয়ংক্রিয়ভাবে সিলেক্ট বক্সটিতে ফোকাস করবে। অ্যাক্সেসিবিলিটির জন্যও এটি জরুরি: ব্যবহারকারী সিলেক্ট বক্সে ফোকাস করলে স্ক্রিন রিডার লেবেলের লেখাটি পড়ে শোনাবে।
 
-If you can't nest `<select>` into a `<label>`, associate them by passing the same ID to `<select id>` and [`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) To avoid conflicts between multiple instances of one component, generate such an ID with [`useId`.](/reference/react/useId)
+আপনি যদি `<select>`-কে `<label>`-এর ভেতরে নেস্ট করতে না পারেন, তবে `<select id>` এবং [`<label htmlFor>`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor)-এ একই ID পাস করে সেগুলোকে যুক্ত করুন। একটি কম্পোনেন্টের একাধিক ইনস্ট্যান্সের মধ্যে সংঘাত এড়াতে [`useId`](/reference/react/useId) দিয়ে এমন ID তৈরি করুন।
 
 <Sandpack>
 
@@ -153,9 +153,9 @@ select { margin: 5px; }
 
 ---
 
-### Providing an initially selected option {/*providing-an-initially-selected-option*/}
+### প্রাথমিকভাবে নির্বাচিত অপশন নির্ধারণ করা {/*providing-an-initially-selected-option*/}
 
-By default, the browser will select the first `<option>` in the list. To select a different option by default, pass that `<option>`'s `value` as the `defaultValue` to the `<select>` element.
+ডিফল্টভাবে ব্রাউজার তালিকার প্রথম `<option>`-টি নির্বাচন করে। ডিফল্টভাবে ভিন্ন কোনো অপশন নির্বাচন করতে চাইলে সেই `<option>`-এর `value` `<select>` এলিমেন্টে `defaultValue` হিসেবে পাস করুন।
 
 <Sandpack>
 
@@ -182,15 +182,15 @@ select { margin: 5px; }
 
 <Pitfall>
 
-Unlike in HTML, passing a `selected` attribute to an individual `<option>` is not supported.
+HTML-এর মতো নয়, React আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
 
 ---
 
-### Enabling multiple selection {/*enabling-multiple-selection*/}
+### একাধিক অপশন নির্বাচন চালু করা {/*enabling-multiple-selection*/}
 
-Pass `multiple={true}` to the `<select>` to let the user select multiple options. In that case, if you also specify `defaultValue` to choose the initially selected options, it must be an array.
+ব্যবহারকারীকে একাধিক অপশন নির্বাচনের সুযোগ দিতে `<select>`-এ `multiple={true}` পাস করুন। সেক্ষেত্রে প্রাথমিকভাবে নির্বাচিত অপশনগুলো ঠিক করতে আপনি যদি `defaultValue` উল্লেখ করেন, তবে সেটি অবশ্যই একটি অ্যারে হতে হবে।
 
 <Sandpack>
 
@@ -221,9 +221,9 @@ select { display: block; margin-top: 10px; width: 200px; }
 
 ---
 
-### Reading the select box value when submitting a form {/*reading-the-select-box-value-when-submitting-a-form*/}
+### ফর্ম সাবমিটের সময় সিলেক্ট বক্সের ভ্যালু পড়া {/*reading-the-select-box-value-when-submitting-a-form*/}
 
-Add a [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) around your select box with a [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) inside. It will call your `<form onSubmit>` event handler. By default, the browser will send the form data to the current URL and refresh the page. You can override that behavior by calling `e.preventDefault()`. Read the form data with [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData).
+আপনার সিলেক্ট বক্সের চারপাশে একটি [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) যোগ করুন এবং এর ভেতরে একটি [`<button type="submit">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) রাখুন। এটি আপনার `<form onSubmit>` ইভেন্ট হ্যান্ডলার কল করবে। ডিফল্টভাবে ব্রাউজার ফর্মের ডেটা বর্তমান URL-এ পাঠিয়ে পেইজটি রিফ্রেশ করে। আপনি `e.preventDefault()` কল করে সেই আচরণ বদলাতে পারেন। [`new FormData(e.target)`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) দিয়ে ফর্মের ডেটা পড়ুন।
 <Sandpack>
 
 ```js
@@ -284,25 +284,25 @@ label { margin-bottom: 20px; }
 
 <Note>
 
-Give a `name` to your `<select>`, for example `<select name="selectedFruit" />`. The `name` you specified will be used as a key in the form data, for example `{ selectedFruit: "orange" }`.
+আপনার `<select>`-এ একটি `name` দিন, যেমন `<select name="selectedFruit" />`। আপনার দেওয়া `name`-টি ফর্ম ডেটায় কী (key) হিসেবে ব্যবহৃত হবে, উদাহরণস্বরূপ `{ selectedFruit: "orange" }`।
 
-If you use `<select multiple={true}>`, the [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) you'll read from the form will include each selected value as a separate name-value pair. Look closely at the console logs in the example above.
+আপনি `<select multiple={true}>` ব্যবহার করলে ফর্ম থেকে পড়া [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData)-এ প্রতিটি নির্বাচিত ভ্যালু আলাদা নাম-ভ্যালু (name-value) জোড়া হিসেবে থাকবে। উপরের উদাহরণের কনসোল লগগুলো ভালোভাবে লক্ষ করুন।
 
 </Note>
 
 <Pitfall>
 
-By default, *any* `<button>` inside a `<form>` will submit it. This can be surprising! If you have your own custom `Button` React component, consider returning [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) instead of `<button>`. Then, to be explicit, use `<button type="submit">` for buttons that *are* supposed to submit the form.
+ডিফল্টভাবে একটি `<form>`-এর ভেতরের *যেকোনো* `<button>` ফর্মটি সাবমিট করে দেয়। এটি অপ্রত্যাশিত হতে পারে! আপনার নিজের কাস্টম `Button` React কম্পোনেন্ট থাকলে `<button>`-এর বদলে [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) রিটার্ন করার কথা বিবেচনা করুন। এরপর যে বাটনগুলো আসলেই ফর্ম সাবমিট করার কথা, সেগুলোর জন্য স্পষ্টভাবে `<button type="submit">` ব্যবহার করুন।
 
 </Pitfall>
 
 ---
 
-### Controlling a select box with a state variable {/*controlling-a-select-box-with-a-state-variable*/}
+### একটি স্টেট ভ্যারিয়েবল দিয়ে সিলেক্ট বক্স নিয়ন্ত্রণ করা {/*controlling-a-select-box-with-a-state-variable*/}
 
-A select box like `<select />` is *uncontrolled.* Even if you [pass an initially selected value](#providing-an-initially-selected-option) like `<select defaultValue="orange" />`, your JSX only specifies the initial value, not the value right now.
+`<select />`-এর মতো একটি সিলেক্ট বক্স *অনিয়ন্ত্রিত (uncontrolled)*। আপনি `<select defaultValue="orange" />`-এর মতো [প্রাথমিকভাবে নির্বাচিত ভ্যালু পাস করলেও](#providing-an-initially-selected-option), আপনার JSX কেবল শুরুর ভ্যালুটি নির্ধারণ করে, এই মুহূর্তের ভ্যালু নয়।
 
-**To render a _controlled_ select box, pass the `value` prop to it.** React will force the select box to always have the `value` you passed. Typically, you will control a select box by declaring a [state variable:](/reference/react/useState)
+**একটি _নিয়ন্ত্রিত (controlled)_ সিলেক্ট বক্স রেন্ডার করতে এতে `value` প্রপ পাস করুন।** React সিলেক্ট বক্সটিকে সবসময় আপনার পাস করা `value` ধরে রাখতে বাধ্য করবে। সাধারণত একটি [স্টেট ভ্যারিয়েবল](/reference/react/useState) ডিক্লেয়ার করে আপনি সিলেক্ট বক্স নিয়ন্ত্রণ করবেন:
 
 ```js {2,6,7}
 function FruitPicker() {
@@ -321,7 +321,7 @@ function FruitPicker() {
 }
 ```
 
-This is useful if you want to re-render some part of the UI in response to every selection.
+প্রতিটি নির্বাচনের প্রতিক্রিয়ায় UI-এর কোনো অংশ রি-রেন্ডার করতে চাইলে এটি কাজে আসে।
 
 <Sandpack>
 
@@ -377,8 +377,8 @@ select { margin-bottom: 10px; display: block; }
 
 <Pitfall>
 
-**If you pass `value` without `onChange`, it will be impossible to select an option.** When you control a select box by passing some `value` to it, you *force* it to always have the value you passed. So if you pass a state variable as a `value` but forget to update that state variable synchronously during the `onChange` event handler, React will revert the select box after every keystroke back to the `value` that you specified.
+**আপনি যদি `onChange` ছাড়া `value` পাস করেন, তবে কোনো অপশন নির্বাচন করা অসম্ভব হয়ে পড়বে।** কোনো `value` পাস করে যখন আপনি সিলেক্ট বক্স নিয়ন্ত্রণ করেন, তখন আপনি এটিকে সবসময় ওই ভ্যালু ধরে রাখতে *বাধ্য* করেন। তাই আপনি যদি কোনো স্টেট ভ্যারিয়েবলকে `value` হিসেবে পাস করেন কিন্তু `onChange` ইভেন্ট হ্যান্ডলারের ভেতরে সিঙ্ক্রোনাসভাবে সেই স্টেট ভ্যারিয়েবল আপডেট করতে ভুলে যান, তবে প্রতিটি পরিবর্তনের পর React সিলেক্ট বক্সটিকে আপনার নির্ধারিত `value`-এ ফিরিয়ে দেবে।
 
-Unlike in HTML, passing a `selected` attribute to an individual `<option>` is not supported.
+HTML-এর মতো নয়, React আলাদা কোনো `<option>`-এ `selected` অ্যাট্রিবিউট পাস করা সাপোর্ট করে না।
 
 </Pitfall>
