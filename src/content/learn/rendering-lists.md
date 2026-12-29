@@ -1,24 +1,24 @@
 ---
-title: Rendering Lists
+title: তালিকা রেন্ডার করা
 ---
 
 <Intro>
 
-You will often want to display multiple similar components from a collection of data. You can use the [JavaScript array methods](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array#) to manipulate an array of data. On this page, you'll use [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) and [`map()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map) with React to filter and transform your array of data into an array of components.
+আপনি প্রায়ই ডেটার একটি সংগ্রহ থেকে একাধিক অনুরূপ কম্পোনেন্ট দেখাতে চাইবেন। ডেটার কোনো অ্যারে ম্যানিপুলেট করার জন্য আপনি [জাভাস্ক্রিপ্টের অ্যারে মেথডগুলো](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array#) ব্যবহার করতে পারেন। এই পেইজে আপনি React-এর সাথে [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) ও [`map()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map) ব্যবহার করে আপনার ডেটার অ্যারেকে ফিল্টার ও রূপান্তর করে কম্পোনেন্টের অ্যারেতে পরিণত করবেন।
 
 </Intro>
 
 <YouWillLearn>
 
-* How to render components from an array using JavaScript's `map()`
-* How to render only specific components using JavaScript's `filter()`
-* When and why to use React keys
+* জাভাস্ক্রিপ্টের `map()` ব্যবহার করে একটি অ্যারে থেকে কীভাবে কম্পোনেন্ট রেন্ডার করতে হয়
+* জাভাস্ক্রিপ্টের `filter()` ব্যবহার করে কীভাবে কেবল নির্দিষ্ট কম্পোনেন্টগুলো রেন্ডার করতে হয়
+* কখন এবং কেন React-এ `key` ব্যবহার করতে হয়
 
 </YouWillLearn>
 
-## Rendering data from arrays {/*rendering-data-from-arrays*/}
+## অ্যারে থেকে ডেটা রেন্ডার করা {/*rendering-data-from-arrays*/}
 
-Say that you have a list of content.
+ধরুন আপনার কাছে কনটেন্টের একটি তালিকা আছে।
 
 ```js
 <ul>
@@ -30,11 +30,11 @@ Say that you have a list of content.
 </ul>
 ```
 
-The only difference among those list items is their contents, their data. You will often need to show several instances of the same component using different data when building interfaces: from lists of comments to galleries of profile images. In these situations, you can store that data in JavaScript objects and arrays and use methods like [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) and [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) to render lists of components from them.
+এই তালিকা আইটেমগুলোর মধ্যে একমাত্র পার্থক্য হলো এদের কনটেন্ট, অর্থাৎ এদের ডেটা। ইন্টারফেস তৈরি করার সময় আপনাকে প্রায়ই ভিন্ন ভিন্ন ডেটা ব্যবহার করে একই কম্পোনেন্টের একাধিক ইনস্ট্যান্স দেখাতে হয়: কমেন্টের তালিকা থেকে শুরু করে প্রোফাইল ছবির গ্যালারি পর্যন্ত। এমন পরিস্থিতিতে আপনি সেই ডেটা জাভাস্ক্রিপ্ট অবজেক্ট ও অ্যারেতে সংরক্ষণ করতে পারেন এবং সেগুলো থেকে কম্পোনেন্টের তালিকা রেন্ডার করতে [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) ও [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)-এর মতো মেথড ব্যবহার করতে পারেন।
 
-Here’s a short example of how to generate a list of items from an array:
+একটি অ্যারে থেকে আইটেমের তালিকা তৈরি করার একটি ছোট উদাহরণ নিচে দেওয়া হলো:
 
-1. **Move** the data into an array:
+1. ডেটাগুলোকে একটি অ্যারেতে **সরিয়ে নিন**:
 
 ```js
 const people = [
@@ -46,19 +46,19 @@ const people = [
 ];
 ```
 
-2. **Map** the `people` members into a new array of JSX nodes, `listItems`:
+2. `people` অ্যারের সদস্যগুলোকে **ম্যাপ (`map`)** করে JSX নোডের একটি নতুন অ্যারে `listItems`-এ রূপান্তর করুন:
 
 ```js
 const listItems = people.map(person => <li>{person}</li>);
 ```
 
-3. **Return** `listItems` from your component wrapped in a `<ul>`:
+3. আপনার কম্পোনেন্ট থেকে `listItems`-কে একটি `<ul>`-এর ভেতরে মুড়ে **রিটার্ন** করুন:
 
 ```js
 return <ul>{listItems}</ul>;
 ```
 
-Here is the result:
+এখানে ফলাফলটি দেখুন:
 
 <Sandpack>
 
@@ -85,7 +85,7 @@ li { margin-bottom: 10px; }
 
 </Sandpack>
 
-Notice the sandbox above displays a console error:
+খেয়াল করুন, উপরের স্যান্ডবক্সটি কনসোলে একটি এরর দেখাচ্ছে:
 
 <ConsoleBlock level="error">
 
@@ -93,11 +93,11 @@ Warning: Each child in a list should have a unique "key" prop.
 
 </ConsoleBlock>
 
-You'll learn how to fix this error later on this page. Before we get to that, let's add some structure to your data.
+এই পেইজের পরের দিকে আপনি এই এররটি কীভাবে ঠিক করতে হয় তা শিখবেন। সেখানে যাওয়ার আগে চলুন আপনার ডেটাকে কিছুটা গুছিয়ে নিই।
 
-## Filtering arrays of items {/*filtering-arrays-of-items*/}
+## আইটেমের অ্যারে ফিল্টার করা {/*filtering-arrays-of-items*/}
 
-This data can be structured even more.
+এই ডেটাকে আরও সুন্দরভাবে গঠন করা যায়।
 
 ```js
 const people = [{
@@ -123,11 +123,11 @@ const people = [{
 }];
 ```
 
-Let's say you want a way to only show people whose profession is `'chemist'`. You can use JavaScript's `filter()` method to return just those people. This method takes an array of items, passes them through a “test” (a function that returns `true` or `false`), and returns a new array of only those items that passed the test (returned `true`).
+ধরুন আপনি কেবল সেই ব্যক্তিদেরই দেখাতে চান যাদের পেশা `'chemist'`। কেবল সেই ব্যক্তিদের রিটার্ন করতে আপনি জাভাস্ক্রিপ্টের `filter()` মেথড ব্যবহার করতে পারেন। এই মেথডটি আইটেমের একটি অ্যারে নেয়, সেগুলোকে একটি "টেস্ট"-এর (এমন একটি ফাংশন যা `true` বা `false` রিটার্ন করে) মধ্য দিয়ে পাঠায়, এবং কেবল যে আইটেমগুলো টেস্টে উত্তীর্ণ হয়েছে (`true` রিটার্ন করেছে) সেগুলো নিয়ে একটি নতুন অ্যারে রিটার্ন করে।
 
-You only want the items where `profession` is `'chemist'`. The "test" function for this looks like `(person) => person.profession === 'chemist'`. Here's how to put it together:
+আপনি কেবল সেই আইটেমগুলো চান যেখানে `profession` হলো `'chemist'`। এর জন্য "টেস্ট" ফাংশনটি দেখতে এমন হবে: `(person) => person.profession === 'chemist'`। চলুন দেখি কীভাবে এটি একসাথে সাজাতে হয়:
 
-1. **Create** a new array of just “chemist” people, `chemists`, by calling `filter()` on the `people` filtering by `person.profession === 'chemist'`:
+1. `people` অ্যারের উপর `person.profession === 'chemist'` দিয়ে `filter()` কল করে কেবল "chemist" ব্যক্তিদের নিয়ে `chemists` নামে একটি নতুন অ্যারে **তৈরি করুন**:
 
 ```js
 const chemists = people.filter(person =>
@@ -135,7 +135,7 @@ const chemists = people.filter(person =>
 );
 ```
 
-2. Now **map** over `chemists`:
+2. এবার `chemists`-এর উপর **ম্যাপ (`map`)** করুন:
 
 ```js {1,13}
 const listItems = chemists.map(person =>
@@ -153,7 +153,7 @@ const listItems = chemists.map(person =>
 );
 ```
 
-3. Lastly, **return** the `listItems` from your component:
+3. সবশেষে, আপনার কম্পোনেন্ট থেকে `listItems` **রিটার্ন করুন**:
 
 ```js
 return <ul>{listItems}</ul>;
@@ -246,29 +246,29 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <Pitfall>
 
-Arrow functions implicitly return the expression right after `=>`, so you didn't need a `return` statement:
+অ্যারো ফাংশন `=>`-এর ঠিক পরের এক্সপ্রেশনটি স্বয়ংক্রিয়ভাবে (implicitly) রিটার্ন করে, তাই এখানে আপনার আলাদা করে `return` স্টেটমেন্ট লেখার প্রয়োজন হয়নি:
 
 ```js
 const listItems = chemists.map(person =>
-  <li>...</li> // Implicit return!
+  <li>...</li> // ইমপ্লিসিট রিটার্ন!
 );
 ```
 
-However, **you must write `return` explicitly if your `=>` is followed by a `{` curly brace!**
+তবে, **আপনার `=>`-এর পরে যদি `{` কার্লি ব্রেস থাকে, তবে আপনাকে অবশ্যই স্পষ্টভাবে `return` লিখতে হবে!**
 
 ```js
-const listItems = chemists.map(person => { // Curly brace
+const listItems = chemists.map(person => { // কার্লি ব্রেস
   return <li>...</li>;
 });
 ```
 
-Arrow functions containing `=> {` are said to have a ["block body".](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#function_body) They let you write more than a single line of code, but you *have to* write a `return` statement yourself. If you forget it, nothing gets returned!
+যে অ্যারো ফাংশনগুলোতে `=> {` থাকে, সেগুলোকে ["ব্লক বডি" (block body)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#function_body) বলা হয়। এগুলো আপনাকে এক লাইনের বেশি কোড লেখার সুযোগ দেয়, তবে আপনাকে নিজেই একটি `return` স্টেটমেন্ট লিখতে *হবে*। এটি লিখতে ভুলে গেলে কিছুই রিটার্ন হবে না!
 
 </Pitfall>
 
-## Keeping list items in order with `key` {/*keeping-list-items-in-order-with-key*/}
+## `key` দিয়ে তালিকার আইটেমগুলোর ক্রম ঠিক রাখা {/*keeping-list-items-in-order-with-key*/}
 
-Notice that all the sandboxes above show an error in the console:
+খেয়াল করুন, উপরের সবকটি স্যান্ডবক্সেই কনসোলে একটি এরর দেখাচ্ছে:
 
 <ConsoleBlock level="error">
 
@@ -276,7 +276,7 @@ Warning: Each child in a list should have a unique "key" prop.
 
 </ConsoleBlock>
 
-You need to give each array item a `key` -- a string or a number that uniquely identifies it among other items in that array:
+অ্যারের প্রতিটি আইটেমকে একটি `key` দিতে হবে—একটি স্ট্রিং বা সংখ্যা যা সেই অ্যারের অন্যান্য আইটেমের মধ্যে সেটিকে অনন্যভাবে শনাক্ত করে:
 
 ```js
 <li key={person.id}>...</li>
@@ -284,13 +284,13 @@ You need to give each array item a `key` -- a string or a number that uniquely i
 
 <Note>
 
-JSX elements directly inside a `map()` call always need keys!
+সরাসরি কোনো `map()` কলের ভেতরে থাকা JSX এলিমেন্টগুলোর জন্য সবসময়ই `key` প্রয়োজন!
 
 </Note>
 
-Keys tell React which array item each component corresponds to, so that it can match them up later. This becomes important if your array items can move (e.g. due to sorting), get inserted, or get deleted. A well-chosen `key` helps React infer what exactly has happened, and make the correct updates to the DOM tree.
+কোন কম্পোনেন্টটি অ্যারের কোন আইটেমের সাথে সম্পর্কিত তা `key` React-কে জানিয়ে দেয়, যাতে React পরে সেগুলোকে সঠিকভাবে মেলাতে পারে। আপনার অ্যারের আইটেমগুলো যদি স্থান পরিবর্তন করতে পারে (যেমন সর্টিংয়ের কারণে), নতুন আইটেম যুক্ত হতে পারে, বা কোনো আইটেম মুছে ফেলা হতে পারে, তবে এটি অত্যন্ত গুরুত্বপূর্ণ হয়ে ওঠে। সঠিকভাবে বেছে নেওয়া একটি `key` React-কে ঠিক কী ঘটেছে তা বুঝতে এবং DOM ট্রিতে সঠিক আপডেট করতে সাহায্য করে।
 
-Rather than generating keys on the fly, you should include them in your data:
+তাৎক্ষণিকভাবে `key` তৈরি না করে সেগুলোকে আপনার ডেটার ভেতরেই রাখা উচিত:
 
 <Sandpack>
 
@@ -318,31 +318,31 @@ export default function List() {
 
 ```js src/data.js active
 export const people = [{
-  id: 0, // Used in JSX as a key
+  id: 0, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Creola Katherine Johnson',
   profession: 'mathematician',
   accomplishment: 'spaceflight calculations',
   imageId: 'MK3eW3A'
 }, {
-  id: 1, // Used in JSX as a key
+  id: 1, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Mario José Molina-Pasquel Henríquez',
   profession: 'chemist',
   accomplishment: 'discovery of Arctic ozone hole',
   imageId: 'mynHUSa'
 }, {
-  id: 2, // Used in JSX as a key
+  id: 2, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Mohammad Abdus Salam',
   profession: 'physicist',
   accomplishment: 'electromagnetism theory',
   imageId: 'bE7W1ji'
 }, {
-  id: 3, // Used in JSX as a key
+  id: 3, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Percy Lavon Julian',
   profession: 'chemist',
   accomplishment: 'pioneering cortisone drugs, steroids and birth control pills',
   imageId: 'IOjWm71'
 }, {
-  id: 4, // Used in JSX as a key
+  id: 4, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Subrahmanyan Chandrasekhar',
   profession: 'astrophysicist',
   accomplishment: 'white dwarf star mass calculations',
@@ -376,11 +376,11 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <DeepDive>
 
-#### Displaying several DOM nodes for each list item {/*displaying-several-dom-nodes-for-each-list-item*/}
+#### প্রতিটি তালিকা আইটেমের জন্য একাধিক DOM নোড দেখানো {/*displaying-several-dom-nodes-for-each-list-item*/}
 
-What do you do when each item needs to render not one, but several DOM nodes?
+যখন প্রতিটি আইটেমকে একটি নয়, বরং একাধিক DOM নোড রেন্ডার করতে হয়, তখন আপনি কী করবেন?
 
-The short [`<>...</>` Fragment](/reference/react/Fragment) syntax won't let you pass a key, so you need to either group them into a single `<div>`, or use the slightly longer and [more explicit `<Fragment>` syntax:](/reference/react/Fragment#rendering-a-list-of-fragments)
+সংক্ষিপ্ত [`<>...</>` Fragment](/reference/react/Fragment) সিনট্যাক্সে আপনি `key` পাস করতে পারবেন না, তাই আপনাকে হয় সেগুলোকে একটি `<div>`-এর ভেতরে দলবদ্ধ করতে হবে, নাহয় কিছুটা বড় এবং [আরও স্পষ্ট `<Fragment>` সিনট্যাক্স ব্যবহার করতে হবে:](/reference/react/Fragment#rendering-a-list-of-fragments)
 
 ```js
 import { Fragment } from 'react';
@@ -395,46 +395,46 @@ const listItems = people.map(person =>
 );
 ```
 
-Fragments disappear from the DOM, so this will produce a flat list of `<h1>`, `<p>`, `<h1>`, `<p>`, and so on.
+Fragment DOM থেকে অদৃশ্য হয়ে যায়, ফলে এটি `<h1>`, `<p>`, `<h1>`, `<p>` ইত্যাদি নিয়ে একটি সমতল (flat) তালিকা তৈরি করবে।
 
 </DeepDive>
 
-### Where to get your `key` {/*where-to-get-your-key*/}
+### `key` কোথা থেকে পাবেন {/*where-to-get-your-key*/}
 
-Different sources of data provide different sources of keys:
+ডেটার বিভিন্ন উৎস থেকে ভিন্ন ভিন্নভাবে `key` পাওয়া যায়:
 
-* **Data from a database:** If your data is coming from a database, you can use the database keys/IDs, which are unique by nature.
-* **Locally generated data:** If your data is generated and persisted locally (e.g. notes in a note-taking app), use an incrementing counter, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID) or a package like [`uuid`](https://www.npmjs.com/package/uuid) when creating items.
+* **ডেটাবেস থেকে আসা ডেটা:** আপনার ডেটা যদি কোনো ডেটাবেস থেকে আসে, তবে আপনি ডেটাবেসের key বা ID ব্যবহার করতে পারেন, যেগুলো স্বভাবতই অনন্য হয়।
+* **স্থানীয়ভাবে তৈরি ডেটা:** আপনার ডেটা যদি স্থানীয়ভাবে তৈরি ও সংরক্ষণ করা হয় (যেমন নোট নেওয়ার অ্যাপে থাকা নোটগুলো), তবে আইটেম তৈরি করার সময় একটি ক্রমবর্ধমান কাউন্টার, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID), অথবা [`uuid`](https://www.npmjs.com/package/uuid)-এর মতো কোনো প্যাকেজ ব্যবহার করুন।
 
-### Rules of keys {/*rules-of-keys*/}
+### `key`-এর নিয়মাবলি {/*rules-of-keys*/}
 
-* **Keys must be unique among siblings.** However, it’s okay to use the same keys for JSX nodes in _different_ arrays.
-* **Keys must not change** or that defeats their purpose! Don't generate them while rendering.
+* **একই প্যারেন্টের অধীনে থাকা (sibling) আইটেমগুলোর মধ্যে `key` অবশ্যই অনন্য হতে হবে।** তবে _ভিন্ন_ অ্যারের JSX নোডগুলোর জন্য একই `key` ব্যবহার করায় কোনো সমস্যা নেই।
+* **`key` কখনো পরিবর্তন হওয়া যাবে না**, নাহলে এটির মূল উদ্দেশ্যই ব্যর্থ হয়ে যাবে! রেন্ডার করার সময় `key` তৈরি করবেন না।
 
-### Why does React need keys? {/*why-does-react-need-keys*/}
+### React-এর কেন `key` প্রয়োজন? {/*why-does-react-need-keys*/}
 
-Imagine that files on your desktop didn't have names. Instead, you'd refer to them by their order -- the first file, the second file, and so on. You could get used to it, but once you delete a file, it would get confusing. The second file would become the first file, the third file would be the second file, and so on.
+কল্পনা করুন আপনার ডেস্কটপের ফাইলগুলোর কোনো নাম নেই। এর বদলে আপনি সেগুলোকে তাদের ক্রম অনুযায়ী চেনেন—প্রথম ফাইল, দ্বিতীয় ফাইল, ইত্যাদি। এতে আপনি অভ্যস্ত হয়ে যেতে পারেন, কিন্তু কোনো একটি ফাইল মুছে ফেললেই বিভ্রান্তি তৈরি হবে। দ্বিতীয় ফাইলটি হয়ে যাবে প্রথম ফাইল, তৃতীয় ফাইলটি হয়ে যাবে দ্বিতীয় ফাইল, এভাবে চলতে থাকবে।
 
-File names in a folder and JSX keys in an array serve a similar purpose. They let us uniquely identify an item between its siblings. A well-chosen key provides more information than the position within the array. Even if the _position_ changes due to reordering, the `key` lets React identify the item throughout its lifetime.
+ফোল্ডারে থাকা ফাইলের নাম এবং অ্যারেতে থাকা JSX `key` একই উদ্দেশ্য পূরণ করে। এগুলো আমাদের একই স্তরের অন্যান্য আইটেমের মধ্যে একটি আইটেমকে অনন্যভাবে শনাক্ত করতে সাহায্য করে। সঠিকভাবে বেছে নেওয়া একটি `key` অ্যারের ভেতরে আইটেমটির অবস্থানের চেয়েও বেশি তথ্য দেয়। পুনর্বিন্যাসের কারণে আইটেমটির _অবস্থান_ বদলে গেলেও, `key`-এর মাধ্যমে React পুরো জীবনচক্র জুড়ে আইটেমটিকে চিনে রাখতে পারে।
 
 <Pitfall>
 
-You might be tempted to use an item's index in the array as its key. In fact, that's what React will use if you don't specify a `key` at all. But the order in which you render items will change over time if an item is inserted, deleted, or if the array gets reordered. Index as a key often leads to subtle and confusing bugs.
+কোনো আইটেমের অ্যারে ইনডেক্সকে `key` হিসেবে ব্যবহার করার লোভ হতে পারে। আসলে, আপনি কোনো `key` উল্লেখ না করলে React নিজেও সেটিই ব্যবহার করে। কিন্তু কোনো আইটেম যুক্ত করা হলে, মুছে ফেলা হলে, বা অ্যারেটি পুনর্বিন্যাস করা হলে সময়ের সাথে সাথে আইটেমগুলো রেন্ডার হওয়ার ক্রম বদলে যাবে। ইনডেক্সকে `key` হিসেবে ব্যবহার করলে প্রায়ই সূক্ষ্ম ও বিভ্রান্তিকর বাগ তৈরি হয়।
 
-Similarly, do not generate keys on the fly, e.g. with `key={Math.random()}`. This will cause keys to never match up between renders, leading to all your components and DOM being recreated every time. Not only is this slow, but it will also lose any user input inside the list items. Instead, use a stable ID based on the data.
+একইভাবে, তাৎক্ষণিকভাবে `key` তৈরি করবেন না, যেমন `key={Math.random()}` ব্যবহার করে। এর ফলে রেন্ডারগুলোর মধ্যে `key` কখনোই মিলবে না, এবং প্রতিবার আপনার সব কম্পোনেন্ট ও DOM নতুন করে তৈরি হবে। এটি শুধু ধীরগতিরই নয়, বরং তালিকার আইটেমগুলোর ভেতরে থাকা ব্যবহারকারীর যেকোনো ইনপুটও হারিয়ে যাবে। এর পরিবর্তে ডেটার উপর ভিত্তি করে একটি স্থায়ী ID ব্যবহার করুন।
 
-Note that your components won't receive `key` as a prop. It's only used as a hint by React itself. If your component needs an ID, you have to pass it as a separate prop: `<Profile key={id} userId={id} />`.
+খেয়াল রাখবেন, আপনার কম্পোনেন্টগুলো `key`-কে প্রপ হিসেবে পাবে না। এটি কেবল React-এর নিজের ব্যবহারের জন্য একটি ইঙ্গিত (hint) হিসেবে কাজ করে। আপনার কম্পোনেন্টের যদি কোনো ID-এর প্রয়োজন হয়, তবে সেটিকে আলাদা প্রপ হিসেবে পাস করতে হবে: `<Profile key={id} userId={id} />`।
 
 </Pitfall>
 
 <Recap>
 
-On this page you learned:
+এই পেইজে আপনি শিখেছেন:
 
-* How to move data out of components and into data structures like arrays and objects.
-* How to generate sets of similar components with JavaScript's `map()`.
-* How to create arrays of filtered items with JavaScript's `filter()`.
-* Why and how to set `key` on each component in a collection so React can keep track of each of them even if their position or data changes.
+* কীভাবে কম্পোনেন্টের বাইরে ডেটা সরিয়ে নিয়ে অ্যারে ও অবজেক্টের মতো ডেটা স্ট্রাকচারে রাখতে হয়।
+* জাভাস্ক্রিপ্টের `map()` ব্যবহার করে কীভাবে একই ধরনের কম্পোনেন্টের সেট তৈরি করতে হয়।
+* জাভাস্ক্রিপ্টের `filter()` ব্যবহার করে কীভাবে ফিল্টার করা আইটেমের অ্যারে তৈরি করতে হয়।
+* একটি সংগ্রহের প্রতিটি কম্পোনেন্টে কেন এবং কীভাবে `key` সেট করতে হয়, যাতে তাদের অবস্থান বা ডেটা বদলে গেলেও React প্রতিটি কম্পোনেন্টের হিসাব রাখতে পারে।
 
 </Recap>
 
@@ -442,11 +442,11 @@ On this page you learned:
 
 <Challenges>
 
-#### Splitting a list in two {/*splitting-a-list-in-two*/}
+#### একটি তালিকাকে দুই ভাগে ভাগ করা {/*splitting-a-list-in-two*/}
 
-This example shows a list of all people.
+এই উদাহরণটি সকল ব্যক্তির একটি তালিকা দেখায়।
 
-Change it to show two separate lists one after another: **Chemists** and **Everyone Else.** Like previously, you can determine whether a person is a chemist by checking if `person.profession === 'chemist'`.
+এটিকে এমনভাবে পরিবর্তন করুন যাতে পরপর দুটি আলাদা তালিকা দেখায়: **Chemists** এবং **Everyone Else**। আগের মতোই, `person.profession === 'chemist'` যাচাই করে আপনি নির্ধারণ করতে পারেন কোনো ব্যক্তি রসায়নবিদ (chemist) কি না।
 
 <Sandpack>
 
@@ -537,7 +537,7 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <Solution>
 
-You could use `filter()` twice, creating two separate arrays, and then `map` over both of them:
+আপনি দুবার `filter()` ব্যবহার করে দুটি আলাদা অ্যারে তৈরি করতে পারেন, এবং তারপর দুটির উপরেই `map` চালাতে পারেন:
 
 <Sandpack>
 
@@ -650,9 +650,9 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Sandpack>
 
-In this solution, the `map` calls are placed directly inline into the parent `<ul>` elements, but you could introduce variables for them if you find that more readable.
+এই সমাধানে `map` কলগুলো সরাসরি প্যারেন্ট `<ul>` এলিমেন্টের ভেতরে ইনলাইনে বসানো হয়েছে, তবে পড়তে বেশি সহজ মনে হলে আপনি এগুলোর জন্য ভ্যারিয়েবলও ব্যবহার করতে পারেন।
 
-There is still a bit duplication between the rendered lists. You can go further and extract the repetitive parts into a `<ListSection>` component:
+রেন্ডার করা তালিকা দুটির মধ্যে এখনো কিছুটা পুনরাবৃত্তি রয়েছে। আপনি আরও এক ধাপ এগিয়ে পুনরাবৃত্ত অংশগুলোকে `<ListSection>` নামে একটি আলাদা কম্পোনেন্টে সরিয়ে নিতে পারেন:
 
 <Sandpack>
 
@@ -764,9 +764,9 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Sandpack>
 
-A very attentive reader might notice that with two `filter` calls, we check each person's profession twice. Checking a property is very fast, so in this example it's fine. If your logic was more expensive than that, you could replace the `filter` calls with a loop that manually constructs the arrays and checks each person once.
+খুব মনোযোগী কোনো পাঠক হয়তো লক্ষ করবেন যে দুবার `filter` কল করার কারণে আমরা প্রতিটি ব্যক্তির পেশা দুবার করে যাচাই করছি। একটি প্রপার্টি যাচাই করা খুব দ্রুত কাজ করে, তাই এই উদাহরণে এতে কোনো সমস্যা নেই। আপনার লজিক যদি এর চেয়ে বেশি ব্যয়বহুল হতো, তবে আপনি `filter` কলের বদলে একটি লুপ ব্যবহার করে নিজেই অ্যারে দুটি তৈরি করতে পারতেন এবং প্রতিটি ব্যক্তিকে একবারই যাচাই করতেন।
 
-In fact, if `people` never change, you could move this code out of your component. From React's perspective, all that matters is that you give it an array of JSX nodes in the end. It doesn't care how you produce that array:
+বস্তুত, `people` যদি কখনো পরিবর্তন না হয়, তবে আপনি এই কোডটি কম্পোনেন্টের বাইরেও সরিয়ে নিতে পারেন। React-এর দৃষ্টিকোণ থেকে, শেষ পর্যন্ত আপনি সেটিকে JSX নোডের একটি অ্যারে দিচ্ছেন কি না সেটিই একমাত্র বিবেচ্য। আপনি কীভাবে সেই অ্যারেটি তৈরি করছেন তা নিয়ে React মাথা ঘামায় না:
 
 <Sandpack>
 
@@ -884,13 +884,13 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Solution>
 
-#### Nested lists in one component {/*nested-lists-in-one-component*/}
+#### একটি কম্পোনেন্টের ভেতরে নেস্টেড তালিকা {/*nested-lists-in-one-component*/}
 
-Make a list of recipes from this array! For each recipe in the array, display its name as an `<h2>` and list its ingredients in a `<ul>`.
+এই অ্যারেটি থেকে রেসিপির একটি তালিকা তৈরি করুন! অ্যারের প্রতিটি রেসিপির জন্য এর নামটি `<h2>`-এ দেখান এবং এর উপাদানগুলো (ingredients) একটি `<ul>`-এ তালিকাভুক্ত করুন।
 
 <Hint>
 
-This will require nesting two different `map` calls.
+এর জন্য দুটি ভিন্ন `map` কলকে নেস্ট করতে হবে।
 
 </Hint>
 
@@ -928,7 +928,7 @@ export const recipes = [{
 
 <Solution>
 
-Here is one way you could go about it:
+এটি করার একটি উপায় নিচে দেওয়া হলো:
 
 <Sandpack>
 
@@ -974,13 +974,13 @@ export const recipes = [{
 
 </Sandpack>
 
-Each of the `recipes` already includes an `id` field, so that's what the outer loop uses for its `key`. There is no ID you could use to loop over ingredients. However, it's reasonable to assume that the same ingredient won't be listed twice within the same recipe, so its name can serve as a `key`. Alternatively, you could change the data structure to add IDs, or use index as a `key` (with the caveat that you can't safely reorder ingredients).
+প্রতিটি `recipes` অবজেক্টে আগে থেকেই একটি `id` ফিল্ড রয়েছে, তাই বাইরের লুপটি সেটিকে `key` হিসেবে ব্যবহার করে। উপাদানগুলোর (ingredients) উপর লুপ চালানোর জন্য কোনো ID নেই। তবে এটি ধরে নেওয়া যুক্তিযুক্ত যে একই রেসিপির ভেতরে একই উপাদান দুবার তালিকাভুক্ত থাকবে না, তাই এর নামই `key` হিসেবে কাজ করতে পারে। বিকল্প হিসেবে, আপনি ডেটা স্ট্রাকচার পরিবর্তন করে ID যোগ করতে পারেন, অথবা ইনডেক্সকে `key` হিসেবে ব্যবহার করতে পারেন (এই সতর্কতাসহ যে তখন আপনি নিরাপদে উপাদানগুলোর ক্রম পরিবর্তন করতে পারবেন না)।
 
 </Solution>
 
-#### Extracting a list item component {/*extracting-a-list-item-component*/}
+#### একটি তালিকা আইটেম কম্পোনেন্ট আলাদা করা {/*extracting-a-list-item-component*/}
 
-This `RecipeList` component contains two nested `map` calls. To simplify it, extract a `Recipe` component from it which will accept `id`, `name`, and `ingredients` props. Where do you place the outer `key` and why?
+এই `RecipeList` কম্পোনেন্টে দুটি নেস্টেড `map` কল রয়েছে। এটি সহজ করার জন্য এর ভেতর থেকে একটি `Recipe` কম্পোনেন্ট আলাদা করুন যা `id`, `name`, ও `ingredients` প্রপস গ্রহণ করবে। বাইরের `key`-টি কোথায় বসাবেন এবং কেন?
 
 <Sandpack>
 
@@ -1028,7 +1028,7 @@ export const recipes = [{
 
 <Solution>
 
-You can copy-paste the JSX from the outer `map` into a new `Recipe` component and return that JSX. Then you can change `recipe.name` to `name`, `recipe.id` to `id`, and so on, and pass them as props to the `Recipe`:
+আপনি বাইরের `map` থেকে JSX কপি-পেস্ট করে একটি নতুন `Recipe` কম্পোনেন্টে নিয়ে গিয়ে সেই JSX রিটার্ন করতে পারেন। এরপর `recipe.name`-কে `name`, `recipe.id`-কে `id` ইত্যাদি পরিবর্তন করে সেগুলোকে `Recipe`-এ প্রপ হিসেবে পাস করতে পারেন:
 
 <Sandpack>
 
@@ -1080,15 +1080,15 @@ export const recipes = [{
 
 </Sandpack>
 
-Here, `<Recipe {...recipe} key={recipe.id} />` is a syntax shortcut saying "pass all properties of the `recipe` object as props to the `Recipe` component". You could also write each prop explicitly: `<Recipe id={recipe.id} name={recipe.name} ingredients={recipe.ingredients} key={recipe.id} />`.
+এখানে `<Recipe {...recipe} key={recipe.id} />` হলো একটি সিনট্যাক্স শর্টকাট, যার অর্থ "`recipe` অবজেক্টের সব প্রপার্টি `Recipe` কম্পোনেন্টে প্রপস হিসেবে পাস করো"। আপনি প্রতিটি প্রপ আলাদাভাবেও লিখতে পারেন: `<Recipe id={recipe.id} name={recipe.name} ingredients={recipe.ingredients} key={recipe.id} />`।
 
-**Note that the `key` is specified on the `<Recipe>` itself rather than on the root `<div>` returned from `Recipe`.** This is because this `key` is needed directly within the context of the surrounding array. Previously, you had an array of `<div>`s so each of them needed a `key`, but now you have an array of `<Recipe>`s. In other words, when you extract a component, don't forget to leave the `key` outside the JSX you copy and paste.
+**খেয়াল রাখবেন, `key`-টি `Recipe` থেকে রিটার্ন করা রুট `<div>`-এ না বসিয়ে সরাসরি `<Recipe>`-এর উপরেই বসানো হয়েছে।** এর কারণ হলো, এই `key`-টি সরাসরি এর চারপাশের অ্যারের প্রেক্ষাপটে প্রয়োজন। আগে আপনার কাছে `<div>`-এর একটি অ্যারে ছিল তাই সেগুলোর প্রতিটির একটি `key` প্রয়োজন ছিল, কিন্তু এখন আপনার কাছে `<Recipe>`-এর একটি অ্যারে রয়েছে। অন্য কথায়, যখন আপনি কোনো কম্পোনেন্ট আলাদা করেন, তখন কপি-পেস্ট করা JSX-এর বাইরেই `key`-টি রেখে দিতে ভুলবেন না।
 
 </Solution>
 
-#### List with a separator {/*list-with-a-separator*/}
+#### বিভাজকসহ (separator) তালিকা {/*list-with-a-separator*/}
 
-This example renders a famous haiku by Tachibana Hokushi, with each line wrapped in a `<p>` tag. Your job is to insert an `<hr />` separator between each paragraph. Your resulting structure should look like this:
+এই উদাহরণটি তাচিবানা হোকুশির (Tachibana Hokushi) একটি বিখ্যাত হাইকু রেন্ডার করে, যেখানে প্রতিটি লাইন একটি `<p>` ট্যাগে মোড়ানো আছে। আপনার কাজ হলো প্রতিটি অনুচ্ছেদের মাঝে একটি `<hr />` বিভাজক (separator) যোগ করা। আপনার চূড়ান্ত কাঠামোটি দেখতে এমন হওয়া উচিত:
 
 ```js
 <article>
@@ -1100,7 +1100,7 @@ This example renders a famous haiku by Tachibana Hokushi, with each line wrapped
 </article>
 ```
 
-A haiku only contains three lines, but your solution should work with any number of lines. Note that `<hr />` elements only appear *between* the `<p>` elements, not in the beginning or the end!
+একটি হাইকুতে মাত্র তিনটি লাইন থাকে, কিন্তু আপনার সমাধানটি যেকোনো সংখ্যক লাইনের জন্য কাজ করা উচিত। খেয়াল রাখবেন, `<hr />` এলিমেন্টগুলো কেবল `<p>` এলিমেন্টগুলোর *মাঝে* থাকবে, শুরুতে বা শেষে নয়!
 
 <Sandpack>
 
@@ -1143,17 +1143,17 @@ hr {
 
 </Sandpack>
 
-(This is a rare case where index as a key is acceptable because a poem's lines will never reorder.)
+(এটি এমন একটি বিরল ক্ষেত্র যেখানে ইনডেক্সকে `key` হিসেবে ব্যবহার করা গ্রহণযোগ্য, কারণ একটি কবিতার লাইনগুলোর ক্রম কখনো পরিবর্তন হবে না।)
 
 <Hint>
 
-You'll either need to convert `map` to a manual loop, or use a Fragment.
+আপনাকে হয় `map`-কে একটি ম্যানুয়াল লুপে রূপান্তর করতে হবে, নাহয় একটি Fragment ব্যবহার করতে হবে।
 
 </Hint>
 
 <Solution>
 
-You can write a manual loop, inserting `<hr />` and `<p>...</p>` into the output array as you go:
+আপনি একটি ম্যানুয়াল লুপ লিখে আউটপুট অ্যারেতে ধাপে ধাপে `<hr />` এবং `<p>...</p>` যুক্ত করতে পারেন:
 
 <Sandpack>
 
@@ -1169,7 +1169,7 @@ const poem = {
 export default function Poem() {
   let output = [];
 
-  // Fill the output array
+  // আউটপুট অ্যারেটি পূরণ করুন
   poem.lines.forEach((line, i) => {
     output.push(
       <hr key={i + '-separator'} />
@@ -1180,7 +1180,7 @@ export default function Poem() {
       </p>
     );
   });
-  // Remove the first <hr />
+  // প্রথম <hr /> সরিয়ে ফেলুন
   output.shift();
 
   return (
@@ -1208,9 +1208,9 @@ hr {
 
 </Sandpack>
 
-Using the original line index as a `key` doesn't work anymore because each separator and paragraph are now in the same array. However, you can give each of them a distinct key using a suffix, e.g. `key={i + '-text'}`.
+মূল লাইনের ইনডেক্সকে `key` হিসেবে ব্যবহার করলে এখন আর কাজ করবে না, কারণ প্রতিটি বিভাজক ও অনুচ্ছেদ এখন একই অ্যারেতে রয়েছে। তবে আপনি একটি সাফিক্স যোগ করে প্রতিটিকে আলাদা `key` দিতে পারেন, যেমন `key={i + '-text'}`।
 
-Alternatively, you could render a collection of Fragments which contain `<hr />` and `<p>...</p>`. However, the `<>...</>` shorthand syntax doesn't support passing keys, so you'd have to write `<Fragment>` explicitly:
+বিকল্প হিসেবে, আপনি `<hr />` ও `<p>...</p>` ধারণকারী একাধিক Fragment রেন্ডার করতে পারেন। তবে `<>...</>` সংক্ষিপ্ত সিনট্যাক্সটি `key` পাস করা সাপোর্ট করে না, তাই আপনাকে স্পষ্টভাবে `<Fragment>` লিখতে হবে:
 
 <Sandpack>
 
@@ -1256,7 +1256,7 @@ hr {
 
 </Sandpack>
 
-Remember, Fragments (often written as `<> </>`) let you group JSX nodes without adding extra `<div>`s!
+মনে রাখবেন, Fragment (প্রায়ই `<> </>` হিসেবে লেখা হয়) আপনাকে অতিরিক্ত `<div>` যোগ না করেই JSX নোডগুলোকে একসাথে দলবদ্ধ করতে দেয়!
 
 </Solution>
 

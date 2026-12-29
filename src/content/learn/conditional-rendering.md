@@ -1,24 +1,24 @@
 ---
-title: Conditional Rendering
+title: শর্তসাপেক্ষ রেন্ডারিং
 ---
 
 <Intro>
 
-Your components will often need to display different things depending on different conditions. In React, you can conditionally render JSX using JavaScript syntax like `if` statements, `&&`, and `? :` operators.
+আপনার কম্পোনেন্টগুলোকে প্রায়ই ভিন্ন ভিন্ন শর্তের উপর নির্ভর করে আলাদা আলাদা জিনিস দেখাতে হয়। React-এ আপনি `if` স্টেটমেন্ট, `&&`, এবং `? :` অপারেটরের মতো জাভাস্ক্রিপ্ট সিনট্যাক্স ব্যবহার করে শর্তসাপেক্ষে JSX রেন্ডার করতে পারেন।
 
 </Intro>
 
 <YouWillLearn>
 
-* How to return different JSX depending on a condition
-* How to conditionally include or exclude a piece of JSX
-* Common conditional syntax shortcuts you’ll encounter in React codebases
+* কোনো শর্তের উপর নির্ভর করে কীভাবে ভিন্ন JSX রিটার্ন করতে হয়
+* কীভাবে শর্তসাপেক্ষে JSX-এর কোনো অংশ অন্তর্ভুক্ত বা বাদ দিতে হয়
+* React কোডবেইজে সাধারণত ব্যবহৃত শর্তসাপেক্ষ সিনট্যাক্স শর্টকাটগুলো
 
 </YouWillLearn>
 
-## Conditionally returning JSX {/*conditionally-returning-jsx*/}
+## শর্তসাপেক্ষে JSX রিটার্ন করা {/*conditionally-returning-jsx*/}
 
-Let’s say you have a `PackingList` component rendering several `Item`s, which can be marked as packed or not:
+ধরুন আপনার একটি `PackingList` কম্পোনেন্ট আছে যা কয়েকটি `Item` রেন্ডার করে, যেগুলো প্যাক করা হয়েছে কি না তা চিহ্নিত করা যায়:
 
 <Sandpack>
 
@@ -52,9 +52,9 @@ export default function PackingList() {
 
 </Sandpack>
 
-Notice that some of the `Item` components have their `isPacked` prop set to `true` instead of `false`. You want to add a checkmark (✅) to packed items if `isPacked={true}`.
+খেয়াল করুন, কিছু `Item` কম্পোনেন্টের `isPacked` প্রপটি `false`-এর বদলে `true` সেট করা আছে। আপনি চান যে `isPacked={true}` হলে প্যাক করা আইটেমগুলোর সাথে একটি টিকচিহ্ন (✅) যোগ হোক।
 
-You can write this as an [`if`/`else` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) like so:
+আপনি এটিকে এভাবে একটি [`if`/`else` স্টেটমেন্ট](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) হিসেবে লিখতে পারেন:
 
 ```js
 if (isPacked) {
@@ -63,7 +63,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-If the `isPacked` prop is `true`, this code **returns a different JSX tree.** With this change, some of the items get a checkmark at the end:
+`isPacked` প্রপটি `true` হলে এই কোডটি **একটি ভিন্ন JSX ট্রি রিটার্ন করে।** এই পরিবর্তনের ফলে কিছু আইটেমের শেষে একটি টিকচিহ্ন যুক্ত হয়:
 
 <Sandpack>
 
@@ -100,13 +100,13 @@ export default function PackingList() {
 
 </Sandpack>
 
-Try editing what gets returned in either case, and see how the result changes!
+দুটি ক্ষেত্রে কী রিটার্ন হচ্ছে তা পরিবর্তন করে দেখুন, আর ফলাফল কীভাবে বদলায় তা লক্ষ করুন!
 
-Notice how you're creating branching logic with JavaScript's `if` and `return` statements. In React, control flow (like conditions) is handled by JavaScript.
+খেয়াল করুন কীভাবে আপনি জাভাস্ক্রিপ্টের `if` ও `return` স্টেটমেন্ট দিয়ে ব্রাঞ্চিং লজিক তৈরি করছেন। React-এ কন্ট্রোল ফ্লো (যেমন শর্ত) জাভাস্ক্রিপ্টের মাধ্যমেই নিয়ন্ত্রিত হয়।
 
-### Conditionally returning nothing with `null` {/*conditionally-returning-nothing-with-null*/}
+### `null` দিয়ে শর্তসাপেক্ষে কিছু রিটার্ন না করা {/*conditionally-returning-nothing-with-null*/}
 
-In some situations, you won't want to render anything at all. For example, say you don't want to show packed items at all. A component must return something. In this case, you can return `null`:
+কিছু পরিস্থিতিতে আপনি হয়তো একেবারেই কিছু রেন্ডার করতে চাইবেন না। উদাহরণস্বরূপ, ধরুন আপনি প্যাক করা আইটেমগুলো মোটেও দেখাতে চান না। একটি কম্পোনেন্টকে অবশ্যই কিছু না কিছু রিটার্ন করতে হয়। সেক্ষেত্রে আপনি `null` রিটার্ন করতে পারেন:
 
 ```js
 if (isPacked) {
@@ -115,7 +115,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-If `isPacked` is true, the component will return nothing, `null`. Otherwise, it will return JSX to render.
+`isPacked` যদি true হয়, তবে কম্পোনেন্টটি কিছুই রিটার্ন করবে না—অর্থাৎ `null` রিটার্ন করবে। অন্যথায়, রেন্ডার করার জন্য JSX রিটার্ন করবে।
 
 <Sandpack>
 
@@ -152,23 +152,23 @@ export default function PackingList() {
 
 </Sandpack>
 
-In practice, returning `null` from a component isn't common because it might surprise a developer trying to render it. More often, you would conditionally include or exclude the component in the parent component's JSX. Here's how to do that!
+বাস্তবে, কোনো কম্পোনেন্ট থেকে `null` রিটার্ন করা খুব একটা প্রচলিত নয়, কারণ যে ডেভেলপার এটি রেন্ডার করার চেষ্টা করছেন তিনি এতে অবাক হতে পারেন। বরং বেশিরভাগ সময় আপনি প্যারেন্ট কম্পোনেন্টের JSX-এ শর্তসাপেক্ষে কম্পোনেন্টটি অন্তর্ভুক্ত বা বাদ দেবেন। চলুন দেখা যাক কীভাবে তা করতে হয়!
 
-## Conditionally including JSX {/*conditionally-including-jsx*/}
+## শর্তসাপেক্ষে JSX অন্তর্ভুক্ত করা {/*conditionally-including-jsx*/}
 
-In the previous example, you controlled which (if any!) JSX tree would be returned by the component. You may already have noticed some duplication in the render output:
+আগের উদাহরণে আপনি নিয়ন্ত্রণ করেছেন কম্পোনেন্টটি কোন JSX ট্রি (যদি আদৌ কোনোটি রিটার্ন করে!) রিটার্ন করবে। রেন্ডার আউটপুটে আপনি হয়তো ইতিমধ্যেই কিছু পুনরাবৃত্তি লক্ষ করেছেন:
 
 ```js
 <li className="item">{name} ✅</li>
 ```
 
-is very similar to
+এর সাথে নিচের লাইনটির অনেকটাই মিল রয়েছে:
 
 ```js
 <li className="item">{name}</li>
 ```
 
-Both of the conditional branches return `<li className="item">...</li>`:
+দুটি শর্তসাপেক্ষ শাখাই `<li className="item">...</li>` রিটার্ন করে:
 
 ```js
 if (isPacked) {
@@ -177,13 +177,13 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-While this duplication isn't harmful, it could make your code harder to maintain. What if you want to change the `className`? You'd have to do it in two places in your code! In such a situation, you could conditionally include a little JSX to make your code more [DRY.](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+এই পুনরাবৃত্তি ক্ষতিকর না হলেও এটি আপনার কোড রক্ষণাবেক্ষণ করা কঠিন করে তুলতে পারে। ধরুন আপনি `className` পরিবর্তন করতে চান—তখন কোডের দুটি জায়গায় তা বদলাতে হবে! এমন পরিস্থিতিতে আপনি কোডকে আরও [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) রাখতে শর্তসাপেক্ষে অল্প একটু JSX অন্তর্ভুক্ত করতে পারেন।
 
-### Conditional (ternary) operator (`? :`) {/*conditional-ternary-operator--*/}
+### শর্তসাপেক্ষ (টার্নারি) অপারেটর (`? :`) {/*conditional-ternary-operator--*/}
 
-JavaScript has a compact syntax for writing a conditional expression -- the [conditional operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) or "ternary operator".
+শর্তসাপেক্ষ এক্সপ্রেশন লেখার জন্য জাভাস্ক্রিপ্টে একটি সংক্ষিপ্ত সিনট্যাক্স রয়েছে—[শর্তসাপেক্ষ অপারেটর](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) বা "টার্নারি অপারেটর"।
 
-Instead of this:
+এটির পরিবর্তে:
 
 ```js
 if (isPacked) {
@@ -192,7 +192,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-You can write this:
+আপনি এটি লিখতে পারেন:
 
 ```js
 return (
@@ -202,17 +202,17 @@ return (
 );
 ```
 
-You can read it as *"if `isPacked` is true, then (`?`) render `name + ' ✅'`, otherwise (`:`) render `name`"*.
+আপনি এটি এভাবে পড়তে পারেন: *"যদি `isPacked` সত্য হয়, তাহলে (`?`) `name + ' ✅'` রেন্ডার করো, অন্যথায় (`:`) `name` রেন্ডার করো"*।
 
 <DeepDive>
 
-#### Are these two examples fully equivalent? {/*are-these-two-examples-fully-equivalent*/}
+#### এই দুটি উদাহরণ কি পুরোপুরি সমতুল্য? {/*are-these-two-examples-fully-equivalent*/}
 
-If you're coming from an object-oriented programming background, you might assume that the two examples above are subtly different because one of them may create two different "instances" of `<li>`. But JSX elements aren't "instances" because they don't hold any internal state and aren't real DOM nodes. They're lightweight descriptions, like blueprints. So these two examples, in fact, *are* completely equivalent. [Preserving and Resetting State](/learn/preserving-and-resetting-state) goes into detail about how this works.
+আপনি যদি অবজেক্ট-অরিয়েন্টেড প্রোগ্রামিং ব্যাকগ্রাউন্ড থেকে আসেন, তবে মনে হতে পারে উপরের দুটি উদাহরণের মধ্যে সূক্ষ্ম পার্থক্য আছে, কারণ একটিতে `<li>`-এর দুটি আলাদা "ইনস্ট্যান্স" তৈরি হতে পারে। কিন্তু JSX এলিমেন্টগুলো "ইনস্ট্যান্স" নয়, কারণ এগুলো কোনো অভ্যন্তরীণ স্টেট ধরে রাখে না এবং এগুলো আসল DOM নোড নয়। এগুলো ব্লুপ্রিন্টের মতো হালকা বিবরণ মাত্র। তাই এই দুটি উদাহরণ আসলে *পুরোপুরিই* সমতুল্য। এটি কীভাবে কাজ করে তা [স্টেট সংরক্ষণ এবং রিসেট করা](/learn/preserving-and-resetting-state) পেইজে বিস্তারিত আলোচনা করা হয়েছে।
 
 </DeepDive>
 
-Now let's say you want to wrap the completed item's text into another HTML tag, like `<del>` to strike it out. You can add even more newlines and parentheses so that it's easier to nest more JSX in each of the cases:
+এবার ধরুন, সম্পন্ন হওয়া আইটেমের টেক্সট কেটে দেওয়ার (strike out) জন্য আপনি সেটি আরেকটি HTML ট্যাগে, যেমন `<del>`-এর ভেতরে মুড়ে দিতে চান। প্রতিটি ক্ষেত্রে আরও JSX নেস্ট করা সহজ করতে আপনি আরও নিউলাইন ও প্রথম বন্ধনী (parentheses) যোগ করতে পারেন:
 
 <Sandpack>
 
@@ -256,11 +256,11 @@ export default function PackingList() {
 
 </Sandpack>
 
-This style works well for simple conditions, but use it in moderation. If your components get messy with too much nested conditional markup, consider extracting child components to clean things up. In React, markup is a part of your code, so you can use tools like variables and functions to tidy up complex expressions.
+সহজ শর্তের জন্য এই ধরনটি বেশ ভালো কাজ করে, তবে এটি পরিমিতভাবে ব্যবহার করুন। অতিরিক্ত নেস্টেড শর্তসাপেক্ষ মার্কআপের কারণে আপনার কম্পোনেন্টগুলো জটিল হয়ে পড়লে কোড পরিচ্ছন্ন রাখতে চাইল্ড কম্পোনেন্ট আলাদা করে নেওয়ার কথা বিবেচনা করুন। React-এ মার্কআপ আপনার কোডেরই অংশ, তাই জটিল এক্সপ্রেশন গুছিয়ে রাখতে আপনি ভ্যারিয়েবল ও ফাংশনের মতো টুল ব্যবহার করতে পারেন।
 
-### Logical AND operator (`&&`) {/*logical-and-operator-*/}
+### লজিক্যাল AND অপারেটর (`&&`) {/*logical-and-operator-*/}
 
-Another common shortcut you'll encounter is the [JavaScript logical AND (`&&`) operator.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND#:~:text=The%20logical%20AND%20(%20%26%26%20)%20operator,it%20returns%20a%20Boolean%20value.) Inside React components, it often comes up when you want to render some JSX when the condition is true, **or render nothing otherwise.** With `&&`, you could conditionally render the checkmark only if `isPacked` is `true`:
+আরেকটি প্রচলিত শর্টকাট যা আপনি প্রায়ই দেখবেন তা হলো [জাভাস্ক্রিপ্টের লজিক্যাল AND (`&&`) অপারেটর।](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND#:~:text=The%20logical%20AND%20(%20%26%26%20)%20operator,it%20returns%20a%20Boolean%20value.) React কম্পোনেন্টের ভেতরে এটি প্রায়ই ব্যবহৃত হয় যখন আপনি শর্তটি সত্য হলে কিছু JSX রেন্ডার করতে চান, **অথবা অন্যথায় কিছুই রেন্ডার করতে চান না।** `&&` ব্যবহার করে আপনি কেবল `isPacked` `true` হলেই শর্তসাপেক্ষে টিকচিহ্নটি রেন্ডার করতে পারেন:
 
 ```js
 return (
@@ -270,9 +270,9 @@ return (
 );
 ```
 
-You can read this as *"if `isPacked`, then (`&&`) render the checkmark, otherwise, render nothing"*.
+আপনি এটি এভাবে পড়তে পারেন: *"যদি `isPacked` সত্য হয়, তাহলে (`&&`) টিকচিহ্নটি রেন্ডার করো, অন্যথায় কিছুই রেন্ডার কোরো না"*।
 
-Here it is in action:
+চলুন এর প্রয়োগ দেখা যাক:
 
 <Sandpack>
 
@@ -310,30 +310,30 @@ export default function PackingList() {
 
 </Sandpack>
 
-A [JavaScript && expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) returns the value of its right side (in our case, the checkmark) if the left side (our condition) is `true`. But if the condition is `false`, the whole expression becomes `false`. React considers `false` as a "hole" in the JSX tree, just like `null` or `undefined`, and doesn't render anything in its place.
+একটি [জাভাস্ক্রিপ্ট && এক্সপ্রেশন](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) বাম পাশের অংশটি (আমাদের শর্ত) `true` হলে ডান পাশের ভ্যালুটি (আমাদের ক্ষেত্রে টিকচিহ্ন) রিটার্ন করে। কিন্তু শর্তটি `false` হলে পুরো এক্সপ্রেশনটিই `false` হয়ে যায়। React `null` বা `undefined`-এর মতো `false`-কেও JSX ট্রিতে একটি "ফাঁকা জায়গা" (hole) হিসেবে গণ্য করে এবং এর জায়গায় কিছুই রেন্ডার করে না।
 
 
 <Pitfall>
 
-**Don't put numbers on the left side of `&&`.**
+**`&&`-এর বাম পাশে সংখ্যা বসাবেন না।**
 
-To test the condition, JavaScript converts the left side to a boolean automatically. However, if the left side is `0`, then the whole expression gets that value (`0`), and React will happily render `0` rather than nothing.
+শর্ত যাচাই করার জন্য জাভাস্ক্রিপ্ট বাম পাশের অংশটিকে স্বয়ংক্রিয়ভাবে বুলিয়ানে রূপান্তর করে। তবে বাম পাশের ভ্যালু `0` হলে পুরো এক্সপ্রেশনটির ভ্যালুই `0` হয়ে যায়, আর React তখন কিছুই না দেখানোর বদলে নির্দ্বিধায় `0` রেন্ডার করে দেয়।
 
-For example, a common mistake is to write code like `messageCount && <p>New messages</p>`. It's easy to assume that it renders nothing when `messageCount` is `0`, but it really renders the `0` itself!
+উদাহরণস্বরূপ, একটি সাধারণ ভুল হলো `messageCount && <p>New messages</p>`-এর মতো কোড লেখা। সহজেই মনে হতে পারে যে `messageCount` `0` হলে এটি কিছুই রেন্ডার করবে না, কিন্তু এটি আসলে `0` সংখ্যাটিই রেন্ডার করে ফেলে!
 
-To fix it, make the left side a boolean: `messageCount > 0 && <p>New messages</p>`.
+এটি ঠিক করতে বাম পাশের অংশটিকে বুলিয়ান করে নিন: `messageCount > 0 && <p>New messages</p>`।
 
 </Pitfall>
 
-### Conditionally assigning JSX to a variable {/*conditionally-assigning-jsx-to-a-variable*/}
+### শর্তসাপেক্ষে একটি ভ্যারিয়েবলে JSX অ্যাসাইন করা {/*conditionally-assigning-jsx-to-a-variable*/}
 
-When the shortcuts get in the way of writing plain code, try using an `if` statement and a variable. You can reassign variables defined with [`let`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let), so start by providing the default content you want to display, the name:
+শর্টকাটগুলো যখন সহজবোধ্য কোড লেখার পথে বাধা হয়ে দাঁড়ায়, তখন একটি `if` স্টেটমেন্ট ও একটি ভ্যারিয়েবল ব্যবহার করে দেখুন। [`let`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) দিয়ে ডিক্লেয়ার করা ভ্যারিয়েবলে নতুন ভ্যালু অ্যাসাইন করা যায়, তাই প্রথমে যে ডিফল্ট কনটেন্টটি দেখাতে চান—অর্থাৎ নামটি—তা দিয়ে শুরু করুন:
 
 ```js
 let itemContent = name;
 ```
 
-Use an `if` statement to reassign a JSX expression to `itemContent` if `isPacked` is `true`:
+`isPacked` `true` হলে `itemContent`-এ একটি JSX এক্সপ্রেশন পুনরায় অ্যাসাইন করতে একটি `if` স্টেটমেন্ট ব্যবহার করুন:
 
 ```js
 if (isPacked) {
@@ -341,7 +341,7 @@ if (isPacked) {
 }
 ```
 
-[Curly braces open the "window into JavaScript".](/learn/javascript-in-jsx-with-curly-braces#using-curly-braces-a-window-into-the-javascript-world) Embed the variable with curly braces in the returned JSX tree, nesting the previously calculated expression inside of JSX:
+[কার্লি ব্রেস "জাভাস্ক্রিপ্টের জগতে জানালা" খুলে দেয়।](/learn/javascript-in-jsx-with-curly-braces#using-curly-braces-a-window-into-the-javascript-world) রিটার্ন করা JSX ট্রিতে কার্লি ব্রেস দিয়ে ভ্যারিয়েবলটি বসিয়ে দিন, ফলে আগে হিসাব করা এক্সপ্রেশনটি JSX-এর ভেতরে যুক্ত হয়ে যাবে:
 
 ```js
 <li className="item">
@@ -349,7 +349,7 @@ if (isPacked) {
 </li>
 ```
 
-This style is the most verbose, but it's also the most flexible. Here it is in action:
+এই ধরনটি সবচেয়ে বেশি শব্দবহুল, তবে এটি সবচেয়ে নমনীয়ও বটে। চলুন এর প্রয়োগ দেখা যাক:
 
 <Sandpack>
 
@@ -391,7 +391,7 @@ export default function PackingList() {
 
 </Sandpack>
 
-Like before, this works not only for text, but for arbitrary JSX too:
+আগের মতোই, এটি কেবল টেক্সটের জন্য নয়, যেকোনো JSX-এর ক্ষেত্রেও কাজ করে:
 
 <Sandpack>
 
@@ -437,16 +437,16 @@ export default function PackingList() {
 
 </Sandpack>
 
-If you're not familiar with JavaScript, this variety of styles might seem overwhelming at first. However, learning them will help you read and write any JavaScript code -- and not just React components! Pick the one you prefer for a start, and then consult this reference again if you forget how the other ones work.
+আপনি যদি জাভাস্ক্রিপ্টের সাথে পরিচিত না হন, তবে শুরুর দিকে এত ধরনের স্টাইল কিছুটা জটিল মনে হতে পারে। তবে এগুলো শিখে নিলে শুধু React কম্পোনেন্টই নয়—যেকোনো জাভাস্ক্রিপ্ট কোড পড়া ও লেখাতেই আপনার সুবিধা হবে! শুরু করার জন্য আপনার পছন্দের যেকোনো একটি বেছে নিন, আর বাকিগুলো কীভাবে কাজ করে তা ভুলে গেলে পরে আবার এই রেফারেন্সটি দেখে নিতে পারবেন।
 
 <Recap>
 
-* In React, you control branching logic with JavaScript.
-* You can return a JSX expression conditionally with an `if` statement.
-* You can conditionally save some JSX to a variable and then include it inside other JSX by using the curly braces.
-* In JSX, `{cond ? <A /> : <B />}` means *"if `cond`, render `<A />`, otherwise `<B />`"*.
-* In JSX, `{cond && <A />}` means *"if `cond`, render `<A />`, otherwise nothing"*.
-* The shortcuts are common, but you don't have to use them if you prefer plain `if`.
+* React-এ আপনি জাভাস্ক্রিপ্ট দিয়ে ব্রাঞ্চিং লজিক নিয়ন্ত্রণ করেন।
+* আপনি `if` স্টেটমেন্ট ব্যবহার করে শর্তসাপেক্ষে একটি JSX এক্সপ্রেশন রিটার্ন করতে পারেন।
+* আপনি শর্তসাপেক্ষে কিছু JSX একটি ভ্যারিয়েবলে সংরক্ষণ করে কার্লি ব্রেস ব্যবহার করে অন্য JSX-এর ভেতরে অন্তর্ভুক্ত করতে পারেন।
+* JSX-এ `{cond ? <A /> : <B />}`-এর অর্থ হলো *"যদি `cond` সত্য হয়, তবে `<A />` রেন্ডার করো, অন্যথায় `<B />`"*।
+* JSX-এ `{cond && <A />}`-এর অর্থ হলো *"যদি `cond` সত্য হয়, তবে `<A />` রেন্ডার করো, অন্যথায় কিছুই নয়"*।
+* এই শর্টকাটগুলো বেশ প্রচলিত, তবে আপনি সহজ `if` পছন্দ করলে এগুলো ব্যবহার না করলেও চলবে।
 
 </Recap>
 
@@ -454,9 +454,9 @@ If you're not familiar with JavaScript, this variety of styles might seem overwh
 
 <Challenges>
 
-#### Show an icon for incomplete items with `? :` {/*show-an-icon-for-incomplete-items-with--*/}
+#### `? :` দিয়ে অসম্পূর্ণ আইটেমের জন্য একটি আইকন দেখান {/*show-an-icon-for-incomplete-items-with--*/}
 
-Use the conditional operator (`cond ? a : b`) to render a ❌ if `isPacked` isn’t `true`.
+`isPacked` যদি `true` না হয় তবে ❌ রেন্ডার করতে শর্তসাপেক্ষ অপারেটর (`cond ? a : b`) ব্যবহার করুন।
 
 <Sandpack>
 
@@ -534,15 +534,15 @@ export default function PackingList() {
 
 </Solution>
 
-#### Show the item importance with `&&` {/*show-the-item-importance-with-*/}
+#### `&&` দিয়ে আইটেমের গুরুত্ব দেখান {/*show-the-item-importance-with-*/}
 
-In this example, each `Item` receives a numerical `importance` prop. Use the `&&` operator to render "_(Importance: X)_" in italics, but only for items that have non-zero importance. Your item list should end up looking like this:
+এই উদাহরণে প্রতিটি `Item` একটি সংখ্যাসূচক `importance` প্রপ পায়। যে আইটেমগুলোর গুরুত্ব শূন্য নয়, কেবল সেগুলোর ক্ষেত্রেই ইটালিক ফন্টে "_(Importance: X)_" রেন্ডার করতে `&&` অপারেটর ব্যবহার করুন। আপনার আইটেম তালিকাটি শেষ পর্যন্ত দেখতে এমন হওয়া উচিত:
 
 * Space suit _(Importance: 9)_
 * Helmet with a golden leaf
 * Photo of Tam _(Importance: 6)_
 
-Don't forget to add a space between the two labels!
+দুটি লেবেলের মাঝে একটি স্পেস যোগ করতে ভুলবেন না!
 
 <Sandpack>
 
@@ -582,7 +582,7 @@ export default function PackingList() {
 
 <Solution>
 
-This should do the trick:
+এটি কাজ করবে:
 
 <Sandpack>
 
@@ -624,15 +624,15 @@ export default function PackingList() {
 
 </Sandpack>
 
-Note that you must write `importance > 0 && ...` rather than `importance && ...` so that if the `importance` is `0`, `0` isn't rendered as the result!
+খেয়াল রাখবেন, `importance && ...`-এর বদলে অবশ্যই `importance > 0 && ...` লিখতে হবে, যেন `importance` `0` হলে ফলাফল হিসেবে `0` রেন্ডার না হয়ে যায়!
 
-In this solution, two separate conditions are used to insert a space between the name and the importance label. Alternatively, you could use a Fragment with a leading space: `importance > 0 && <> <i>...</i></>` or add a space immediately inside the `<i>`:  `importance > 0 && <i> ...</i>`.
+এই সমাধানে নাম ও গুরুত্বের লেবেলের মাঝে একটি স্পেস বসাতে দুটি আলাদা শর্ত ব্যবহার করা হয়েছে। বিকল্প হিসেবে আপনি শুরুতে স্পেসসহ একটি Fragment ব্যবহার করতে পারেন: `importance > 0 && <> <i>...</i></>`, অথবা সরাসরি `<i>`-এর ভেতরেই শুরুতে একটি স্পেস যোগ করতে পারেন: `importance > 0 && <i> ...</i>`।
 
 </Solution>
 
-#### Refactor a series of `? :` to `if` and variables {/*refactor-a-series-of---to-if-and-variables*/}
+#### একগুচ্ছ `? :`-কে `if` ও ভ্যারিয়েবলে রিফ্যাক্টর করুন {/*refactor-a-series-of---to-if-and-variables*/}
 
-This `Drink` component uses a series of `? :` conditions to show different information depending on whether the `name` prop is `"tea"` or `"coffee"`. The problem is that the information about each drink is spread across multiple conditions. Refactor this code to use a single `if` statement instead of three `? :` conditions.
+এই `Drink` কম্পোনেন্টটি `name` প্রপ `"tea"` না `"coffee"` তার উপর নির্ভর করে ভিন্ন তথ্য দেখাতে একগুচ্ছ `? :` শর্ত ব্যবহার করে। সমস্যা হলো, প্রতিটি পানীয়ের তথ্য একাধিক শর্তের মধ্যে ছড়িয়ে আছে। তিনটি `? :` শর্তের বদলে একটিমাত্র `if` স্টেটমেন্ট ব্যবহার করে কোডটি রিফ্যাক্টর করুন।
 
 <Sandpack>
 
@@ -665,11 +665,11 @@ export default function DrinkList() {
 
 </Sandpack>
 
-Once you've refactored the code to use `if`, do you have further ideas on how to simplify it?
+`if` ব্যবহার করে কোডটি রিফ্যাক্টর করার পর, এটিকে আরও সহজ করার কোনো উপায় কি আপনার মাথায় আসছে?
 
 <Solution>
 
-There are multiple ways you could go about this, but here is one starting point:
+এটি করার একাধিক উপায় আছে, তবে এখানে একটি শুরুর উপায় দেওয়া হলো:
 
 <Sandpack>
 
@@ -712,9 +712,9 @@ export default function DrinkList() {
 
 </Sandpack>
 
-Here the information about each drink is grouped together instead of being spread across multiple conditions. This makes it easier to add more drinks in the future.
+এখানে প্রতিটি পানীয়ের তথ্য একাধিক শর্তে ছড়িয়ে না রেখে একসাথে গুছিয়ে রাখা হয়েছে। এর ফলে ভবিষ্যতে নতুন পানীয় যোগ করা সহজ হবে।
 
-Another solution would be to remove the condition altogether by moving the information into objects:
+আরেকটি সমাধান হলো, তথ্যগুলোকে অবজেক্টের ভেতরে সরিয়ে নিয়ে শর্তটি পুরোপুরি বাদ দেওয়া:
 
 <Sandpack>
 
